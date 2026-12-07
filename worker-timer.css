@@ -1,0 +1,121 @@
+.timer-main {padding:clamp(16px,3vw,26px)}
+/* Allow a translated title to wrap to two lines without changing the folded card height. */
+.worker-panel-heading {
+  align-items:center;
+  gap:10px;
+  font-size:clamp(20px,2.4vw,25px);
+  min-height:max(44px,2.3em);
+}
+.worker-panel-heading .record-heading {
+  margin:0;
+  min-width:0;
+  font-size:inherit;
+  font-weight:600;
+  letter-spacing:-.04em;
+  line-height:1.15;
+}
+.timer-layout .collapsible-panel.is-collapsed {padding:12px clamp(14px,2vw,24px)!important}
+#manualWorkContent {padding-top:12px}
+.timer-wall-clock {display:grid;justify-items:end;gap:2px;margin-left:auto}
+.timer-wall-clock span {font-size:12px;color:#b5c6bf}
+.timer-wall-clock time {font-size:16px;font-weight:600;line-height:1.2;color:#edf5f1;font-variant-numeric:tabular-nums}
+/* Keep the touch area generous while drawing a smaller control inside it. */
+.timer-layout .collapse-toggle {
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:#93e7bd;
+}
+.timer-layout .collapse-toggle .collapse-icon,
+.timer-layout .is-collapsed .collapse-toggle .collapse-icon {
+  display:grid;
+  place-items:center;
+  width:28px;
+  height:28px;
+  border:1px solid #4b605e;
+  border-radius:8px;
+  background:#222c2d;
+  font:500 17px/1 system-ui,sans-serif;
+  transform:none;
+}
+.timer-layout .collapse-toggle:is(:hover,:focus-visible) .collapse-icon {
+  border-color:#73e1ae;
+  background:#283433;
+}
+.timer-layout .collapse-toggle:focus-visible {outline:none}
+.timer-layout .collapse-toggle:focus-visible .collapse-icon {outline:2px solid #73e1ae;outline-offset:2px}
+#display {display:grid;justify-items:center;align-content:center;color:#e8f0ec;margin:0 auto;width:100%;padding:clamp(18px,3vw,26px) 0;transition:color .75s ease}
+#display.timer-running {color:#73e1ae}
+#timerFigures {display:flex;align-items:center;gap:1.75%;width:min(89%,316px);margin:0 auto}
+.timer-digit {position:relative;display:block;flex:1;min-width:0;aspect-ratio:.63}
+.timer-digit i {position:absolute;background:currentColor;opacity:0}
+.timer-digit i.on {opacity:1}
+.timer-digit i:is(:nth-child(1),:nth-child(4),:nth-child(7)) {left:10%;width:80%;height:7%;clip-path:polygon(0 50%,6% 0,94% 0,100% 50%,94% 100%,6% 100%)}
+.timer-digit i:nth-child(1) {top:0}
+.timer-digit i:nth-child(4) {bottom:0}
+.timer-digit i:nth-child(7) {top:46.5%}
+.timer-digit i:is(:nth-child(2),:nth-child(3),:nth-child(5),:nth-child(6)) {width:11%;height:44%;clip-path:polygon(50% 0,100% 6%,100% 94%,50% 100%,0 94%,0 6%)}
+.timer-digit i:is(:nth-child(2),:nth-child(6)) {top:4%}
+.timer-digit i:is(:nth-child(3),:nth-child(5)) {bottom:4%}
+.timer-digit i:is(:nth-child(2),:nth-child(3)) {right:0}
+.timer-digit i:is(:nth-child(5),:nth-child(6)) {left:0}
+.timer-colon {width:2.1%;display:grid;gap:clamp(7px,2vw,13px);place-items:center}
+.timer-colon::before,.timer-colon::after {content:"";width:65%;aspect-ratio:1;border-radius:50%;background:currentColor;opacity:.78}
+#display:not(.long-duration) #timerText {position:absolute;overflow:hidden;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap}
+#display.long-duration #timerFigures {display:none}
+#display.long-duration #timerText {font:500 clamp(30px,7vw,52px)/1.3 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.timer-main .store-field select {height:46px;color-scheme:dark}
+.timer-main .store-field select:disabled {opacity:1;color:#e5eee9}
+.timer-actions,.recovery-actions {display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.timer-actions [hidden],#manualRecordContent[hidden] {display:none!important}
+.timer-actions button,.recovery-actions button {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 12px;border-radius:10px;line-height:1.3;font-family:inherit;font-weight:650;font-size:16px;cursor:pointer}
+.timer-primary {flex:1.4;background:#73e1ae;color:#11251c;border:1px solid transparent}
+.timer-secondary {flex:1;background:#25312e;color:#dfede6;border:1px solid #496157}
+.timer-actions button:disabled,.recovery-actions button:disabled {opacity:.55;cursor:default}
+.timer-main .sync:empty,#recoveryError:empty {display:none}
+.timer-manual {border-top:1px solid #3c504b;margin-top:18px}
+#timerManualToggle {display:flex;align-items:center;gap:8px;width:100%;min-height:48px;color:#e7f2eb;background:none;border:0;text-align:left;font:inherit;font-weight:600;padding:5px 0}
+#timerManualToggle span:first-child {color:#73e1ae;font-size:20px}
+.manual-chevron {margin:0 6px 4px auto;display:block;width:9px;height:9px;border:solid #aabeb4;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+#timerManualToggle[aria-expanded=true] .manual-chevron {transform:rotate(225deg);margin-bottom:-4px}
+#manualRecordContent {padding:4px 0}
+#timerRecovery {color-scheme:dark;color:#edf6f1;background:#1c2523;border:1px solid #486058;border-radius:18px;padding:clamp(16px,4vw,25px);width:min(440px,calc(100% - 24px));box-sizing:border-box;max-height:88dvh;overflow:auto}
+#timerRecovery::backdrop {background:#080e0cba}
+#timerRecovery h3 {margin:0}
+#recoveryDescription {white-space:pre-line;overflow-wrap:anywhere;line-height:1.5;color:#c1d3c9}
+#timerRecovery label {display:block;margin:10px 0 6px;font-size:14px}
+#recoveryEnd {box-sizing:border-box;width:100%;height:46px;min-width:0;max-width:100%;background:#17201d;color:inherit;border:1px solid #496157;padding:0 10px;border-radius:10px;font:inherit}
+#recoveryError {color:#ffa5a7}
+#timerRecovery .recovery-actions {display:grid;grid-template-columns:1fr}
+@media (prefers-reduced-motion:reduce) {#display{transition:none}}
+
+#manualRecordStatus:empty {display:none}
+
+.timer-store-select {position:relative}
+.timer-store-select svg,.timer-store-select span {
+  position:absolute;top:50%;transform:translateY(-50%);pointer-events:none;
+}
+.timer-store-select svg {left:12px;width:19px;height:19px;color:#73e1ae}
+.timer-main .timer-store-select select {width:100%;padding-inline-start:41px}
+#timerStoreHint {left:41px;right:28px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#b5c6bf}
+.timer-store-select:has(option:checked) #timerStoreHint {display:none}
+#workerTimeTotals {
+  display:grid;grid-template-columns:auto auto;align-items:baseline;gap:2px 8px;
+  margin:0 0 0 auto;padding-inline-start:10px;border-inline-start:1px solid #405652;
+  font-size:12px;line-height:1.35;
+}
+#workerTimeTotals[hidden] {display:none}
+#workerTimeTotals dt {color:#b5c6bf}
+#workerTimeTotals dd {margin:0;text-align:right;white-space:nowrap;font-size:14px;font-weight:650;font-variant-numeric:tabular-nums;color:#73e1ae}
+#recentSection .records-actions:has(#workerTimeTotals:not([hidden])) {margin-inline-start:auto}
+.worker-timer-off #recentSection .section-head {margin-bottom:0}
+@media (max-width:760px) {
+  #recentSection .records-actions:has(#workerTimeTotals:not([hidden])) {width:100%;gap:6px;flex-wrap:nowrap}
+  #recentSection #monthlyRecordsBtn {min-width:0;padding:7px 8px;white-space:normal}
+  #recentSection #reportBtn {flex:none}
+  #workerTimeTotals {padding-inline-start:6px;column-gap:5px}
+}

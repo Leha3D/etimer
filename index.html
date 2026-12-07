@@ -450,20 +450,20 @@ button.action .action-label{font-size:17px;font-weight:700;line-height:1}
 .records-refresh-status:empty{display:none}.records-refresh-status.err{color:#ee9297}
 /* Mobile forms: full-width fields, equal touch targets, no nested date-select styling. */
 @media(max-width:760px){
-  .timer-addition .manual-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;width:100%!important;min-width:0}
-  .timer-addition .manual-grid>div{width:100%!important;min-width:0;margin:0;grid-column:auto}
-  .timer-addition .manual-grid>div>input,.timer-addition .manual-grid>div>select,.timer-addition .mobile-date-picker{width:100%;min-width:0;max-width:100%;height:50px;box-sizing:border-box;padding:0 12px;border:1px solid #475d5b;border-radius:10px;background:#1a2223;color:#edf5f1;font:400 16px/1.25 "Space Grotesk",sans-serif;color-scheme:dark}
-  .timer-addition .manual-grid input[type="time"]{-webkit-appearance:none;appearance:none;display:flex;align-items:center;min-inline-size:0;text-align:left;line-height:normal}
-  .timer-addition .manual-grid input[type="time"]::-webkit-date-and-time-value{display:flex;align-items:center;justify-content:flex-start;height:100%;line-height:48px;margin:0;padding:0;text-align:left}
-  .timer-addition .manual-grid input[type="time"]::-webkit-datetime-edit{display:inline-flex;align-items:center;margin:0;padding:0}
-  .timer-addition .mobile-date-picker{display:flex;gap:4px;align-items:center;justify-content:flex-start;overflow:hidden}
-  .timer-addition .mobile-date-picker>select{flex:0 1 auto;inline-size:auto!important;min-inline-size:0!important;max-inline-size:100%!important;height:100%;padding:0;margin:0;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;text-align:center;box-shadow:none}
-  .timer-addition .mobile-date-picker>.mobile-date-day,.timer-addition .mobile-date-picker>.mobile-date-month{inline-size:2.5em!important}
-  .timer-addition .mobile-date-picker>.mobile-date-year{inline-size:4em!important}
-  .timer-addition .mobile-date-picker>.mobile-date-dot{flex:0 0 auto;color:#a8b7b3}
-  .timer-addition .mobile-date-picker:focus-within{border-color:#73e1ae;box-shadow:0 0 0 3px #73e1ae1f}
-  .timer-addition .mobile-date-picker>select:focus-visible{outline:2px solid #73e1ae;outline-offset:-3px}
-  .timer-addition .manual-save{width:100%;min-height:50px;white-space:normal}
+  :is(.timer-addition,.timer-manual) .manual-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;width:100%!important;min-width:0}
+  :is(.timer-addition,.timer-manual) .manual-grid>div{width:100%!important;min-width:0;margin:0;grid-column:auto}
+  :is(.timer-addition,.timer-manual) .manual-grid>div>input,:is(.timer-addition,.timer-manual) .manual-grid>div>select,:is(.timer-addition,.timer-manual) .mobile-date-picker{width:100%;min-width:0;max-width:100%;height:50px;box-sizing:border-box;padding:0 12px;border:1px solid #475d5b;border-radius:10px;background:#1a2223;color:#edf5f1;font:400 16px/1.25 "Space Grotesk",sans-serif;color-scheme:dark}
+  :is(.timer-addition,.timer-manual) .manual-grid input[type="time"]{-webkit-appearance:none;appearance:none;display:flex;align-items:center;min-inline-size:0;text-align:left;line-height:normal}
+  :is(.timer-addition,.timer-manual) .manual-grid input[type="time"]::-webkit-date-and-time-value{display:flex;align-items:center;justify-content:flex-start;height:100%;line-height:48px;margin:0;padding:0;text-align:left}
+  :is(.timer-addition,.timer-manual) .manual-grid input[type="time"]::-webkit-datetime-edit{display:inline-flex;align-items:center;margin:0;padding:0}
+  :is(.timer-addition,.timer-manual) .mobile-date-picker{display:flex;gap:4px;align-items:center;justify-content:flex-start;overflow:hidden}
+  :is(.timer-addition,.timer-manual) .mobile-date-picker>select{flex:0 1 auto;inline-size:auto!important;min-inline-size:0!important;max-inline-size:100%!important;height:100%;padding:0;margin:0;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;text-align:center;box-shadow:none}
+  :is(.timer-addition,.timer-manual) .mobile-date-picker>.mobile-date-day,:is(.timer-addition,.timer-manual) .mobile-date-picker>.mobile-date-month{inline-size:2.5em!important}
+  :is(.timer-addition,.timer-manual) .mobile-date-picker>.mobile-date-year{inline-size:4em!important}
+  :is(.timer-addition,.timer-manual) .mobile-date-picker>.mobile-date-dot{flex:0 0 auto;color:#a8b7b3}
+  :is(.timer-addition,.timer-manual) .mobile-date-picker:focus-within{border-color:#73e1ae;box-shadow:0 0 0 3px #73e1ae1f}
+  :is(.timer-addition,.timer-manual) .mobile-date-picker>select:focus-visible{outline:2px solid #73e1ae;outline-offset:-3px}
+  :is(.timer-addition,.timer-manual) .manual-save{width:100%;min-height:50px;white-space:normal}
 }
 @media(max-width:760px){:root{--menu-top:max(18px,calc(env(safe-area-inset-top,0px) + 8px));--menu-left:calc(12px + env(safe-area-inset-left,0px))}}
 /* Compact menu actions: labels remain available on hover, keyboard focus and to screen readers. */
@@ -510,12 +510,12 @@ body.department-head-mode #menuPanel .pdf-upload-action{display:none!important}
 @media(max-width:600px){.mod-filter-field,.mod-filter-field.mod-month-filter{flex-basis:100%}}
 /* Separate visible digits from iOS native-select padding; keep the native pickers. */
 @media(max-width:760px){
-  .timer-addition .mobile-date-picker{gap:0;font-variant-numeric:tabular-nums}
+  :is(.timer-addition,.timer-manual) .mobile-date-picker{gap:0;font-variant-numeric:tabular-nums}
   .mobile-date-part{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 2ch;height:100%;min-width:0}
   .mobile-date-part[data-date-part="year"]{flex-basis:4ch}
   .mobile-date-value{pointer-events:none;line-height:1.25}
-  .timer-addition .mobile-date-picker .mobile-date-part>select{position:absolute;inset:0;opacity:0;display:block;inline-size:100%!important;min-inline-size:0!important;max-inline-size:100%!important;width:100%!important;height:100%;margin:0;padding:0;border:0;border-radius:0;cursor:pointer}
-  .timer-addition .mobile-date-picker>.mobile-date-dot{flex:0 0 .65ch;text-align:center;color:inherit}
+  :is(.timer-addition,.timer-manual) .mobile-date-picker .mobile-date-part>select{position:absolute;inset:0;opacity:0;display:block;inline-size:100%!important;min-inline-size:0!important;max-inline-size:100%!important;width:100%!important;height:100%;margin:0;padding:0;border:0;border-radius:0;cursor:pointer}
+  :is(.timer-addition,.timer-manual) .mobile-date-picker>.mobile-date-dot{flex:0 0 .65ch;text-align:center;color:inherit}
   .mobile-date-part:focus-within{border-radius:3px;outline:2px solid #73e1ae;outline-offset:2px}
 }
 
@@ -586,6 +586,7 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 
 <link rel="stylesheet" href="department-tools.css?v=1092">
+<link rel="stylesheet" href="worker-timer.css?v=1102">
 </head>
 <body>
 
@@ -663,68 +664,59 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
     </div>
   </header>
 
+  <dialog id="timerRecovery" aria-labelledby="timerRecoveryTitle">
+    <h3 id="timerRecoveryTitle" data-i18n="timerUnfinished">Незавершённый таймер</h3>
+    <p id="recoveryDescription"></p>
+    <label for="recoveryEnd" data-i18n="timerEndAt">Время окончания</label>
+    <input id="recoveryEnd" type="datetime-local" step="1" required>
+    <p id="recoveryError" role="alert"></p>
+    <div class="recovery-actions">
+      <button type="button" class="timer-primary" id="recoveryContinue" data-i18n="timerContinue">Продолжить отсчёт</button>
+      <button type="button" class="timer-secondary" id="recoveryFinish" data-i18n="timerFinishAt">Завершить в указанное время</button>
+    </div>
+  </dialog>
   <div id="recordsRefreshStatus" class="records-refresh-status" role="status" aria-live="polite" aria-atomic="true"></div>
   <section class="card controls">
     <div class="timer-layout">
     <div class="timer-main collapsible-panel is-collapsed" data-collapsible-panel data-collapse-key="session">
-    <div class="session-heading">
-      <div><h2 class="record-heading"><span class="heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span data-i18n="sessionTitle">Текущая сессия</span></h2><p data-i18n="sessionNote">Учёт времени текущей работы.</p></div>
-      <button class="collapse-toggle" type="button" data-collapse-toggle aria-controls="sessionContent" aria-expanded="false"><span class="collapse-icon" aria-hidden="true">⌃</span><span class="sr-only">Развернуть</span></button>
+    <div class="session-heading worker-panel-heading">
+      <div><h2 class="record-heading"><span class="heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span data-i18n="timerHeading">Таймер</span></h2></div>
+      <div class="timer-wall-clock"><span data-i18n="currentTime">Текущее время</span><time id="clock"></time></div>
+      <button class="collapse-toggle" type="button" data-collapse-toggle aria-controls="sessionContent" aria-expanded="false"><span class="collapse-icon" aria-hidden="true">+</span><span class="sr-only">Развернуть</span></button>
     </div>
     <div class="collapsible-content" id="sessionContent">
-    <div class="timer-display" id="display"><span class="timer-value">00</span><span class="timer-separator">:</span><span class="timer-value">00</span><span class="timer-separator">:</span><span class="timer-value">00</span></div>
-    <div class="timer-units" aria-hidden="true"><span data-i18n="hours">Часы</span><span data-i18n="minutes">Минуты</span><span data-i18n="seconds">Секунды</span></div>
-    <div class="timer-rule"></div>
+    <div id="display" role="timer" aria-live="off"><span id="timerFigures" aria-hidden="true"></span><span id="timerText">00:00:00</span></div>
     <input id="worker" type="hidden">
-    <div class="fields">
-      <div class="field store-field">
-        <label data-i18n="storeLabel">Магазин</label>
-        <select id="store">
-          <option value="" data-i18n="chooseStore">Выберите магазин</option>
-        </select>
-      </div>
-      <div class="field">
-        <label data-i18n="dateLabel">Дата</label>
-        <div class="today-date" id="date" aria-live="polite"></div>
-      </div>
-      <div class="field">
-        <label data-i18n="currentTime">Текущее время</label>
-        <div class="time-box" id="clock">00:00:00</div>
-      </div>
+    <div class="field store-field"><label for="store" data-i18n="storeLabel">Магазин</label><div class="timer-store-select">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l2-6h14l2 6M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 13v7h14v-7M10 20v-5h4v5"/></svg>
+      <select id="store" aria-describedby="timerStoreHint"></select>
+      <span id="timerStoreHint" data-i18n="chooseStore">Выберите магазин</span>
+    </div></div>
+    <div class="timer-actions">
+      <button type="button" class="timer-primary" id="start"><span aria-hidden="true">▶</span><span data-i18n="timerStart">Старт</span></button>
+      <button type="button" class="timer-primary" id="finish" hidden><span aria-hidden="true">■</span><span data-i18n="finish">Закончить</span></button>
+      <button type="button" class="timer-secondary" id="cancelTimer" hidden><span aria-hidden="true">↶</span><span data-i18n="cancel">Отменить</span></button>
+      <button type="button" class="timer-secondary" id="reviewTimer" hidden data-i18n="timerReview">Восстановить таймер</button>
     </div>
-
-    <div class="actions">
-      <button id="start" class="action start" aria-label="Начать"><span class="action-icon" aria-hidden="true">▶</span><span class="action-label" data-i18n="start">Начать</span></button>
-      <button id="finish" class="action finish" disabled aria-label="Закончить"><span class="action-icon" aria-hidden="true">■</span><span class="action-label" data-i18n="finish">Закончить</span></button>
-    </div>
-    <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
-      
-      <button id="cancelTimer" class="cancel" disabled>↩ <span data-i18n="cancel">Отменить</span></button>
-    </div>
-
-    <div class="status-line"><span id="statusDot" class="live-dot"></span><span id="status" data-i18n="stopped">Таймер остановлен</span></div>
-    <div id="sync" class="sync"></div>
-    <div class="info" id="info" data-i18n="info">ⓘ &nbsp;Нажмите «Начать»</div>
-    </div>
-    </div>
-
-    <aside class="timer-additions" aria-label="Дополнительные записи">
-      <section class="timer-addition collapsible-panel is-collapsed" data-collapsible-panel data-collapse-key="add-record" data-worker-group="timer">
-        <div class="panel-heading"><div><h3 class="record-heading"><span class="heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H5v18h14V8l-5-5Zm0 0v5h5M8 14h8M12 10v8"/></svg></span><span data-i18n="manualRecordTitle">Добавить запись</span></h3><p data-i18n="manualRecordNote">Обычная запись таймера: она попадёт в текущий месячный лист.</p></div><button class="collapse-toggle" type="button" data-collapse-toggle aria-controls="manualRecordContent" aria-expanded="false"><span class="collapse-icon" aria-hidden="true">⌃</span><span class="sr-only">Развернуть</span></button></div>
-        <div class="collapsible-content" id="manualRecordContent">
+    <div id="sync" class="sync" role="status"></div>
+    <div class="timer-manual" data-worker-group="timer">
+      <button id="timerManualToggle" type="button" aria-controls="manualRecordContent" aria-expanded="false"><span aria-hidden="true">＋</span><span data-i18n="timerManual">Добавить вручную</span><span class="manual-chevron" aria-hidden="true"></span></button>
+        <div id="manualRecordContent" hidden>
         <div class="manual-grid">
           <div><label for="manualRecordDate" data-i18n="dateLabel">Дата</label><input id="manualRecordDate" type="date"><div class="mobile-date-picker" data-date-input="manualRecordDate"><select class="mobile-date-day" aria-label="Day"></select><span class="mobile-date-dot">.</span><select class="mobile-date-month" aria-label="Month"></select><span class="mobile-date-dot">.</span><select class="mobile-date-year" aria-label="Year"></select></div></div>
           <div><label for="manualRecordStore" data-i18n="storeLabel">Магазин</label><select id="manualRecordStore"><option value="">Выберите магазин</option></select></div>
           <div><label for="manualRecordStart" data-i18n="manualStart">Начало</label><input id="manualRecordStart" type="time" step="1"></div>
           <div><label for="manualRecordEnd" data-i18n="manualEnd">Окончание</label><input id="manualRecordEnd" type="time" step="1"></div>
-          <div class="full"><button id="manualRecordSave" class="manual-save" type="button" data-i18n="manualRecordSave">＋ Сохранить запись</button></div>
+          <div class="full"><button id="manualRecordSave" class="manual-save" type="button" data-i18n="timerManualSave">Сохранить запись</button></div>
+        </div>
         </div>
         <div id="manualRecordStatus" class="manual-status" aria-live="polite"></div>
-        </div>
-      </section>
-
+    </div>
+    </div>
+    </div>
+    <aside class="timer-additions" aria-label="Дополнительные записи">
       <section class="timer-addition collapsible-panel is-collapsed" data-collapsible-panel data-collapse-key="manual-work" data-worker-group="extra">
-        <div class="panel-heading"><div><h3 class="extra-work-heading"><span class="extra-work-icon" aria-hidden="true">+</span><span data-i18n="manualWorkTitle">Дополнительная работа</span></h3><p data-i18n="manualWorkNote">Отдельная работа: сохраняется в список дополнительных работ.</p></div><button class="collapse-toggle" type="button" data-collapse-toggle aria-controls="manualWorkContent" aria-expanded="false"><span class="collapse-icon" aria-hidden="true">⌃</span><span class="sr-only">Развернуть</span></button></div>
+        <div class="panel-heading worker-panel-heading"><h3 class="record-heading"><span class="heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H5v18h14V8l-5-5Zm0 0v5h5M8 14h8M12 10v8"/></svg></span><span data-i18n="manualWorkTitle">Дополнительная работа</span></h3><button class="collapse-toggle" type="button" data-collapse-toggle aria-controls="manualWorkContent" aria-expanded="false"><span class="collapse-icon" aria-hidden="true">+</span><span class="sr-only">Развернуть</span></button></div>
         <div class="collapsible-content" id="manualWorkContent">
         <div class="manual-grid">
           <div><label for="manualWorkDate" data-i18n="manualWorkDate">Дата *</label><input id="manualWorkDate" type="date" required><div class="mobile-date-picker" data-date-input="manualWorkDate"><select class="mobile-date-day" aria-label="Day"></select><span class="mobile-date-dot">.</span><select class="mobile-date-month" aria-label="Month"></select><span class="mobile-date-dot">.</span><select class="mobile-date-year" aria-label="Year"></select></div></div>
@@ -741,14 +733,18 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
     </div>
   </section>
 
-  <section class="card section" data-worker-group="timer">
+  <section class="card section" id="recentSection">
     <div class="section-head">
-      <h2 class="section-title record-heading"><span class="heading-icon" aria-hidden="true">☷</span><span data-i18n="recent">Последние записи</span> <span class="count">(<span id="recordsCount">0</span>)</span></h2>
+      <h2 class="section-title record-heading" data-worker-group="timer"><span class="heading-icon" aria-hidden="true">☷</span><span data-i18n="recent">Последние записи</span> <span class="count">(<span id="recordsCount">0</span>)</span></h2>
       <div class="records-actions">
         <button class="records-btn pdf-section-btn" id="pdfExportBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M12 11v7m-3-3 3 3 3-3"/></svg><span id="pdfExportLabel">Выгрузка в PDF</span></button>
         <button class="records-btn" id="companyTemplatesBtn" type="button" aria-haspopup="dialog" data-i18n-aria="companyTemplates" aria-label="Бланки компании" title="Бланки компании"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M12 18v-7m-3 3 3-3 3 3"/></svg><span class="tpl-tooltip" aria-hidden="true" data-i18n="companyTemplates">Бланки компании</span></button>
-        <button class="records-btn" id="monthlyRecordsBtn" type="button"><span data-i18n="myRecords">Мои записи</span></button>
-        <button class="record-icon" id="reportBtn" type="button" hidden data-i18n-aria="reportError" aria-label="Ошибка в записи?" title="Ошибка в записи?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3zM12 9v4m0 3v.2"/></svg></button>
+        <button class="records-btn" id="monthlyRecordsBtn" data-worker-group="timer" type="button"><span data-i18n="myRecords">Мои записи</span></button>
+        <button class="record-icon" id="reportBtn" data-worker-group="timer" type="button" hidden data-i18n-aria="reportError" aria-label="Ошибка в записи?" title="Ошибка в записи?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3zM12 9v4m0 3v.2"/></svg></button>
+        <dl id="workerTimeTotals" hidden>
+          <dt data-i18n="workerToday">Сегодня</dt><dd id="today">—</dd>
+          <dt data-i18n="workerThisMonth">За месяц</dt><dd id="workerMonthTotal">—</dd>
+        </dl>
       </div>
     </div>
     <div id="moderatorRecentTools" class="mod-recent-tools">
@@ -784,18 +780,13 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
       </div>
       <div id="modRecentStatus" class="mod-recent-status" aria-live="polite"></div>
     </div>
-    <div class="history-head"><div data-i18n="workerStore">Работник / Магазин</div><div style="text-align:center" data-i18n="dateTime">Дата и время</div><div style="text-align:right" data-i18n="duration">Время</div></div>
-    <div id="history"></div>
-  </section>
-
-  <section class="card total-card">
-    <div class="total-main"><div class="total-icon">▮▮▮</div><div class="total-label"><span data-i18n="totalToday">Общее время сегодня</span><span id="totalWorkerName" class="total-worker-name"></span></div></div>
-    <div class="total-value" id="today">00:00:00</div>
+    <div class="history-head" data-worker-group="timer"><div data-i18n="workerStore">Работник / Магазин</div><div style="text-align:center" data-i18n="dateTime">Дата и время</div><div style="text-align:right" data-i18n="duration">Время</div></div>
+    <div id="history" data-worker-group="timer"></div>
   </section>
 
   <section class="card section" id="manualWorkSection" data-worker-group="extra">
     <div class="section-head">
-      <h2 class="section-title extra-work-heading"><span class="extra-work-icon" aria-hidden="true">+</span><span data-i18n="manualWorkTitle">Дополнительная работа</span></h2>
+      <h2 class="section-title record-heading"><span class="heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H5v18h14V8l-5-5Zm0 0v5h5M8 14h8M12 10v8"/></svg></span><span data-i18n="manualWorkTitle">Дополнительная работа</span></h2>
       <select class="manual-work-month" id="manualWorkMonth" aria-label="Month"></select>
     </div>
     <button id="headAddExtra" class="records-btn head-entry-trigger" type="button" disabled aria-haspopup="dialog"><span aria-hidden="true">＋</span><span data-i18n="headAddExtra">Добавить дополнительную работу</span></button>
@@ -1308,34 +1299,21 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
   </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="worker-timer.js?v=1102"></script>
 <script>
 
-const KEY="extra_work_records_v4";
-const ACTIVE_KEY="eugesta_active_session_v1";
+
 const SUPABASE_URL="https://yzqbjmupcklmyhwtjxdm.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_Cq-omfEW9C9r6pnDWFEpVg_99jM80HS";
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{detectSessionInUrl:!window.etimerRecoveryRedirect}});
 let currentUser=null,currentProfile=null;
 window._sheetRecentLoaded=false;
-let records=JSON.parse(localStorage.getItem(KEY)||"[]"),running=false,startedAt=null,elapsed=0,interval=null,lastFinishedRecord=null,todayTotalFromDatabase=0;
+let workerTotalsDay="",workerTotalsVersion=0;
 
 const $=id=>document.getElementById(id);
 function pad(n){return String(n).padStart(2,"0")}
 function fmt(sec){sec=Math.max(0,Math.floor(sec));return `${pad(Math.floor(sec/3600))}:${pad(Math.floor(sec%3600/60))}:${pad(sec%60)}`}
 function short(sec){sec=Math.round(sec);let h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return h?`${h}ч ${m}м`:`${m}м`}
-function save(){localStorage.setItem(KEY,JSON.stringify(records))}
-function saveActiveSession(lastObservedAt){
-  if(!running || !startedAt) return;
-  localStorage.setItem(ACTIVE_KEY, JSON.stringify({
-    startedAt: startedAt,
-    worker: $("worker").value || "",
-    store: $("store").value || "",
-    department: currentProfile?.department_name || "",
-    lastObservedAt: lastObservedAt || Date.now()/1000
-  }));
-}
-function clearActiveSession(){localStorage.removeItem(ACTIVE_KEY)}
-function currentSeconds(){return elapsed+(running?Date.now()/1000-startedAt:0)}
 function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
 const translations={
   ru:{installApp:"Установить ETimer",adminPanel:"Администрирование",companiesTab:"🏢 Компании",workersTab:"👥 Работники",departmentsTab:"📂 Отделы",addWorker:"Добавить работника",workerNameField:"Имя работника",passwordField:"Пароль",roleField:"Роль",workerRole:"Работник",moderatorRole:"Модератор",moderatorPanel:"Управление компанией",storesTab:"🏪 Магазины",addStore:"Добавить магазин",storeNameField:"Название магазина",moderatorWorkersNote:"Работники только вашей компании.",moderatorStoresNote:"Магазины только вашей компании.",moderatorDepartmentsNote:"Отделы только вашей компании.",companyField:"Компания",departmentField:"Отдел",editWorkerTitle:"Изменить работника",editWorkerNote:"Email и пароль здесь не меняются.",workerFormNote:"Аккаунт будет подтверждён автоматически. Отправка выполняется через защищённую Edge Function.",adminWorkersNote:"Создание работников и модераторов. Компания выбирается из списка активных компаний.",addCompany:"Добавить компанию",addDepartment:"Добавить отдел",editDepartment:"Изменить",deleteDepartment:"Удалить",activateDepartment:"Активировать",deactivateDepartment:"Отключить",departmentNameField:"Название отдела",adminDepartmentsNote:"Управление отделами компаний.",adminStoresNote:"Управление магазинами всех компаний.",storeAdded:"Магазин добавлен.",storeUpdated:"Магазин обновлён.",storeDeleted:"Магазин удалён.",confirmDeleteStore:"Удалить магазин?",noStores:"Магазинов пока нет.",editStore:"Изменить",deleteStore:"Удалить",activateStore:"Активировать",deactivateStore:"Отключить",noCompaniesForWorker:"Нет активных компаний",departmentAdded:"Отдел добавлен.",departmentUpdated:"Отдел обновлён.",departmentDeleted:"Отдел удалён.",confirmDeleteDepartment:"Удалить отдел? Работники останутся без отдела.",chooseDepartment:"Выберите отдел",noDepartments:"Отделов нет",addCompany:"Добавить компанию",editCompany:"Изменить",deleteCompany:"Удалить",activateCompany:"Активировать",deactivateCompany:"Отключить",companyName:"Название компании",save:"Сохранить",activeLabel:"Активен",inactiveLabel:"Отключён",adminCompaniesNote:"Управление компаниями. Новые компании сразу доступны в системе.",companyAdded:"Компания добавлена.",companyUpdated:"Компания обновлена.",companyDeleted:"Компания удалена.",confirmDeleteCompany:"Удалить компанию? Это действие может затронуть связанные данные.",installTitle:"Установить ETimer",installIntro:"Добавьте ETimer на экран «Домой» и используйте его как обычное приложение.",iosTitle:"Установка на iPhone",iosStep1:"Нажмите «Поделиться» в Safari.",iosStep2:"Если нужного пункта не видно, нажмите «Показать больше».",iosStep3:"Выберите «Добавить на экран «Домой»».",iosStep4:"Нажмите «Добавить» — иконка ETimer появится на экране.",androidTitle:"Установка на Android",androidIntro:"Нажмите кнопку ниже, чтобы установить ETimer. Если браузер не показывает кнопку, откройте меню браузера и выберите «Установить приложение».",installNow:"Установить ETimer",gotIt:"Понятно",notNow:"Не сейчас",installHint:"После установки ETimer открывается как отдельное приложение.",subtitle:"УЧЁТ ВРЕМЕНИ СБОРКИ",workerLabel:"Работник",chooseWorker:"Выберите работника",storeLabel:"Магазин",chooseStore:"Выберите магазин",dateLabel:"Дата",currentTime:"Текущее время",start:"Начать",finish:"Закончить",cancel:"Отменить",reportError:"Ошибка в записи?",stopped:"Таймер остановлен",info:"ⓘ &nbsp;Нажмите «Начать»",recent:"Последние записи",openSheet:"Открыть таблицу",workerStore:"Работник / Магазин",dateTime:"Дата и время",duration:"Время",totalToday:"Общее время сегодня",reportTitle:"Сообщить об ошибке",recordDate:"Дата записи",recordTime:"Запись (время)",whatWrong:"Что не так?",wrongTime:"Неправильное время",wrongWorker:"Неправильный работник",wrongStore:"Неправильный магазин",otherError:"Другая ошибка",comment:"Комментарий",commentPlaceholder:"Опишите, что произошло...",close:"Отмена",send:"Отправить",noRecords:"Пока нет записей",chooseLanguageWorker:"Выбрать работника",chooseLanguageDate:"Сначала выберите работника",chooseLanguageRecord:"Сначала выберите дату",loading:"Загрузка…",loadingRecords:"Загружаем записи из таблицы…",noWorkerRecords:"У этого работника пока нет записей в таблице.",noDateRecords:"Нет записей за выбранную дату.",myRecords:"Мои записи",workerMonthlyRecords:"Записи за месяц",viewErrors:"Отправленные ошибки",refreshErrors:"Обновить",errorsForCompany:"Ошибки работников вашей компании",noErrors:"Отправленных ошибок нет.",monthlyTotal:"Общее время за месяц",monthlyDate:"Дата",monthlyTime:"Время",monthlyStore:"Магазин",monthlyDuration:"Продолжительность",monthlyLoading:"Загружаем записи из таблицы…",monthlyEmpty:"За выбранный месяц записей нет.",selectRecord:"Выберите запись",running:"ETimer запущен",paused:"ETimer остановлен",confirmDeleteRecord:"Удалить запись?",deleteRecord:"🗑️ Удалить запись",recordDeleted:"✓ Запись удалена. Google Sheets обновится автоматически.",recordDeleteSaving:"Удаляем запись…",recordDeleteFailed:"Не удалось удалить запись.",fixed:"Исправлено",cancelled:"Таймер отменён — запись не сохранена."},
@@ -1474,6 +1452,14 @@ function englishText(key){return translations.en[key]||key}
 function applyEnglishText(root=document){
   root.querySelectorAll("[data-i18n-en]").forEach(el=>{el.textContent=englishText(el.dataset.i18nEn);});
 }
+const workerTimer=createWorkerTimer({element:$, translate:t, format:fmt, status:setTimerSync,
+  owner:()=>currentUser?.id===currentProfile?.id && currentProfile?.role==="worker" ? currentProfile : null,
+  send:sendTimerRecord,
+  refresh:()=>{renderWorkerRecentFromSheet().catch(()=>{});refreshWorkerTimeTotals().catch(()=>{});}
+});
+for(const [key,words] of Object.entries(timerWords110)){
+  ["ru","en","et"].forEach((locale,i)=>translations[locale][key]=words[i]);
+}
 let timerSyncHideTimeout=null;
 function refreshTimerSync(){
   const el=$("sync");
@@ -1552,6 +1538,7 @@ function refreshCollapseToggles(){
     const panel=toggle.closest("[data-collapsible-panel]");
     const collapsed=panel?.classList.contains("is-collapsed");
     toggle.setAttribute("aria-expanded",String(!collapsed));
+    toggle.querySelector(".collapse-icon").textContent=collapsed?"+":"−";
     toggle.setAttribute("aria-label",t(collapsed?"expandSection":"collapseSection"));
     const label=toggle.querySelector(".sr-only");
     if(label) label.textContent=t(collapsed?"expandSection":"collapseSection");
@@ -1566,11 +1553,12 @@ document.querySelectorAll("[data-collapse-toggle]").forEach(toggle=>toggle.addEv
 }));
 restoreCollapsedPanels();
 refreshCollapseToggles();
+Object.assign(translations.ru,{workerToday:"Сегодня",workerThisMonth:"За месяц"});
+Object.assign(translations.en,{workerToday:"Today",workerThisMonth:"This month"});
+Object.assign(translations.et,{workerToday:"Täna",workerThisMonth:"Sel kuul"});
 function refreshStorePlaceholders(){
-  ["store","manualRecordStore"].forEach(id=>{
-    const select=$(id);
-    if(select?.options?.length) select.options[0].textContent=t("chooseStore");
-  });
+  const placeholder=$("manualRecordStore").querySelector('option[value=""]');
+  if(placeholder)placeholder.textContent=t("chooseStore");
 }
 Object.assign(translations.ru,{headAddExtra:"Добавить дополнительную работу",headCurrentOnly:"Выберите работника, который сейчас относится к вашему отделу.",headStoreUnavailable:"Выберите действующий магазин компании.",headEntryConflict:"Эта запись уже сохранена с другими данными. Закройте форму и обновите список.",headSavedReload:"Запись сохранена. Обновите список, чтобы увидеть её."});
 Object.assign(translations.en,{headAddExtra:"Add additional work",headCurrentOnly:"Select a worker currently assigned to one of your departments.",headStoreUnavailable:"Select an active company store.",headEntryConflict:"This entry was already saved with different details. Close the form and refresh the list.",headSavedReload:"Entry saved. Refresh the list to see it."});
@@ -1617,6 +1605,7 @@ function updateAutoCompButton(profile){
 }
 function applyWorkerPanels(){
   const worker=currentProfile?.role==="worker";
+  $("workerTimeTotals").hidden=!worker;
   const timerOff=worker && currentProfile.show_timer_panels===false;
   const extraOff=worker && currentProfile.show_extra_panels===false;
   document.body.classList.toggle("worker-timer-off",timerOff);
@@ -1631,21 +1620,10 @@ function updateRecordActions(){
 
 function render(){
   updateRecordActions();
-  const timerParts=fmt(currentSeconds()).split(":");
-  $("display").innerHTML=`<span class="timer-value">${timerParts[0]}</span><span class="timer-separator">:</span><span class="timer-value">${timerParts[1]}</span><span class="timer-separator">:</span><span class="timer-value">${timerParts[2]}</span>`;
-  $("status").textContent=running?t("running"):(elapsed?t("paused"):t("stopped"));
-  $("statusDot").className=running?"live-dot on":"live-dot";
-  // Keep controls in sync with the actual timer state.
-  document.body.classList.toggle("worker-finishing",currentProfile?.role==="worker" && (running || elapsed>0));
-  $("start").disabled = running || currentProfile?.show_timer_panels===false;
-  $("finish").disabled = !(running || elapsed > 0);
-  $("cancelTimer").disabled = !(running || elapsed > 0);
+  workerTimer.render();
 
   const selectedWorker=$("worker").value.trim();
-  $("today").textContent=fmt(todayTotalFromDatabase);
-  $("totalWorkerName").textContent=selectedWorker ? selectedWorker : "";
 
-  const workerRecords=selectedWorker ? records.filter(r=>r.worker===selectedWorker) : [];
   // The moderator's history is rendered from its own cache, not the hidden timer worker.
   if(managesRecords()) return;
   // Workers see the latest saved records from Supabase, not the local timer cache.
@@ -1665,7 +1643,6 @@ async function renderWorkerRecentFromSheet(isCurrent=recordsViewGuard()){
   if(currentProfile.show_timer_panels===false)return true;
   const workerName=currentProfile.name,version=++ownRecentVersion;
   const valid=()=>isCurrent() && version===ownRecentVersion;
-  ownRecentRecords=[];
   window._sheetRecentLoaded = false;
   $("history").innerHTML=`<div class="empty">${t("loadingRecords")}</div>`;
   try{
@@ -1676,7 +1653,6 @@ async function renderWorkerRecentFromSheet(isCurrent=recordsViewGuard()){
       const at=parseTimeToSeconds(a.start)||0, bt=parseTimeToSeconds(b.start)||0;
       return (bd?.year||0)-(ad?.year||0) || (bd?.month||0)-(ad?.month||0) || (bd?.day||0)-(ad?.day||0) || bt-at;
     }).slice(0,5);
-    ownRecentRecords=recent;
     if(!recent.length){
       $("history").innerHTML=`<div class="empty">${t("noRecords")}</div>`;
       $("recordsCount").textContent="0";
@@ -1692,7 +1668,7 @@ async function renderWorkerRecentFromSheet(isCurrent=recordsViewGuard()){
           <div class="history-sub">${escapeReportText(r.store||t("noStore"))}</div>
         </div>
         <div class="history-date">${escapeReportText(date)}<br>${escapeReportText(r.start||"—")}–${escapeReportText(r.end||"—")}</div>
-        <div class="history-duration">${fmt(duration)}${ownEntryActions("timer",r.original)}</div>
+        <div class="history-duration">${fmt(duration)}</div>
       </div>`;
     }).join("");
     $("recordsCount").textContent=String(recent.length);
@@ -1707,9 +1683,7 @@ async function renderWorkerRecentFromSheet(isCurrent=recordsViewGuard()){
   }
 }
 
-async function syncRecordToSupabase(r){
-  if(!currentUser || !currentProfile?.id || currentProfile.role !== "worker") return {ok:false,skipped:true};
-
+function workRecordTimes(r){
   const startLocal=new Date(r.start);
   const endLocal=new Date(r.end);
   const workDate=[startLocal.getFullYear(),pad(startLocal.getMonth()+1),pad(startLocal.getDate())].join("-");
@@ -1718,6 +1692,48 @@ async function syncRecordToSupabase(r){
 
   const duration=Math.max(0, Math.round(r.duration || recordDurationSeconds(r)));
   const assemblySeconds=duration;
+  return {
+    work_date:workDate,
+    start_time:startTime,
+    end_time:endTime,
+    duration_seconds:duration,
+    assembly_seconds:assemblySeconds,
+    source_sheet:null,
+    source_row:null
+  };
+}
+
+async function sendTimerRecord(payload,isCurrent){
+  if(!isCurrent())throw Error("account_changed");
+  let {error}=await supabaseClient.from("work_records").insert(payload);
+  if(!error)return;
+  if(error.code==="23503" && isCurrent()){
+    // An offline shift may outlive a store or department. Preserve its recorded store name.
+    const fields={...payload};
+    for(const [table,column] of [["stores","store_id"],["departments","department_id"]]){
+      if(!fields[column]||!isCurrent())continue;
+      const ref=await supabaseClient.from(table).select("id").eq("id",fields[column]).eq("company_id",fields.company_id).maybeSingle();
+      if(ref.error)throw ref.error;
+      if(!ref.data)fields[column]=null;
+    }
+    if(!isCurrent())throw Error("account_changed");
+    ({error}=await supabaseClient.from("work_records").insert(fields));
+    if(!error)return;
+  }
+  if(error.code==="23505" && isCurrent()){
+    const existing=await supabaseClient.from("work_records").select("id").eq("id",payload.id)
+      .eq("company_id",payload.company_id).eq("user_id",payload.user_id).maybeSingle();
+    if(existing.error)throw existing.error;
+    if(existing.data)return;
+  }
+  throw error;
+}
+
+async function syncRecordToSupabase(r){
+  if(!currentUser || !currentProfile?.id || currentProfile.role !== "worker") return {ok:false,skipped:true};
+
+  const times=workRecordTimes(r);
+  const {work_date:workDate,start_time:startTime,end_time:endTime}=times;
   const departmentId=currentProfile.department_id || null;
 
   let storeId=null;
@@ -1740,7 +1756,7 @@ async function syncRecordToSupabase(r){
   if(existingError) throw existingError;
   if(existing && existing.length) {
     if(currentProfile?.role === "worker") renderWorkerRecentFromSheet().catch(()=>{});
-    refreshTodayTotalFromDatabase().catch(()=>{});
+    refreshWorkerTimeTotals().catch(()=>{});
     return {ok:true,duplicate:true};
   }
 
@@ -1750,17 +1766,11 @@ async function syncRecordToSupabase(r){
     department_id:departmentId,
     store_id:storeId,
     store_name:r.store ? String(r.store).trim() : null,
-    work_date:workDate,
-    start_time:startTime,
-    end_time:endTime,
-    duration_seconds:duration,
-    assembly_seconds:assemblySeconds,
-    source_sheet:null,
-    source_row:null
+    ...times
   }).select("id").single();
   if(error) throw error;
   if(currentProfile?.role === "worker") renderWorkerRecentFromSheet().catch(()=>{});
-  refreshTodayTotalFromDatabase().catch(()=>{});
+  refreshWorkerTimeTotals().catch(()=>{});
   return {ok:true,id:data?.id || null};
 }
 
@@ -1809,6 +1819,7 @@ $("manualRecordSave").onclick=async()=>{
     if(!result.ok) throw new Error(t("manualSaveFailed"));
     $("manualRecordStart").value="";$("manualRecordEnd").value="";
     resetSavedEntryDate("manualRecordDate",date);
+    workerTimer.closeSavedManual();
     setManualStatus("manualRecordStatus",result.duplicate?t("manualRecordDuplicate"):t("manualRecordSaved"),"ok");
     // syncRecordToSupabase already refreshes the recent list and today's total.
   }catch(err){
@@ -1872,46 +1883,6 @@ $("manualWorkSave").onclick=async()=>{
     if(isCurrent())setManualStatus("manualWorkStatus","❌ "+String(err?.message||err||t("manualWorkSaveFailed")),"err");
   }finally{if(isCurrent())button.disabled=false;}
 };
-
-async function syncAfterGoogleSave(r){
-  try{
-    const result=await syncRecordToSupabase(r);
-    r.supabaseSynced=!!result.ok;
-    r.supabaseSyncError="";
-    save();
-    return !!result.ok;
-  }catch(err){
-    r.supabaseSynced=false;
-    r.supabaseSyncError=String(err?.message || err || "Ошибка Supabase");
-    save();
-    return false;
-  }
-}
-
-$("start").onclick=()=>{if(currentProfile?.role==="worker" && currentProfile.show_timer_panels!==false && !running){
-  // A new record starts only after the previous session has been finalized.
-  startedAt=Date.now()/1000;
-  elapsed=0;
-  running=true;
-  saveActiveSession(startedAt);
-  interval=setInterval(()=>{
-    saveActiveSession(Date.now()/1000);
-    render();
-  },1000);
-  render();
-}};
-
-$("cancelTimer").onclick=()=>{
-  if(!(running || elapsed>0)) return;
-  running=false;
-  clearInterval(interval);
-  startedAt=null;
-  elapsed=0;
-  clearActiveSession();
-  setTimerSync("cancelled");
-  render();
-};
-
 
 let errorRecords = [];
 
@@ -1980,25 +1951,36 @@ async function loadErrorRecords() {
   }
 }
 
-function localDateISO(){
-  const d=new Date();
+function localDateISO(d=new Date()){
   return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 }
-async function refreshTodayTotalFromDatabase(isCurrent=recordsViewGuard()){
-  if(!isCurrent()) return false;
-  if(!currentUser?.id || !currentProfile?.company_id || currentProfile.role!=="worker"){
-    todayTotalFromDatabase=0;render();return;
+async function refreshWorkerTimeTotals(isCurrent=recordsViewGuard()){
+  if(!isCurrent() || currentProfile?.role!=="worker")return false;
+  const version=++workerTotalsVersion,company=currentProfile.company_id,user=currentUser.id;
+  const now=new Date(),today=localDateISO(now),first=today.slice(0,7)+"-01";
+  const next=localDateISO(new Date(now.getFullYear(),now.getMonth()+1,1));
+  if(workerTotalsDay!==today)$("today").textContent=$("workerMonthTotal").textContent="—";
+  workerTotalsDay=today;
+  try{
+    const rows=await allAccountRows(()=>supabaseClient.from("work_records")
+      .select("work_date,duration_seconds,assembly_seconds,start_time,end_time")
+      .eq("company_id",company).eq("user_id",user).gte("work_date",first).lt("work_date",next)
+      .order("work_date").order("id"));
+    if(version!==workerTotalsVersion || !isCurrent())return false;
+    let daySeconds=0,monthSeconds=0;
+    for(const row of rows){
+      const seconds=Number(row.duration_seconds??row.assembly_seconds??
+        recordDurationSeconds({start:row.start_time,end:row.end_time}));
+      monthSeconds+=seconds;
+      if(row.work_date===today)daySeconds+=seconds;
+    }
+    $("today").textContent=fmt(daySeconds);
+    $("workerMonthTotal").textContent=fmt(monthSeconds);
+    return true;
+  }catch{
+    if(version===workerTotalsVersion && isCurrent())$("today").textContent=$("workerMonthTotal").textContent="—";
+    return false;
   }
-  const {data,error}=await supabaseClient.from("work_records")
-    .select("duration_seconds,assembly_seconds")
-    .eq("company_id",currentProfile.company_id)
-    .eq("user_id",currentUser.id)
-    .eq("work_date",localDateISO());
-  if(!isCurrent()) return false;
-  if(error) throw error;
-  todayTotalFromDatabase=(data||[]).reduce((sum,row)=>sum+Number(row.duration_seconds??row.assembly_seconds??0),0);
-  render();
-  return true;
 }
 function displayDateToISO(value){
   const m=String(value||"").match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
@@ -2164,7 +2146,7 @@ $("reportSend").onclick = sendErrorReport;
 async function loadWorkerStores(isCurrent,preserveSelection=false){
   const sel=$("store");
   if(!currentProfile?.company_id){
-    sel.innerHTML=`<option value="">${escapeReportText(t("chooseStore"))}</option>`;
+    sel.replaceChildren();
     return;
   }
   const {data,error}=await supabaseClient
@@ -2176,12 +2158,12 @@ async function loadWorkerStores(isCurrent,preserveSelection=false){
   if(!isCurrent())return;
   if(error) throw error;
   const selected=preserveSelection && sel.value,manualStore=preserveSelection && $("manualRecordStore").value;
-  const options=`<option value="">${escapeReportText(t("chooseStore"))}</option>` + (data||[])
-    .map(st=>`<option value="${escapeReportText(st.name)}">${escapeReportText(st.name)}</option>`)
+  const options=(data||[])
+    .map(st=>`<option data-store-id="${escapeReportText(st.id)}" value="${escapeReportText(st.name)}">${escapeReportText(st.name)}</option>`)
     .join("");
   sel.innerHTML=options;
-  $("manualRecordStore").innerHTML=options;
-  if(selected && (data||[]).some(s=>s.name===selected))sel.value=selected;
+  sel.value=selected||"";
+  $("manualRecordStore").innerHTML=`<option value="">${escapeReportText(t("chooseStore"))}</option>`+options;
   if(manualStore && (data||[]).some(s=>s.name===manualStore))$("manualRecordStore").value=manualStore;
 }
 
@@ -2224,22 +2206,20 @@ async function loadMyProfile(user,isCurrent=()=>currentUser?.id===user.id,{resto
       departmentName=dep?.name || "";
     }
     currentProfile.department_name=departmentName;
-    $("totalWorkerName").textContent=userName;
     $("monthlyRecordsBtn").style.display="";
-    if(data.show_timer_panels!==false || localStorage.getItem(ACTIVE_KEY))await loadWorkerStores(isCurrent);
+    if(data.show_timer_panels!==false)await loadWorkerStores(isCurrent);
     if(!isCurrent()) return false;
     if(data.show_timer_panels!==false)await renderWorkerRecentFromSheet();
     if(!isCurrent()) return false;
     if(data.show_extra_panels!==false)await loadManualWorkForUser(currentUser.id,userName);
     if(!isCurrent()) return false;
-    await refreshTodayTotalFromDatabase();
+    await refreshWorkerTimeTotals();
     if(!isCurrent()) return false;
     if($("info")) $("info").innerHTML=t("info");
   } else {
     // Non-workers are authenticated successfully but do not create time entries.
     $("worker").value="";
     $("worker").disabled=true;
-    $("totalWorkerName").textContent="";
     $("monthlyRecordsBtn").style.display="none";
     $("start").disabled=true;
     $("finish").disabled=true;
@@ -2269,6 +2249,7 @@ async function loadMyProfile(user,isCurrent=()=>currentUser?.id===user.id,{resto
   $("authScreen").classList.remove("show");
   updateAutoCompButton(data);
   applyLanguage();
+  await workerTimer.attach(restoreLegacyLanguage);
   return true;
 }
 
@@ -2363,6 +2344,7 @@ $("passwordOverlay").addEventListener("click",event=>{
 let authLoadVersion=0,authLoadBusy=false,authListenerInstalled=false;
 function setAuthView(mode){
   window.ETimerResetAutoReport?.();
+  workerTimer.hideAccount(mode);
   const login=mode==="login",failed=mode==="error";
   $("authScreen").classList.add("show");
   $("authForm").hidden=!login;
@@ -2434,8 +2416,7 @@ async function restoreAccountSession(){
     }
     currentUser=session.user;
     if(await loadMyProfile(currentUser,isCurrent,{restoreLegacyLanguage:true})===false || !isCurrent()) return;
-    // Recover only after a valid profile is loaded, including a successful retry.
-    if(currentProfile?.role==="worker")await recoverClosedSession();
+
   }catch(err){
     if(isCurrent()) showAccountLoadFailure();
   }finally{
@@ -2463,96 +2444,9 @@ async function initAuth(){
   await restoreAccountSession();
 }
 
-async function finishCurrentSession(endDate, durationOverride){
-  let worker=$("worker").value;
-  let store=$("store").value.trim();
-  if(!worker || !store) return null;
-  const duration=Math.max(0, Math.round(durationOverride != null ? durationOverride : currentSeconds()));
-  if(duration<1) return null;
-  const end=endDate instanceof Date ? endDate : new Date();
-  const start=new Date(end.getTime()-duration*1000);
-  const r={start:start.toISOString(),end:end.toISOString(),duration,store,worker,department:currentProfile?.department_name||"",synced:false};
-  records.push(r);save();
-  running=false;clearInterval(interval);startedAt=null;elapsed=0;clearActiveSession();
-  lastFinishedRecord=r;
-  render();
-  return r;
-}
-
-$("finish").onclick=async()=>{
- let worker=$("worker").value;
- let store=$("store").value.trim();
- if(!worker){setTimerSync("timerWorkerRequired","err");return}
- if(!store){setTimerSync("timerStoreRequired","err");return}
- let r=await finishCurrentSession(new Date());
- if(!r) return;
-
-  // Supabase is now the primary save path: the user does not wait for Google Sheets.
-  setTimerSync("timerSaving","wait");
-  try{
-    const supa=await syncRecordToSupabase(r);
-    r.supabaseSynced=!!supa.ok;
-    save();
-    if(supa.ok){
-      setTimerSync("timerSaved","ok");
-      // The save helper already requests the updated recent list once.
-    }else{
-      throw new Error(t("timerSaveFailed"));
-    }
-  }catch(err){
-    r.supabaseSynced=false;
-    r.supabaseSyncError=String(err?.message || err || t("timerSaveFailed"));
-    save();
-    setTimerSync("timerSaveFailed","err",r.supabaseSyncError);
-    return;
-  }
-
-  // Google Sheets is synchronized only by the server-side cron worker.
-  // Never call Google Sheets directly from the browser.
-  r.googleSynced=false;
-  r.googleSyncPending=true;
-  save();
-};
-
-async function recoverClosedSession(){
-  const raw=localStorage.getItem(ACTIVE_KEY);
-  if(!raw) return;
-  let session;
-  try{session=JSON.parse(raw)}catch(e){clearActiveSession();return}
-  if(!session || !session.startedAt || !session.lastObservedAt){clearActiveSession();return}
-  const duration=Math.round(Math.max(0, Number(session.lastObservedAt)-Number(session.startedAt)));
-  if(duration<1){clearActiveSession();return}
-  if(session.worker) $("worker").value=session.worker;
-  if(session.store) $("store").value=session.store;
-  const r={
-    start:new Date(Number(session.startedAt)*1000).toISOString(),
-    end:new Date(Number(session.lastObservedAt)*1000).toISOString(),
-    duration,
-    store:session.store||"",
-    worker:session.worker||"",
-    department:session.department||currentProfile?.department_name||"",
-    synced:false
-  };
-  records.push(r); save(); clearActiveSession();
-  running=false; startedAt=null; elapsed=0;
-  render();
-  if(r.worker && r.store){
-    try{
-      const supa=await syncRecordToSupabase(r);
-      r.supabaseSynced=!!supa.ok;
-      r.supabaseSyncError=supa.ok?"":String(supa.error||"Ошибка Supabase");
-      save();
-    }catch(err){
-      r.supabaseSynced=false;
-      r.supabaseSyncError=String(err?.message||err||"Ошибка Supabase");
-      save();
-    }
-  }
-}
-
 // Monthly records view — reads the worker's own records from Google Sheets via Apps Script.
 let sheetRecordsCache=null,monthlyLoadVersion=0;
-let ownRecentRecords=[],ownRecentVersion=0;
+let ownRecentVersion=0;
 const MONTH_NAMES={
   ru:["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"],
   en:["January","February","March","April","May","June","July","August","September","October","November","December"],
@@ -2611,7 +2505,11 @@ function manualWorkContextMatches(scope){
 }
 function resetManualWorkAccountState(){
   if($("headEntry").open)$("headEntry").close();
-  closeMonthlyRecords();sheetRecordsCache=null;ownRecentRecords=[];ownRecentVersion++;
+  closeMonthlyRecords();sheetRecordsCache=null;ownRecentVersion++;
+  workerTotalsVersion++;workerTotalsDay="";
+  $("workerTimeTotals").hidden=true;
+  $("today").textContent=$("workerMonthTotal").textContent="—";
+  $("store").replaceChildren();
   $("monthlyBody").replaceChildren();
   if($("templateManager")?.open)$("templateManager").close();
   if($("departmentPanel").open)$("departmentPanel").close();
@@ -2631,7 +2529,7 @@ function resetManualWorkAccountState(){
   setManualStatus("manualRecordStatus","");
   setManualStatus("manualWorkStatus","");
   for(const id of ["manualReportRecord","manualReportStatus","manualEditStatus"]){$(id).textContent="";}
-  for(const id of ["manualReportComment","manualEditWorker","manualEditDepartment","manualEditDate","manualEditType","manualEditStart","manualEditEnd","manualEditQuantity","manualWorkType","manualWorkStart","manualWorkEnd","manualWorkQuantity"]){$(id).value="";}
+  for(const id of ["manualReportComment","manualEditWorker","manualEditDepartment","manualEditDate","manualEditType","manualEditStart","manualEditEnd","manualEditQuantity","manualRecordStart","manualRecordEnd","manualRecordStore","manualWorkType","manualWorkStart","manualWorkEnd","manualWorkQuantity"]){$(id).value="";}
   for(const id of ["manualRecordSave","manualWorkSave","manualReportSend","manualEditSave"]){$(id).disabled=false;}
 }
 async function refreshSelectedManualWork(){
@@ -4555,7 +4453,7 @@ async function changeOwnEntry(draft,action,values={}){
 async function refreshAfterOwnEntry(draft,message){
   if(!draft.view())return;
   const tasks=draft.kind==="manual"?[refreshSelectedManualWork()]:[
-    renderWorkerRecentFromSheet(draft.view),refreshTodayTotalFromDatabase(draft.view)
+    renderWorkerRecentFromSheet(draft.view),refreshWorkerTimeTotals(draft.view)
   ];
   if(draft.kind==="timer" && $("monthlyOverlay").classList.contains("show"))
     tasks.push(reloadMonthlyRecords(currentProfile.name));
@@ -4584,7 +4482,6 @@ function ownListActions(container,kind,findRow){
     }finally{button.disabled=false;}
   });
 }
-ownListActions($("history"),"timer",id=>ownRecentRecords.find(r=>r.original?.id===id)?.original);
 ownListActions($("monthlyBody"),"timer",id=>sheetRecordsCache?.find(r=>r.original?.id===id)?.original);
 ownListActions($("manualWorkList"),"manual",id=>manualWorkRecordsCache.find(r=>r.id===id));
 
@@ -4968,7 +4865,7 @@ async function refreshVisibleRecords(onlyPanelChanges=false){
     const results=await Promise.allSettled(profile.role==="worker" ? [
       profile.show_timer_panels ? renderWorkerRecentFromSheet(isCurrent) : true,
       profile.show_extra_panels ? loadManualWorkForUser(currentUser.id,profile.name,false,isCurrent) : true,
-      refreshTodayTotalFromDatabase(isCurrent)
+      refreshWorkerTimeTotals(isCurrent)
     ] : [renderModeratorRecent(false,isCurrent)]);
     if(!isCurrent()) return;
     const failed=results.some(result=>result.status==="rejected" || result.value===false);
@@ -5027,34 +4924,6 @@ document.querySelectorAll(".lang-btn").forEach(btn=>btn.onclick=()=>{selectUserL
 applyLanguage();
 initAuth();
 
-// iOS/PWA may not fire a close event reliably. We keep the latest observed
-// timestamp locally, so an interrupted session is finalized on the next open.
-window.addEventListener("pagehide",()=>{
-  if(!running) return;
-  saveActiveSession(Date.now()/1000);
-  // Best-effort immediate finalization. If the browser suspends before the
-  // request completes, recoverClosedSession() will sync it next time.
-  const duration=Math.round(currentSeconds());
-  if(duration<1) return;
-  const end=new Date();
-  const start=new Date(end.getTime()-duration*1000);
-  const r={start:start.toISOString(),end:end.toISOString(),duration,store:$("store").value||"",worker:$("worker").value||"",synced:false};
-  records.push(r);save();clearActiveSession();
-  running=false;clearInterval(interval);startedAt=null;elapsed=0;
-  Promise.resolve().then(async()=>{
-    try{
-      const supa=await syncRecordToSupabase(r);
-      r.supabaseSynced=!!supa.ok;
-      r.supabaseSyncError=supa.ok?"":String(supa.error||"Ошибка Supabase");
-      save();
-    }catch(err){
-      r.supabaseSynced=false;
-      r.supabaseSyncError=String(err?.message||err||"Ошибка Supabase");
-      save();
-    }
-  });
-});
-
 </script>
 <script>
 function mobileDateDays(year,month){return new Date(Number(year),Number(month),0).getDate()}
@@ -5112,7 +4981,9 @@ function setupMobileDatePickers(){
 }
 function updateClock(){
   const d=new Date();
-  $("clock").textContent=[pad(d.getHours()),pad(d.getMinutes()),pad(d.getSeconds())].join(":");
+  $("clock").textContent=[pad(d.getHours()),pad(d.getMinutes())].join(":");
+  workerTimer.tick();
+  if(!document.hidden && workerTotalsDay && workerTotalsDay!==localDateISO(d))void refreshWorkerTimeTotals();
   setDateToday(false);
   refreshTimerSync();
 }
@@ -5134,7 +5005,7 @@ function resetSavedEntryDate(inputId,savedDate){
 function setDateToday(resetManualDates=true){
   const d=new Date();
   const iso=[d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join("-");
-  $("date").textContent=[pad(d.getDate()),pad(d.getMonth()+1),d.getFullYear()].join(".");
+
   for(const id of ["manualRecordDate","manualWorkDate"]){
     const input=$(id);
     const automatic=!input.dataset.datePinned && (!input.value||input.value===input.dataset.defaultDate);
