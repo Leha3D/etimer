@@ -1,6 +1,10 @@
 /* Worker timer, V110. Account/company drafts and completed, unacknowledged entries
    share an IndexedDB transaction, so terminating a page cannot split a finish. */
 const timerWords110={
+  timerDiscard:["Отменить таймер","Discard timer","Tühista taimer"],
+  timerDiscardQuestion:["Отменить таймер?","Discard this timer?","Kas tühistada taimer?"],
+  timerDiscardMessage:["Время этой сессии не будет сохранено.","The time from this session won’t be saved.","Selle seansi aega ei salvestata."],
+  carCompPaused:["Автокомпенсация временно недоступна","Car compensation is temporarily unavailable","Sõiduhüvitis pole ajutiselt saadaval"],
   timerHeading:["Таймер","Timer","Taimer"],timerStart:["Старт","Start","Alusta"],
   timerManual:["Добавить вручную","Add manually","Lisa käsitsi"],
   timerManualSave:["Сохранить запись","Save entry","Salvesta kirje"],
@@ -22,6 +26,7 @@ function createWorkerTimer({element:$,translate:t,format,status,owner,send,refre
   const oldKey="eugesta_active_session_v1",signal="etimer.timer.change.v110";
   const oldWorker=localStorage.getItem("eugesta_worker");
   const store=$("store"),dialog=$("timerRecovery"),endInput=$("recoveryEnd");
+  const discard=$("discardTimerDialog");
   const fields=$("manualRecordContent"),manualToggle=$("timerManualToggle");
   const channel=typeof BroadcastChannel==="function"?new BroadcastChannel(signal):null;
   const masks=["abcdef","bc","abdeg","abcdg","bcfg","acdfg","acdefg","abc","abcdefg","abcdfg"];
@@ -108,6 +113,7 @@ function createWorkerTimer({element:$,translate:t,format,status,owner,send,refre
     const ctx=context,ready=current(ctx)&&ctx.ready,enabled=owner()?.show_timer_panels!==false;
     const draft=ready&&ctx.state.active,active=!!draft&&ctx.runId===draft.id,review=!!draft&&!active;
     const busy=!ready||ctx.busy;
+    if(discard.open && discard.dataset.timerId!==draft?.id)discard.close();
     document.body.classList.toggle("worker-finishing",!!draft);
     $("display").classList.toggle("timer-running",active);
     $("start").hidden=!!draft;$("start").disabled=busy||!enabled;
@@ -240,7 +246,20 @@ function createWorkerTimer({element:$,translate:t,format,status,owner,send,refre
     }catch{if(current(ctx)){status("timerStorage","err");if(dialog.open)$("recoveryError").textContent=t("timerStorage");}}
     finally{if(current(ctx)){ctx.busy=false;render();if(ctx.state.active&&!ctx.runId&&!ctx.prompted)review(ctx);}}
   }
-  $("start").onclick=()=>action("start");$("finish").onclick=()=>action("finish");$("cancelTimer").onclick=()=>action("cancel");
+  $("start").onclick=()=>action("start");$("finish").onclick=()=>action("finish");
+  $("cancelTimer").onclick=()=>{
+    const ctx=context;
+    if(!current(ctx)||!ctx.ready||ctx.busy||!ctx.runId||discard.open)return;
+    discard.dataset.timerId=ctx.runId;
+    discard.showModal();
+  };
+  $("keepTimer").onclick=()=>discard.close();
+  $("confirmDiscardTimer").onclick=()=>{
+    if(!discard.open)return;
+    const id=discard.dataset.timerId;
+    discard.close();
+    if(current(context) && context.runId===id)void action("cancel");
+  };
   $("reviewTimer").onclick=()=>{if(current(context))review(context);};
   $("recoveryContinue").onclick=()=>action("resume");$("recoveryFinish").onclick=()=>action("recover");
   async function flush(ctx){

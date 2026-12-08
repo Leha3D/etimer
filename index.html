@@ -586,7 +586,7 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 
 <link rel="stylesheet" href="department-tools.css?v=1092">
-<link rel="stylesheet" href="worker-timer.css?v=1102">
+<link rel="stylesheet" href="worker-timer.css?v=1103">
 </head>
 <body>
 
@@ -643,7 +643,7 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
         <img src="etimer-mark.png" width="1463" height="1075" alt="" aria-hidden="true" draggable="false">
       </button>
     </div>
-    <button id="autoCompBtn" class="auto-launch" type="button" hidden aria-haspopup="dialog" data-i18n-aria="autoComp" aria-label="Car compensation" title="Car compensation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10 2.1-5.1A2 2 0 0 1 8 3.8h8a2 2 0 0 1 1.9 1.1L20 10M4 10h16l1 2v5H3v-5l1-2Zm0 7v2.3m16-2.3v2.3M6 13.5h2m8 0h2"/></svg></button>
+    <button id="autoCompBtn" class="auto-launch" type="button" hidden disabled aria-haspopup="dialog" data-i18n-aria="autoComp" aria-label="Car compensation" title="Car compensation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10 2.1-5.1A2 2 0 0 1 8 3.8h8a2 2 0 0 1 1.9 1.1L20 10M4 10h16l1 2v5H3v-5l1-2Zm0 7v2.3m16-2.3v2.3M6 13.5h2m8 0h2"/></svg></button>
     <div class="menu-panel" id="menuPanel">
       <div class="menu-actions">
         <button class="menu-action menu-install" id="installMenuBtn" type="button" data-i18n-aria="installApp" aria-label="Установить ETimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3M15 3v12m-4-4 4 4 4-4"/></svg><span class="menu-tooltip" data-i18n="installApp">Установить ETimer</span></button>
@@ -664,6 +664,14 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
     </div>
   </header>
 
+  <dialog id="discardTimerDialog" aria-labelledby="discardTimerTitle" aria-describedby="discardTimerMessage">
+    <h3 id="discardTimerTitle" data-i18n="timerDiscardQuestion">Отменить таймер?</h3>
+    <p id="discardTimerMessage" data-i18n="timerDiscardMessage">Время этой сессии не будет сохранено.</p>
+    <div class="recovery-actions">
+      <button type="button" class="timer-primary" id="keepTimer" data-i18n="timerContinue" autofocus>Продолжить отсчёт</button>
+      <button type="button" class="timer-danger" id="confirmDiscardTimer" data-i18n="timerDiscard">Отменить таймер</button>
+    </div>
+  </dialog>
   <dialog id="timerRecovery" aria-labelledby="timerRecoveryTitle">
     <h3 id="timerRecoveryTitle" data-i18n="timerUnfinished">Незавершённый таймер</h3>
     <p id="recoveryDescription"></p>
@@ -688,14 +696,14 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
     <div id="display" role="timer" aria-live="off"><span id="timerFigures" aria-hidden="true"></span><span id="timerText">00:00:00</span></div>
     <input id="worker" type="hidden">
     <div class="field store-field"><label for="store" data-i18n="storeLabel">Магазин</label><div class="timer-store-select">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l2-6h14l2 6M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 13v7h14v-7M10 20v-5h4v5"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="timerStoreMark" d="M3 10l2-6h14l2 6M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 13v7h14v-7M10 20v-5h4v5"/></svg>
       <select id="store" aria-describedby="timerStoreHint"></select>
-      <span id="timerStoreHint" data-i18n="chooseStore">Выберите магазин</span>
+      <span class="store-hint" id="timerStoreHint" data-i18n="chooseStore">Выберите магазин</span>
     </div></div>
     <div class="timer-actions">
       <button type="button" class="timer-primary" id="start"><span aria-hidden="true">▶</span><span data-i18n="timerStart">Старт</span></button>
       <button type="button" class="timer-primary" id="finish" hidden><span aria-hidden="true">■</span><span data-i18n="finish">Закончить</span></button>
-      <button type="button" class="timer-secondary" id="cancelTimer" hidden><span aria-hidden="true">↶</span><span data-i18n="cancel">Отменить</span></button>
+      <button type="button" id="cancelTimer" hidden aria-haspopup="dialog" aria-controls="discardTimerDialog" data-i18n-aria="timerDiscard" aria-label="Отменить таймер" title="Отменить таймер"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
       <button type="button" class="timer-secondary" id="reviewTimer" hidden data-i18n="timerReview">Восстановить таймер</button>
     </div>
     <div id="sync" class="sync" role="status"></div>
@@ -703,8 +711,14 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
       <button id="timerManualToggle" type="button" aria-controls="manualRecordContent" aria-expanded="false"><span aria-hidden="true">＋</span><span data-i18n="timerManual">Добавить вручную</span><span class="manual-chevron" aria-hidden="true"></span></button>
         <div id="manualRecordContent" hidden>
         <div class="manual-grid">
-          <div><label for="manualRecordDate" data-i18n="dateLabel">Дата</label><input id="manualRecordDate" type="date"><div class="mobile-date-picker" data-date-input="manualRecordDate"><select class="mobile-date-day" aria-label="Day"></select><span class="mobile-date-dot">.</span><select class="mobile-date-month" aria-label="Month"></select><span class="mobile-date-dot">.</span><select class="mobile-date-year" aria-label="Year"></select></div></div>
-          <div><label for="manualRecordStore" data-i18n="storeLabel">Магазин</label><select id="manualRecordStore"><option value="">Выберите магазин</option></select></div>
+          <div><label for="manualRecordDate" data-i18n="dateLabel">Дата</label><div class="manual-date-control">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18"/></svg>
+            <input id="manualRecordDate" type="date"><div class="mobile-date-picker" data-date-input="manualRecordDate"><select class="mobile-date-day" aria-label="Day"></select><span class="mobile-date-dot">.</span><select class="mobile-date-month" aria-label="Month"></select><span class="mobile-date-dot">.</span><select class="mobile-date-year" aria-label="Year"></select></div></div></div>
+          <div><label for="manualRecordStore" data-i18n="storeLabel">Магазин</label><div class="timer-store-select">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#timerStoreMark"/></svg>
+            <select id="manualRecordStore" aria-describedby="manualStoreHint"></select>
+            <span class="store-hint" id="manualStoreHint" data-i18n="chooseStore">Выберите магазин</span>
+          </div></div>
           <div><label for="manualRecordStart" data-i18n="manualStart">Начало</label><input id="manualRecordStart" type="time" step="1"></div>
           <div><label for="manualRecordEnd" data-i18n="manualEnd">Окончание</label><input id="manualRecordEnd" type="time" step="1"></div>
           <div class="full"><button id="manualRecordSave" class="manual-save" type="button" data-i18n="timerManualSave">Сохранить запись</button></div>
@@ -1299,7 +1313,7 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
   </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="worker-timer.js?v=1102"></script>
+<script src="worker-timer.js?v=1103"></script>
 <script>
 
 
@@ -1556,10 +1570,6 @@ refreshCollapseToggles();
 Object.assign(translations.ru,{workerToday:"Сегодня",workerThisMonth:"За месяц"});
 Object.assign(translations.en,{workerToday:"Today",workerThisMonth:"This month"});
 Object.assign(translations.et,{workerToday:"Täna",workerThisMonth:"Sel kuul"});
-function refreshStorePlaceholders(){
-  const placeholder=$("manualRecordStore").querySelector('option[value=""]');
-  if(placeholder)placeholder.textContent=t("chooseStore");
-}
 Object.assign(translations.ru,{headAddExtra:"Добавить дополнительную работу",headCurrentOnly:"Выберите работника, который сейчас относится к вашему отделу.",headStoreUnavailable:"Выберите действующий магазин компании.",headEntryConflict:"Эта запись уже сохранена с другими данными. Закройте форму и обновите список.",headSavedReload:"Запись сохранена. Обновите список, чтобы увидеть её."});
 Object.assign(translations.en,{headAddExtra:"Add additional work",headCurrentOnly:"Select a worker currently assigned to one of your departments.",headStoreUnavailable:"Select an active company store.",headEntryConflict:"This entry was already saved with different details. Close the form and refresh the list.",headSavedReload:"Entry saved. Refresh the list to see it."});
 Object.assign(translations.et,{headAddExtra:"Lisa lisatöö",headCurrentOnly:"Vali töötaja, kes töötab praegu mõnes sinu osakonnas.",headStoreUnavailable:"Vali ettevõtte aktiivne kauplus.",headEntryConflict:"See kirje on juba teiste andmetega salvestatud. Sulge vorm ja värskenda nimekirja.",headSavedReload:"Kirje salvestati. Selle nägemiseks värskenda nimekirja."});
@@ -1576,9 +1586,15 @@ function refreshMenuProfileTags(){
   const departmentName=currentProfile.department_name||"";
   menuTags.innerHTML=`<span class="menu-profile-tag">${escapeReportText(roleLabel)}</span>${departmentName?`<span class="menu-profile-tag department">${escapeReportText(departmentName)}</span>`:""}`;
 }
+// Switch back on when the car-compensation form is ready.
+const carCompensationPaused=true;
+$("autoCompBtn").disabled=carCompensationPaused;
 function applyLanguage(){
   document.documentElement.lang=lang;
-  $("autoCompBtn").title=t("autoComp");
+  const carButton=$("autoCompBtn");
+  carButton.dataset.i18nAria=carCompensationPaused?"carCompPaused":"autoComp";
+  carButton.title=t(carButton.dataset.i18nAria);
+  $("cancelTimer").title=t("timerDiscard");
   $("reportBtn").title=t("reportError");
   document.querySelectorAll("[data-own-edit],[data-own-delete]").forEach(b=>{
     b.title=t(b.hasAttribute("data-own-edit")?"editAction":"deleteAction");
@@ -1591,7 +1607,6 @@ function applyLanguage(){
   applyEnglishText();
   refreshTimerSync();
   refreshCollapseToggles();
-  refreshStorePlaceholders();
   refreshMenuProfileTags();
   render();
   if(currentProfile?.role==="worker" && currentUser?.id) renderManualWorkRecords();
@@ -2146,7 +2161,7 @@ $("reportSend").onclick = sendErrorReport;
 async function loadWorkerStores(isCurrent,preserveSelection=false){
   const sel=$("store");
   if(!currentProfile?.company_id){
-    sel.replaceChildren();
+    sel.replaceChildren();$("manualRecordStore").replaceChildren();
     return;
   }
   const {data,error}=await supabaseClient
@@ -2163,8 +2178,8 @@ async function loadWorkerStores(isCurrent,preserveSelection=false){
     .join("");
   sel.innerHTML=options;
   sel.value=selected||"";
-  $("manualRecordStore").innerHTML=`<option value="">${escapeReportText(t("chooseStore"))}</option>`+options;
-  if(manualStore && (data||[]).some(s=>s.name===manualStore))$("manualRecordStore").value=manualStore;
+  $("manualRecordStore").innerHTML=options;
+  $("manualRecordStore").value=manualStore||"";
 }
 
 async function loadMyProfile(user,isCurrent=()=>currentUser?.id===user.id,{restoreLegacyLanguage=false}={}){
@@ -2509,7 +2524,7 @@ function resetManualWorkAccountState(){
   workerTotalsVersion++;workerTotalsDay="";
   $("workerTimeTotals").hidden=true;
   $("today").textContent=$("workerMonthTotal").textContent="—";
-  $("store").replaceChildren();
+  $("store").replaceChildren();$("manualRecordStore").replaceChildren();
   $("monthlyBody").replaceChildren();
   if($("templateManager")?.open)$("templateManager").close();
   if($("departmentPanel").open)$("departmentPanel").close();
@@ -4895,14 +4910,14 @@ document.addEventListener("visibilitychange",()=>{
 let autoCompEpoch=0,autoCompFeature;
 window.ETimerResetAutoReport=()=>{
   autoCompEpoch++;autoCompFeature?.reset();
-  $("autoCompBtn").hidden=true;$("autoCompBtn").disabled=false;
+  $("autoCompBtn").hidden=true;$("autoCompBtn").disabled=carCompensationPaused;
 };
 $("autoCompBtn").onclick=async()=>{
   const btn=$("autoCompBtn"),epoch=autoCompEpoch,p=currentProfile;
   let formOpened=false;
   const sameSession=()=>epoch===autoCompEpoch && p && p===currentProfile && p.id===currentUser?.id && !p.archived_at && !$("authScreen").classList.contains("show");
   // Hiding the launcher cancels a pending open; an already-open report can be finished.
-  const active=()=>sameSession() && (formOpened || !btn.hidden);
+  const active=()=>!carCompensationPaused && sameSession() && (formOpened || !btn.hidden);
   if(!active() || btn.disabled)return;
   btn.disabled=true;$("menuPanel").classList.remove("show");$("menuBtn").setAttribute("aria-expanded","false");
   try{
@@ -4913,7 +4928,7 @@ $("autoCompBtn").onclick=async()=>{
       formOpened=true;
     }
   }catch{if(active())showRecordsRefreshStatus("autoCompLoad",true);}
-  finally{if(sameSession())btn.disabled=false;}
+  finally{if(sameSession())btn.disabled=carCompensationPaused;}
 };
 menuBtn.onclick=(e)=>{e.stopPropagation();menuPanel.classList.toggle("show")};
 new MutationObserver(()=>menuBtn.setAttribute("aria-expanded",String(menuPanel.classList.contains("show")))).observe(menuPanel,{attributes:true,attributeFilter:["class"]});
