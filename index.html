@@ -587,6 +587,7 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
 
 <link rel="stylesheet" href="department-tools.css?v=1092">
 <link rel="stylesheet" href="worker-timer.css?v=1103">
+<link rel="stylesheet" href="department-time.css?v=1104">
 </head>
 <body>
 
@@ -751,7 +752,7 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
     <div class="section-head">
       <h2 class="section-title record-heading" data-worker-group="timer"><span class="heading-icon" aria-hidden="true">☷</span><span data-i18n="recent">Последние записи</span> <span class="count">(<span id="recordsCount">0</span>)</span></h2>
       <div class="records-actions">
-        <button class="records-btn pdf-section-btn" id="pdfExportBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M12 11v7m-3-3 3 3 3-3"/></svg><span id="pdfExportLabel">Выгрузка в PDF</span></button>
+        <button class="records-btn pdf-section-btn recent-tool" aria-labelledby="pdfExportLabel" aria-haspopup="dialog" id="pdfExportBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M12 11v7m-3-3 3 3 3-3"/></svg><span class="recent-tool-label" id="pdfExportLabel">Выгрузка в PDF</span></button>
         <button class="records-btn" id="companyTemplatesBtn" type="button" aria-haspopup="dialog" data-i18n-aria="companyTemplates" aria-label="Бланки компании" title="Бланки компании"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M12 18v-7m-3 3 3-3 3 3"/></svg><span class="tpl-tooltip" aria-hidden="true" data-i18n="companyTemplates">Бланки компании</span></button>
         <button class="records-btn" id="monthlyRecordsBtn" data-worker-group="timer" type="button"><span data-i18n="myRecords">Мои записи</span></button>
         <button class="record-icon" id="reportBtn" data-worker-group="timer" type="button" hidden data-i18n-aria="reportError" aria-label="Ошибка в записи?" title="Ошибка в записи?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3zM12 9v4m0 3v.2"/></svg></button>
@@ -789,8 +790,9 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
       </div>
       <div class="mod-recent-actions">
         <button id="headAddTimer" class="head-entry-trigger" type="button" disabled aria-haspopup="dialog"><span aria-hidden="true">＋</span><span data-i18n="manualRecordTitle">Добавить запись</span></button>
-        <button id="modOpenSheetBtn" type="button">↗ <span data-i18n="openSheet">Открыть таблицу</span></button>
-        <button id="modErrorsBtn" type="button">⚠️ <span data-i18n="viewErrors">Ошибки</span></button>
+        <button class="recent-tool" id="modOpenSheetBtn" type="button" aria-labelledby="modOpenSheetBtnLabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 9v11"/></svg><span class="recent-tool-label" id="modOpenSheetBtnLabel" data-i18n="openSheet">Открыть таблицу</span></button>
+        <button class="recent-tool" id="modErrorsBtn" type="button" aria-labelledby="modErrorsBtnLabel" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-6 4v-4a2 2 0 0 1-2-2V7a3 3 0 0 1 3-3Z"/><path d="M11.5 7v4m0 3h.01"/></svg><span class="recent-tool-label" id="modErrorsBtnLabel" data-i18n="viewErrors">Отправленные ошибки</span></button>
+        <button class="recent-tool" id="departmentTimeBtn" type="button" aria-labelledby="departmentTimeBtnLabel" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v16h8M7 15v-4m4 1V7m4 1V4"/><circle cx="17" cy="16" r="5"/><path d="M17 13.5v2.8l1.8 1"/></svg><span class="recent-tool-label" id="departmentTimeBtnLabel" data-i18n="departmentTimeTitle">Время по отделам</span></button>
       </div>
       <div id="modRecentStatus" class="mod-recent-status" aria-live="polite"></div>
     </div>
@@ -1312,6 +1314,22 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
     </div>
   </div>
 
+<dialog id="departmentTimeDialog" aria-labelledby="departmentTimeTitle">
+  <header class="department-time-header">
+    <h2 id="departmentTimeTitle" data-i18n="departmentTimeTitle">Время по отделам</h2>
+    <button type="button" id="departmentTimeClose" class="department-time-close" data-i18n-aria="departmentTimeClose" aria-label="Закрыть" autofocus>×</button>
+  </header>
+  <div class="department-time-filters">
+    <div><label id="departmentTimeMonthLabel" for="departmentTimeMonthButton" data-i18n="monthLabel">Месяц</label>
+      <div id="departmentTimeMonth" class="period-picker"></div>
+    </div>
+    <div id="departmentTimeTotal" hidden><span data-i18n="recordsTotal">Общее время</span><strong></strong></div>
+  </div>
+  <p id="departmentTimeStatus" role="status"></p>
+  <button type="button" id="departmentTimeRetry" data-i18n="refreshErrors" hidden>Обновить</button>
+  <div id="departmentTimeGroups"></div>
+</dialog>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="worker-timer.js?v=1103"></script>
 <script>
@@ -1587,10 +1605,14 @@ function refreshMenuProfileTags(){
   menuTags.innerHTML=`<span class="menu-profile-tag">${escapeReportText(roleLabel)}</span>${departmentName?`<span class="menu-profile-tag department">${escapeReportText(departmentName)}</span>`:""}`;
 }
 // Switch back on when the car-compensation form is ready.
+Object.assign(translations.ru, {departmentTimeTitle:"Время по отделам", departmentTimeClose:"Закрыть", departmentTimeEmpty:"За этот месяц записей нет.", departmentTimeUnknownWorker:"Имя недоступно", departmentTimeUnknownDept:"Название отдела недоступно"});
+Object.assign(translations.en, {departmentTimeTitle:"Time by department", departmentTimeClose:"Close", departmentTimeEmpty:"No entries this month.", departmentTimeUnknownWorker:"Name unavailable", departmentTimeUnknownDept:"Department name unavailable"});
+Object.assign(translations.et, {departmentTimeTitle:"Tööaeg osakondade kaupa", departmentTimeClose:"Sulge", departmentTimeEmpty:"Sellel kuul kirjeid pole.", departmentTimeUnknownWorker:"Nimi pole saadaval", departmentTimeUnknownDept:"Osakonna nimi pole saadaval"});
 const carCompensationPaused=true;
 $("autoCompBtn").disabled=carCompensationPaused;
 function applyLanguage(){
   document.documentElement.lang=lang;
+  window.ETimerDepartmentTime?.localize();
   const carButton=$("autoCompBtn");
   carButton.dataset.i18nAria=carCompensationPaused?"carCompPaused":"autoComp";
   carButton.title=t(carButton.dataset.i18nAria);
@@ -2358,6 +2380,7 @@ $("passwordOverlay").addEventListener("click",event=>{
 
 let authLoadVersion=0,authLoadBusy=false,authListenerInstalled=false;
 function setAuthView(mode){
+  window.ETimerDepartmentTime?.reset();
   window.ETimerResetAutoReport?.();
   workerTimer.hideAccount(mode);
   const login=mode==="login",failed=mode==="error";
@@ -2519,6 +2542,7 @@ function manualWorkContextMatches(scope){
   return !!current && current.profile===scope.profile && current.accountId===scope.accountId && current.companyId===scope.companyId;
 }
 function resetManualWorkAccountState(){
+  window.ETimerDepartmentTime?.reset();
   if($("headEntry").open)$("headEntry").close();
   closeMonthlyRecords();sheetRecordsCache=null;ownRecentVersion++;
   workerTotalsVersion++;workerTotalsDay="";
@@ -5146,5 +5170,6 @@ if ("serviceWorker" in navigator) {
 <script src="pdf-export.js?v=108"></script>
 <script src="pdf-assets-inline.js?v=80"></script>
 <script src="pdf-export-ui.js?v=109"></script>
+<script src="department-time.js?v=1104"></script>
 </body>
 </html>
