@@ -1,11 +1,11 @@
 /* Monthly department totals for the Recent entries management toolbar. */
 (() => {
   'use strict';
-  const dialog = $('departmentTimeDialog');
+  const panel = $('departmentTimePanel');
+  const toggle = $('departmentTimeBtn');
   const status = $('departmentTimeStatus');
-  const total = $('departmentTimeTotal');
   const groups = $('departmentTimeGroups');
-  const retry = $('departmentTimeRetry');
+  const refreshButton = $('departmentTimeRefresh');
   let request, report, month, statusKey;
   const picker = ETimerPeriodPicker($('departmentTimeMonth'), {
     mode: 'month', minYear: 1900, maxYear: 9998,
@@ -17,49 +17,90 @@
       !profile.archived_at && managesRecords(profile);
   }
 
-  function cell(tag, text, scope) {
+  function element(tag, text, className) {
     const node = document.createElement(tag);
-    node.textContent = text;
-    if (scope) node.scope = scope;
+    if (text != null) node.textContent = text;
+    if (className) node.className = className;
     return node;
+  }
+
+  function workerTotal(worker) {
+    // Drop fractional minutes only after adding the two sources.
+    const minutes = Math.floor((worker.timer + worker.manual) / 60);
+    const hours = Math.floor(minutes / 60), rest = minutes % 60;
+    if (lang === 'ru') return `${hours}ч ${rest}мин`;
+    if (lang === 'et') return `${hours} t ${rest} min`;
+    return `${hours}h ${rest}min`;
+  }
+  const workerName = worker => worker.name || t('departmentTimeUnknownWorker');
+  const departmentName = dept => dept.id == null ? t('noDepartment') : dept.name || t('departmentTimeUnknownDept');
+
+  function copyButton(dept, people, feedback) {
+    const button = element('button', null, 'stats-copy');
+    button.type = 'button';
+    button.title = t('copyHours');
+    button.setAttribute('aria-label', button.title + ' · ' + departmentName(dept));
+    button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></svg>';
+    button.onclick = async () => {
+      if (!permitted(currentProfile) || panel.hidden) return;
+      const text = people.map(worker => workerName(worker).replace(/[\n\r\t]+/g, ' ') + '\t' + workerTotal(worker)).join('\n');
+      feedback.replaceChildren();
+      try {
+        await navigator.clipboard.writeText(text);
+        feedback.textContent = t('copiedHours');
+        setTimeout(() => { if (!feedback.querySelector('textarea')) feedback.textContent = ''; }, 2200);
+      } catch {
+        const field = element('textarea');
+        field.readOnly = true;
+        field.value = text;
+        field.setAttribute('aria-label', button.title);
+        feedback.append(t('copyManually'), field);
+        field.select();
+      }
+    };
+    return button;
+  }
+
+  function sourceTime(worker, dept, kind) {
+    const key = kind === 'timer' ? 'timerHeading' : 'manualWorkTitle';
+    const target = worker.id && worker.sources.has(kind);
+    const value = element(target ? 'button' : 'span', target ? fmt(worker[kind]) : '—', 'stats-time');
+    value.dataset.label = t(key);
+    if (target) {
+      value.type = 'button';
+      value.setAttribute('aria-label', [workerName(worker), t(key), value.textContent, t('recent')].join(' · '));
+      value.onclick = () => {
+        if (permitted(currentProfile) && !panel.hidden) openStatisticsEntries(worker, dept, kind, month);
+      };
+    }
+    return value;
   }
 
   function render() {
     status.textContent = statusKey ? t(statusKey) : '';
-    retry.hidden = statusKey !== 'loadFailed';
-    total.hidden = !report?.departments.size;
-    total.querySelector('strong').textContent = total.hidden ? '' : fmt(report.seconds);
     groups.replaceChildren();
-    if (total.hidden) return;
+    if (!report?.departments.size) return;
     const collator = new Intl.Collator(lang, {numeric: true, sensitivity: 'base'});
     const sorted = (map, getName) => [...map.values()].sort((a, b) => collator.compare(getName(a), getName(b)));
-    const departmentName = d => d.id == null ? t('noDepartment') : d.name || t('departmentTimeUnknownDept');
-    const workerName = w => w.name || t('departmentTimeUnknownWorker');
-
     for (const dept of sorted(report.departments, departmentName)) {
-      const section = document.createElement('details');
-      section.className = 'department-time-group';
-      section.open = true;
-      const title = document.createElement('summary');
-      title.append(cell('span', departmentName(dept)), cell('strong', fmt(dept.seconds)));
-      const table = document.createElement('table');
-      table.setAttribute('aria-label', departmentName(dept));
-      const headings = table.createTHead().insertRow();
-      for (const key of ['workerLabel', 'timerHeading', 'manualWorkTitle', 'recordsTotal']) {
-        headings.append(cell('th', t(key), 'col'));
+      const section = element('section', null, 'stats-group');
+      const title = element('div', null, 'stats-title');
+      const people = sorted(dept.workers, workerName);
+      const feedback = element('div', '', 'stats-feedback');
+      feedback.setAttribute('role', 'status');
+      title.append(element('h3', departmentName(dept)), copyButton(dept, people, feedback));
+      const columns = element('div', null, 'stats-columns');
+      columns.setAttribute('aria-hidden', 'true');
+      columns.append(element('span', t('workerLabel') + ' · ' + t('recordsTotal')),
+        element('span', t('timerHeading')), element('span', t('manualWorkTitle')));
+      section.append(title, feedback, columns);
+      for (const worker of people) {
+        const row = element('div', null, 'stats-worker');
+        const name = element('div', null, 'stats-name');
+        name.append(element('span', workerName(worker)), element('strong', workerTotal(worker)));
+        row.append(name, sourceTime(worker, dept, 'timer'), sourceTime(worker, dept, 'manual'));
+        section.append(row);
       }
-      const body = table.createTBody();
-      for (const worker of sorted(dept.workers, workerName)) {
-        const row = body.insertRow();
-        row.append(cell('th', workerName(worker), 'row'));
-        for (const [label, seconds] of [['timerHeading', worker.timer], ['manualWorkTitle', worker.extra],
-          ['recordsTotal', worker.timer + worker.extra]]) {
-          const value = cell('td', fmt(seconds));
-          value.dataset.label = t(label);
-          row.append(value);
-        }
-      }
-      section.append(title, table);
       groups.append(section);
     }
   }
@@ -76,7 +117,7 @@
       : await read(() => supabaseClient.from('departments').select('id,name')
           .eq('company_id', company).order('id'));
     const departmentNames = new Map(departments.map(d => [d.id, d.name]));
-    const result = {departments: new Map(), seconds: 0};
+    const result = {departments: new Map()};
     if (head && !departmentNames.size) return result;
     const allowed = [...departmentNames.keys()];
     const fields = 'id,user_id,department_id,company_id,work_date,start_time,end_time';
@@ -99,7 +140,7 @@
       : supabaseClient.from('profiles').select('id,name').eq('company_id', company)).order('id'));
     const names = new Map(people.map(person => [person.id, person.name]));
 
-    for (const [source, rows] of [['timer', timer], ['extra', extra]]) {
+    for (const [source, rows] of [['timer', timer], ['manual', extra]]) {
       const seen = new Set();
       for (const row of rows) {
         const id = row.department_id ?? null;
@@ -108,21 +149,17 @@
           throw new Error('Invalid department time result');
         }
         seen.add(row.id);
-        const saved = source === 'timer' ? (row.duration_seconds ?? row.assembly_seconds) : null;
-        const seconds = saved == null
-          ? recordDurationSeconds({start: ETimerPDF.time(row.start_time), end: ETimerPDF.time(row.end_time)})
-          : Math.round(Number(saved));
-        if (!Number.isSafeInteger(seconds) || seconds < 0) throw new Error('Invalid entry duration');
+        const seconds = entrySeconds(row);
         if (!result.departments.has(id)) {
-          result.departments.set(id, {id, name: departmentNames.get(id), workers: new Map(), seconds: 0});
+          result.departments.set(id, {id, name: departmentNames.get(id), workers: new Map()});
         }
         const dept = result.departments.get(id);
         if (!dept.workers.has(row.user_id)) {
-          dept.workers.set(row.user_id, {name: names.get(row.user_id), timer: 0, extra: 0});
+          dept.workers.set(row.user_id, {id: row.user_id, name: names.get(row.user_id), timer: 0, manual: 0, sources: new Set()});
         }
-        dept.workers.get(row.user_id)[source] += seconds;
-        dept.seconds += seconds;
-        result.seconds += seconds;
+        const worker = dept.workers.get(row.user_id);
+        worker[source] += seconds;
+        worker.sources.add(source);
       }
     }
     return result;
@@ -131,11 +168,11 @@
   async function load() {
     request?.abort();
     const profile = currentProfile, period = month;
-    if (!dialog.open || !permitted(profile)) { reset(); return; }
+    if (panel.hidden || !permitted(profile)) { reset(); return false; }
     const controller = new AbortController();
     request = controller;
     const role = profile.role, company = profile.company_id;
-    const current = () => !controller.signal.aborted && dialog.open && request === controller &&
+    const current = () => !controller.signal.aborted && !panel.hidden && request === controller &&
       currentProfile === profile && profile.role === role && profile.company_id === company && permitted(profile);
     const check = () => { if (!current()) throw new Error('View changed'); };
     report = null;
@@ -152,6 +189,7 @@
       statusKey = 'loadFailed';
     }
     render();
+    return statusKey !== 'loadFailed';
   }
 
   function reset() {
@@ -161,25 +199,27 @@
     month = '';
     statusKey = '';
     picker.close();
-    if (dialog.open) dialog.close();
+    panel.hidden = true;
+    toggle.setAttribute('aria-expanded', 'false');
     render();
   }
 
   function localize() {
-    if (!dialog.open) return;
+    refreshButton.title = t('refreshErrors');
+    if (panel.hidden) return;
     picker.set(month, lang);
     render();
   }
 
-  $('departmentTimeBtn').onclick = () => {
-    if (!permitted(currentProfile) || dialog.open) return;
+  toggle.onclick = () => {
+    if (!permitted(currentProfile) || !panel.hidden) { reset(); return; }
     month = ($('modRecentWorker').value && $('modRecentMonth').value) || localDateISO().slice(0, 7);
     picker.set(month, lang);
-    dialog.showModal();
+    panel.hidden = false;
+    toggle.setAttribute('aria-expanded', 'true');
     load();
   };
-  $('departmentTimeClose').onclick = reset;
-  retry.onclick = load;
-  dialog.addEventListener('close', () => { if (!dialog.open) reset(); });
-  window.ETimerDepartmentTime = {reset, localize};
+  refreshButton.onclick = load;
+  window.ETimerDepartmentTime = {reset, localize, refresh: () => panel.hidden || load()};
+  localize();
 })();

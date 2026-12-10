@@ -102,7 +102,7 @@ button.action .action-icon{font-size:23px;line-height:1}
 .history-title{font-weight:700;font-size:17px}.history-sub,.history-date{color:#91a9c3;font-size:14px;margin-top:4px}
 .history-date{text-align:center;line-height:1.45}.history-duration{text-align:right;font-weight:750;font-variant-numeric:tabular-nums}
 .timer-layout,.timer-main,.timer-additions,.timer-addition,.manual-grid,.manual-grid>div{min-width:0}.timer-addition{overflow:hidden}.manual-grid input,.manual-grid select,.manual-grid textarea{min-width:0;max-width:100%}
-.manual-work-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}.manual-work-stat{padding:14px 16px;border:1px solid #214865;border-radius:14px;background:#0a1d30}.manual-work-stat span{display:block;color:#91a9c3;font-size:12px}.manual-work-stat strong{display:block;margin-top:5px;color:#55b7ff;font-size:24px;font-variant-numeric:tabular-nums}.manual-work-month{max-width:230px;height:38px;border:1px solid #315b83;border-radius:10px;background:#091b2d;color:#c8dbee;padding:0 12px;font:inherit;outline:none}.manual-work-month:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1598ff22}.manual-work-month:disabled{opacity:.7}.manual-work-list{display:grid;gap:9px}.manual-work-row{display:grid;grid-template-columns:1.1fr 1fr .7fr;gap:14px;align-items:center;padding:14px 16px;border:1px solid #173650;border-radius:13px;background:#0a1d30}.manual-work-type{font-size:16px;font-weight:750}.manual-work-meta{margin-top:4px;color:#91a9c3;font-size:13px}.manual-work-notes{color:#c4d7e8;font-size:13px;white-space:pre-wrap;word-break:break-word}.manual-work-time{text-align:right;font-weight:750;font-variant-numeric:tabular-nums}
+
 .empty{padding:25px;color:#819bb5;text-align:center}
 .total-card{padding:22px 28px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .total-main{display:flex;align-items:center;gap:17px}.total-icon{font-size:39px;color:#1598ff}
@@ -120,7 +120,7 @@ button.action .action-icon{font-size:23px;line-height:1}
  .action.action{height:66px;font-size:23px}.section{padding:20px 16px}
  .history-head{display:none}.history-row{grid-template-columns:1fr auto;gap:6px}
  .history-date{text-align:right}.history-duration{grid-column:1/-1;text-align:left;color:#4eb4ff}
- .manual-grid input,.manual-grid select,.manual-grid textarea{display:block;width:100%;min-width:0;max-width:100%}.manual-work-month{width:100%;max-width:100%}.manual-work-summary{grid-template-columns:1fr}.manual-work-row{grid-template-columns:1fr auto;gap:7px}.manual-work-notes{grid-column:1/-1}.manual-work-time{text-align:right}
+ .manual-grid input,.manual-grid select,.manual-grid textarea{display:block;width:100%;min-width:0;max-width:100%}
  .total-card{grid-template-columns:1fr;padding:20px 16px}.total-value{text-align:left;font-size:35px}
  .worker-grid{grid-template-columns:1fr 1fr}.worker-total:last-child{grid-column:1/-1}
 }
@@ -311,8 +311,8 @@ body.moderator-mode .controls,body.moderator-mode .total-card{display:none!impor
   .mobile-date-picker .mobile-date-year{width:4.7em}
   .mobile-date-picker .mobile-date-dot{color:#91a9c3;line-height:1}
 }
-.manual-work-actions{display:flex;justify-content:flex-start;gap:7px;flex-wrap:wrap;margin-top:10px}.manual-work-action{border:1px solid #2b506e;background:#132b42;color:#e7eef5;border-radius:9px;padding:7px 9px;font-size:12px;font-weight:700;cursor:pointer}.manual-work-action.danger{border-color:#6a3541;background:#321722;color:#ffb7c2}.manual-work-action:hover{filter:brightness(1.08)}
-.manual-overlay{position:fixed;inset:0;z-index:9120;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(2,10,18,.82);backdrop-filter:blur(8px)}.manual-overlay.show{display:flex}.manual-modal{width:min(680px,100%);max-height:90vh;overflow:auto;background:#0d1e30;border:1px solid #255078;border-radius:22px;box-shadow:0 24px 80px rgba(0,0,0,.55);padding:20px}.manual-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}.manual-modal-head h3{margin:0;font-size:24px}.manual-modal-note{color:#8fa9c5;font-size:13px;margin-bottom:14px}.manual-modal label{display:block;color:#b8c8d6;font-size:13px;margin:12px 0 7px}.manual-modal input,.manual-modal textarea,.manual-modal select{width:100%;box-sizing:border-box;background:#081522;color:#f2f5f7;border:1px solid #29465d;border-radius:12px;padding:12px 13px;font-size:16px;outline:none}.manual-modal textarea{min-height:88px;resize:vertical}.manual-modal input:focus,.manual-modal textarea:focus,.manual-modal select:focus{border-color:#36d399}.manual-modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.manual-modal-grid .full{grid-column:1/-1}.manual-modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}.manual-modal-save,.manual-modal-cancel{border:1px solid #29465d;border-radius:10px;padding:10px 14px;cursor:pointer}.manual-modal-save{border:0;background:#36d399;color:#04110b;font-weight:800}.manual-modal-cancel{background:#132b42;color:#d6e0e8}.manual-modal-status{min-height:22px;margin-top:10px;font-size:13px}.manual-modal-status.err{color:#ff8d8d}.manual-modal-status.ok{color:#6be7ba}@media(max-width:600px){.manual-modal{padding:16px}.manual-modal-grid{grid-template-columns:1fr}.manual-modal-grid .full{grid-column:auto}.manual-work-actions{grid-column:1/-1;justify-content:flex-start}}
+
+.manual-overlay{position:fixed;inset:0;z-index:9120;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(2,10,18,.82);backdrop-filter:blur(8px)}.manual-overlay.show{display:flex}.manual-modal{width:min(680px,100%);max-height:90vh;overflow:auto;background:#0d1e30;border:1px solid #255078;border-radius:22px;box-shadow:0 24px 80px rgba(0,0,0,.55);padding:20px}.manual-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}.manual-modal-head h3{margin:0;font-size:24px}.manual-modal-note{color:#8fa9c5;font-size:13px;margin-bottom:14px}.manual-modal label{display:block;color:#b8c8d6;font-size:13px;margin:12px 0 7px}.manual-modal input,.manual-modal textarea,.manual-modal select{width:100%;box-sizing:border-box;background:#081522;color:#f2f5f7;border:1px solid #29465d;border-radius:12px;padding:12px 13px;font-size:16px;outline:none}.manual-modal textarea{min-height:88px;resize:vertical}.manual-modal input:focus,.manual-modal textarea:focus,.manual-modal select:focus{border-color:#36d399}.manual-modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.manual-modal-grid .full{grid-column:1/-1}.manual-modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}.manual-modal-save,.manual-modal-cancel{border:1px solid #29465d;border-radius:10px;padding:10px 14px;cursor:pointer}.manual-modal-save{border:0;background:#36d399;color:#04110b;font-weight:800}.manual-modal-cancel{background:#132b42;color:#d6e0e8}.manual-modal-status{min-height:22px;margin-top:10px;font-size:13px}.manual-modal-status.err{color:#ff8d8d}.manual-modal-status.ok{color:#6be7ba}@media(max-width:600px){.manual-modal{padding:16px}.manual-modal-grid{grid-template-columns:1fr}.manual-modal-grid .full{grid-column:auto}}
 
 /* ETimer: Graphite & Mint design system. */
 :root{--bg:#111416;--bg2:#1a2021;--card:#1a2021;--card2:#202829;--line:#3c5150;--text:#f3f7f5;--muted:#a8b7b3;--blue:#73e1ae;--blue2:#44bd89;--green:#73e1ae;--red:#d96e74}
@@ -325,10 +325,10 @@ body{font-family:"Space Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",san
 .lang-btn{border-color:#415655;background:#222c2d;color:#dcebe5}.lang-btn.active{background:#73e1ae;border-color:#73e1ae;color:#10201a}
 .brand{display:inline-flex;align-items:center;gap:0;font-size:54px;font-weight:700;letter-spacing:-5.2px;line-height:.9;color:#f6fbf8}.brand .brand-e{color:#f6fbf8}.brand .brand-timer{color:#73e1ae}.brand .brand-mark{width:36px;height:54px;position:relative;display:inline-block;margin:0 0 0 1px;flex:0 0 36px}.brand .brand-dash{position:absolute;top:22px;left:3px;width:30px;height:4px;border-radius:99px;background:#73e1ae}.brand .brand-counter{position:absolute;top:30px;left:3px;width:30px;color:#73e1ae;font:700 9px/1 "Space Grotesk",sans-serif;letter-spacing:-1.25px;text-align:center;transform:scaleX(.84);transform-origin:left top}
 .subtitle{margin-top:11px;color:#9eafaa;letter-spacing:4.2px;font-size:11px;font-weight:600}
-.card{background:linear-gradient(145deg,#202829,#182021);border-color:#3b5150;border-radius:22px;box-shadow:0 18px 45px #0004}.timer-addition,.manual-work-stat,.manual-work-row{background:#1a2223;border-color:#3b5150}
+.card{background:linear-gradient(145deg,#202829,#182021);border-color:#3b5150;border-radius:22px;box-shadow:0 18px 45px #0004}.timer-addition{background:#1a2223;border-color:#3b5150}
 .field label,.section-title,.total-label{font-weight:600}.field select,.field input,.time-box,.today-date,.manual-grid input,.manual-grid select,.manual-grid textarea{background:#151c1d;border-color:#48615f;color:#edf5f1}.field select:focus,.field input:focus,.manual-grid input:focus,.manual-grid select:focus,.manual-grid textarea:focus{border-color:#73e1ae;box-shadow:0 0 0 3px #73e1ae1f}
 .worker-profile-field{background:#182122;border-color:#48615f}.worker-profile-tag.role{background:#253031;border-color:#4c625f;color:#d3e7df}.worker-profile-tag.department{background:#19382c;border-color:#438368;color:#8ef0be}
-.timer-display{font-weight:700;letter-spacing:-2px}.time-box,.today-date{font-weight:600}.start{background:linear-gradient(135deg,#82eab7,#48c58d)}.finish{background:linear-gradient(135deg,#79535a,#593d43)}.manual-save,.open-sheet{background:#73e1ae;color:#10201a}.manual-save{border:0}.sync,.total-value,.manual-work-stat strong{color:#73e1ae}.history-head{background:#263332;color:#b9d0c8}.history-row{background:#182122;border-color:#314542}
+.timer-display{font-weight:700;letter-spacing:-2px}.time-box,.today-date{font-weight:600}.start{background:linear-gradient(135deg,#82eab7,#48c58d)}.finish{background:linear-gradient(135deg,#79535a,#593d43)}.manual-save,.open-sheet{background:#73e1ae;color:#10201a}.manual-save{border:0}.sync,.total-value{color:#73e1ae}.history-head{background:#263332;color:#b9d0c8}.history-row{background:#182122;border-color:#314542}
 .total-card{background:linear-gradient(145deg,#202829,#182021);border-color:#3b5150}.total-icon{color:#73e1ae}
 .auth-card,.install-card,.admin-modal,.mod-modal,.errors-modal,.error-edit-modal,.manual-modal,.password-modal{background:#1b2324!important;border-color:#48615f!important}.auth-brand span{color:#73e1ae}.auth-submit,.install-primary,.admin-save,.mod-save,.error-edit-save,.manual-modal-save,.password-save{background:#73e1ae!important;color:#10201a!important}.admin-form input,.admin-form select,.mod-form input,.mod-form select,.error-edit-form input,.error-edit-form select,.manual-modal input,.manual-modal textarea,.manual-modal select,.password-modal input{background:#151c1d!important;border-color:#48615f!important}.admin-form input:focus,.admin-form select:focus,.mod-form input:focus,.mod-form select:focus,.error-edit-form input:focus,.error-edit-form select:focus,.manual-modal input:focus,.manual-modal textarea:focus,.manual-modal select:focus,.password-modal input:focus{border-color:#73e1ae!important}
 
@@ -367,7 +367,7 @@ button.action .action-label{font-size:17px;font-weight:700;line-height:1}
 .manual-status{margin-top:10px;font-size:12px}
 .records-btn{border:1px solid #4b605e;background:#222c2d;color:#dcebe5;box-shadow:none;font-weight:600}
 .records-btn:hover{border-color:#73e1ae;background:#283433;color:#f2faf6}.records-btn:focus-visible{outline:3px solid #73e1ae55;outline-offset:2px}
-.manual-work-month{height:44px;min-width:218px;border-color:#4b605e;background:#222c2d;color:#e5f0eb;border-radius:11px;font-weight:600}.manual-work-month:hover{border-color:#73e1ae}.manual-work-month:focus{border-color:#73e1ae;box-shadow:0 0 0 3px #73e1ae1f}.manual-work-month:disabled{background:#1a2223;color:#8d9d98}
+
 /* Worker report: Graphite & Mint, including input and status states. */
 #reportBtn[hidden]{display:none!important}
 .section-head{flex-wrap:wrap}.records-actions{min-width:0;max-width:100%}
@@ -394,11 +394,11 @@ button.action .action-label{font-size:17px;font-weight:700;line-height:1}
 #reportModal #errorDate::-webkit-datetime-edit{padding:0}
 #reportModal #errorDate::-webkit-calendar-picker-indicator{position:static;width:20px;height:20px;padding:0;margin-left:8px;opacity:.85;cursor:pointer}
 /* Recent records and manual report actions share the palette on every viewport. */
-.history-sub,.history-date,.count,.total-worker-name,.empty,.manual-work-meta,.manual-work-stat span{color:#a8b7b3}
-.history-duration{color:#73e1ae}.manual-work-notes{color:#dcebe5}
-.manual-work-action:not(.danger){background:#222c2d;border-color:#4b605e;color:#dcebe5}
-.manual-work-action:not(.danger):hover{border-color:#73e1ae;background:#283433}
-.manual-work-action:focus-visible{outline:3px solid #73e1ae55;outline-offset:2px}
+.history-sub,.history-date,.count,.total-worker-name,.empty{color:#a8b7b3}
+.history-duration{color:#73e1ae}
+
+
+
 #manualReportOverlay{background:#080d0ee6}
 #manualReportOverlay .manual-modal-note,#manualReportOverlay label{color:#bdc9c5}
 #manualReportOverlay select,#manualReportOverlay textarea{color:#edf5f1;color-scheme:dark}
@@ -423,7 +423,7 @@ button.action .action-label{font-size:17px;font-weight:700;line-height:1}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:760px){.top{padding-top:5px}.brand{font-size:42px;letter-spacing:-4px}.brand .brand-mark{width:29px;height:42px;flex-basis:29px;margin-left:1px}.brand .brand-dash{top:17px;width:24px;height:3px}.brand .brand-counter{top:23px;width:24px;font-size:7px;letter-spacing:-1px}.subtitle{letter-spacing:2.7px;font-size:10px}.icon-btn{left:0}}
 @media(max-width:760px){
-  .top{padding:10px 0 24px}.brand-art{width:min(310px,78vw)}.controls{padding:0}.timer-layout{grid-template-columns:1fr;gap:16px}.timer-main{padding:24px 16px 22px;border-radius:18px}.timer-addition{padding:22px 16px!important;border-radius:18px}.session-heading h2{font-size:22px}.session-heading p{margin-bottom:22px;font-size:14px}.timer-display{width:100%;margin-bottom:9px;font-size:clamp(53px,16vw,76px)}.timer-units{width:100%;margin:0 auto 26px;font-size:9px;letter-spacing:.18em}.timer-rule{margin-bottom:22px}.timer-main .fields{grid-template-columns:1fr;gap:16px}.timer-main .actions{gap:12px;margin-top:20px}button.action{height:56px!important}.timer-main .status-line{justify-content:center}.timer-main .sync{text-align:center}.timer-main .info{text-align:center}.timer-addition h3{font-size:22px}.timer-addition p{margin-bottom:18px}.manual-grid input,.manual-grid select{height:46px}.mobile-date-picker{height:46px;border-color:#475d5b;background:#1a2223}.collapse-toggle{width:36px;height:36px}.manual-work-month{width:100%;min-width:0}
+  .top{padding:10px 0 24px}.brand-art{width:min(310px,78vw)}.controls{padding:0}.timer-layout{grid-template-columns:1fr;gap:16px}.timer-main{padding:24px 16px 22px;border-radius:18px}.timer-addition{padding:22px 16px!important;border-radius:18px}.session-heading h2{font-size:22px}.session-heading p{margin-bottom:22px;font-size:14px}.timer-display{width:100%;margin-bottom:9px;font-size:clamp(53px,16vw,76px)}.timer-units{width:100%;margin:0 auto 26px;font-size:9px;letter-spacing:.18em}.timer-rule{margin-bottom:22px}.timer-main .fields{grid-template-columns:1fr;gap:16px}.timer-main .actions{gap:12px;margin-top:20px}button.action{height:56px!important}.timer-main .status-line{justify-content:center}.timer-main .sync{text-align:center}.timer-main .info{text-align:center}.timer-addition h3{font-size:22px}.timer-addition p{margin-bottom:18px}.manual-grid input,.manual-grid select{height:46px}.mobile-date-picker{height:46px;border-color:#475d5b;background:#1a2223}.collapse-toggle{width:36px;height:36px}
 }
 /* Keep navigation available throughout the page, below modal dialogs. */
 :root{--menu-top:max(24px,calc(env(safe-area-inset-top,0px) + 8px));--menu-left:max(18px,calc((100% - 1040px)/2 + 18px))}
@@ -537,12 +537,12 @@ body.worker-timer-off:not(.worker-finishing) .timer-layout,body.worker-timer-off
 .head-entry-trigger{display:none}
 body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:center;gap:6px}
 .head-entry-trigger:disabled{opacity:.55;cursor:default}
-#headAddExtra{margin-bottom:14px}
+
 .record-row-actions{display:flex;align-items:center;gap:6px;margin-top:5px}
 .history-duration .record-row-actions{justify-content:flex-end}
 .record-icon{display:inline-grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid #48615f;border-radius:9px;background:#222c2d;color:#73e1ae;cursor:pointer}
 .record-icon.danger{border-color:#74404c;background:#322128;color:#f0a3b2}
-.own-entry-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:4px;margin-top:4px}.manual-work-row .own-entry-actions{justify-content:flex-start}
+.own-entry-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:4px;margin-top:4px}
 .record-icon svg{width:17px;height:17px;pointer-events:none}
 .record-icon:is(:hover,:focus-visible){outline:2px solid currentColor;outline-offset:1px}
 @media(pointer:coarse){.record-icon{width:44px;height:44px}}
@@ -587,7 +587,7 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
 
 <link rel="stylesheet" href="department-tools.css?v=1092">
 <link rel="stylesheet" href="worker-timer.css?v=1103">
-<link rel="stylesheet" href="department-time.css?v=1104">
+<link rel="stylesheet" href="department-time.css?v=111">
 </head>
 <body>
 
@@ -734,8 +734,8 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
         <div class="panel-heading worker-panel-heading"><h3 class="record-heading"><span class="heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H5v18h14V8l-5-5Zm0 0v5h5M8 14h8M12 10v8"/></svg></span><span data-i18n="manualWorkTitle">Дополнительная работа</span></h3><button class="collapse-toggle" type="button" data-collapse-toggle aria-controls="manualWorkContent" aria-expanded="false"><span class="collapse-icon" aria-hidden="true">+</span><span class="sr-only">Развернуть</span></button></div>
         <div class="collapsible-content" id="manualWorkContent">
         <div class="manual-grid">
-          <div><label for="manualWorkDate" data-i18n="manualWorkDate">Дата *</label><input id="manualWorkDate" type="date" required><div class="mobile-date-picker" data-date-input="manualWorkDate"><select class="mobile-date-day" aria-label="Day"></select><span class="mobile-date-dot">.</span><select class="mobile-date-month" aria-label="Month"></select><span class="mobile-date-dot">.</span><select class="mobile-date-year" aria-label="Year"></select></div></div>
-          <div><label for="manualWorkType" data-i18n="manualWorkType">Тип работы *</label><input id="manualWorkType" type="text" maxlength="200" data-i18n-placeholder="manualWorkTypePlaceholder" placeholder="Например: разгрузка" required></div>
+          <div><label for="manualWorkDate" data-i18n="manualWorkDate">Дата *</label><div class="manual-date-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18"/></svg><input id="manualWorkDate" type="date" required><div class="mobile-date-picker" data-date-input="manualWorkDate"><select class="mobile-date-day" aria-label="Day"></select><span class="mobile-date-dot">.</span><select class="mobile-date-month" aria-label="Month"></select><span class="mobile-date-dot">.</span><select class="mobile-date-year" aria-label="Year"></select></div></div></div>
+          <div><label for="manualWorkType" data-i18n="manualWorkType">Тип работы *</label><div class="manual-date-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="15" rx="3"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 11q9 5 18 0m-9 1v3"/></svg><input id="manualWorkType" type="text" maxlength="200" data-i18n-placeholder="manualWorkTypePlaceholder" placeholder="Например: разгрузка" required></div></div>
           <div><label for="manualWorkStart" data-i18n="manualStart">Начало</label><input id="manualWorkStart" type="time" step="1"></div>
           <div><label for="manualWorkEnd" data-i18n="manualEnd">Окончание</label><input id="manualWorkEnd" type="time" step="1"></div>
           <div class="full"><label for="manualWorkQuantity" data-i18n="manualWorkQuantity">Количество</label><input id="manualWorkQuantity" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1000" data-i18n-placeholder="manualWorkQuantityPlaceholder" placeholder="Например: 24"></div>
@@ -750,12 +750,12 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
 
   <section class="card section" id="recentSection">
     <div class="section-head">
-      <h2 class="section-title record-heading" data-worker-group="timer"><span class="heading-icon" aria-hidden="true">☷</span><span data-i18n="recent">Последние записи</span> <span class="count">(<span id="recordsCount">0</span>)</span></h2>
+      <h2 class="section-title record-heading"><span class="heading-icon" aria-hidden="true">☷</span><span data-i18n="recent">Последние записи</span> <span class="count">(<span id="recordsCount">0</span>)</span></h2>
       <div class="records-actions">
         <button class="records-btn pdf-section-btn recent-tool" aria-labelledby="pdfExportLabel" aria-haspopup="dialog" id="pdfExportBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M12 11v7m-3-3 3 3 3-3"/></svg><span class="recent-tool-label" id="pdfExportLabel">Выгрузка в PDF</span></button>
         <button class="records-btn" id="companyTemplatesBtn" type="button" aria-haspopup="dialog" data-i18n-aria="companyTemplates" aria-label="Бланки компании" title="Бланки компании"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M12 18v-7m-3 3 3-3 3 3"/></svg><span class="tpl-tooltip" aria-hidden="true" data-i18n="companyTemplates">Бланки компании</span></button>
-        <button class="records-btn" id="monthlyRecordsBtn" data-worker-group="timer" type="button"><span data-i18n="myRecords">Мои записи</span></button>
-        <button class="record-icon" id="reportBtn" data-worker-group="timer" type="button" hidden data-i18n-aria="reportError" aria-label="Ошибка в записи?" title="Ошибка в записи?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3zM12 9v4m0 3v.2"/></svg></button>
+        <button class="records-btn" id="monthlyRecordsBtn" type="button"><span data-i18n="myRecords">Мои записи</span></button>
+        <button class="record-icon" id="reportBtn" type="button" hidden data-i18n-aria="reportError" aria-label="Ошибка в записи?" title="Ошибка в записи?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3zM12 9v4m0 3v.2"/></svg></button>
         <dl id="workerTimeTotals" hidden>
           <dt data-i18n="workerToday">Сегодня</dt><dd id="today">—</dd>
           <dt data-i18n="workerThisMonth">За месяц</dt><dd id="workerMonthTotal">—</dd>
@@ -790,27 +790,33 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
       </div>
       <div class="mod-recent-actions">
         <button id="headAddTimer" class="head-entry-trigger" type="button" disabled aria-haspopup="dialog"><span aria-hidden="true">＋</span><span data-i18n="manualRecordTitle">Добавить запись</span></button>
+        <button id="headAddExtra" class="head-entry-trigger" type="button" disabled aria-haspopup="dialog" data-i18n-aria="headAddExtra"><span aria-hidden="true">＋</span><span data-i18n="addExtraShort">Доп. работа</span></button>
         <button class="recent-tool" id="modOpenSheetBtn" type="button" aria-labelledby="modOpenSheetBtnLabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 9v11"/></svg><span class="recent-tool-label" id="modOpenSheetBtnLabel" data-i18n="openSheet">Открыть таблицу</span></button>
         <button class="recent-tool" id="modErrorsBtn" type="button" aria-labelledby="modErrorsBtnLabel" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-6 4v-4a2 2 0 0 1-2-2V7a3 3 0 0 1 3-3Z"/><path d="M11.5 7v4m0 3h.01"/></svg><span class="recent-tool-label" id="modErrorsBtnLabel" data-i18n="viewErrors">Отправленные ошибки</span></button>
-        <button class="recent-tool" id="departmentTimeBtn" type="button" aria-labelledby="departmentTimeBtnLabel" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v16h8M7 15v-4m4 1V7m4 1V4"/><circle cx="17" cy="16" r="5"/><path d="M17 13.5v2.8l1.8 1"/></svg><span class="recent-tool-label" id="departmentTimeBtnLabel" data-i18n="departmentTimeTitle">Время по отделам</span></button>
       </div>
+      <button type="button" id="statisticsFilter" hidden><span></span><span aria-hidden="true">×</span></button>
       <div id="modRecentStatus" class="mod-recent-status" aria-live="polite"></div>
     </div>
-    <div class="history-head" data-worker-group="timer"><div data-i18n="workerStore">Работник / Магазин</div><div style="text-align:center" data-i18n="dateTime">Дата и время</div><div style="text-align:right" data-i18n="duration">Время</div></div>
-    <div id="history" data-worker-group="timer"></div>
+    <div class="history-head"><div data-i18n="workerActivity">Работник / Занятие</div><div style="text-align:center" data-i18n="dateTime">Дата и время</div><div style="text-align:right" data-i18n="duration">Время</div></div>
+    <div id="history"></div>
   </section>
 
-  <section class="card section" id="manualWorkSection" data-worker-group="extra">
-    <div class="section-head">
-      <h2 class="section-title record-heading"><span class="heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H5v18h14V8l-5-5Zm0 0v5h5M8 14h8M12 10v8"/></svg></span><span data-i18n="manualWorkTitle">Дополнительная работа</span></h2>
-      <select class="manual-work-month" id="manualWorkMonth" aria-label="Month"></select>
+  <section id="departmentTimeSection" class="card section">
+    <h2 class="section-title">
+      <button type="button" id="departmentTimeBtn" aria-expanded="false" aria-controls="departmentTimePanel">
+        <span class="heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v16h8M7 15v-4m4 1V7m4 1V4"/><circle cx="17" cy="16" r="5"/><path d="M17 13.5v2.8l1.8 1"/></svg></span><span data-i18n="departmentTimeTitle">Статистика</span>
+        <span class="stats-expand" aria-hidden="true"></span>
+      </button>
+    </h2>
+    <div id="departmentTimePanel" hidden>
+      <div class="stats-controls">
+        <span class="sr-only" id="departmentTimeMonthLabel" data-i18n="monthLabel">Месяц</span>
+        <div id="departmentTimeMonth" class="period-picker"></div>
+        <button type="button" id="departmentTimeRefresh" data-i18n-aria="refreshErrors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 0 1 15-5l3 3M21 3v5h-5M21 14a9 9 0 0 1-15 5l-3-3M3 21v-5h5"/></svg></button>
+      </div>
+      <p id="departmentTimeStatus" role="status"></p>
+      <div id="departmentTimeGroups"></div>
     </div>
-    <button id="headAddExtra" class="records-btn head-entry-trigger" type="button" disabled aria-haspopup="dialog"><span aria-hidden="true">＋</span><span data-i18n="headAddExtra">Добавить дополнительную работу</span></button>
-    <div class="manual-work-summary">
-      <div class="manual-work-stat"><span data-i18n="manualWorkMonthCount">Записей за месяц</span><strong id="manualWorkMonthCount">0</strong></div>
-      <div class="manual-work-stat"><span data-i18n="manualWorkMonthDuration">Время за месяц</span><strong id="manualWorkMonthTotal">00:00:00</strong></div>
-    </div>
-    <div id="manualWorkList" class="manual-work-list"><div class="empty">Загрузка…</div></div>
   </section>
 
   <dialog id="headEntry" aria-labelledby="headEntryTitle" aria-describedby="headEntryWorker">
@@ -944,11 +950,11 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
     <section id="deptPanels" hidden>
     <label for="departmentPanelWorker" data-i18n="workerLabel">Работник</label><select id="departmentPanelWorker"></select>
     <fieldset id="departmentPanelChoices" disabled>
-      <div class="dept-choice"><label class="panel-choice"><input type="checkbox" id="panelTimer"><span data-i18n="timerGroup">Таймер, добавление и последние записи</span></label><details class="dept-help"><summary aria-label="?" data-i18n-aria="timerHelpTitle">?</summary><div><b class="dept-example"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span data-i18n="timerHelpExample"></span></b><span data-i18n="timerHelp"></span></div></details></div>
-      <div class="dept-choice"><label class="panel-choice"><input type="checkbox" id="panelExtra"><span data-i18n="extraGroup">Дополнительная работа и её записи</span></label><details class="dept-help"><summary aria-label="?" data-i18n-aria="extraHelpTitle">?</summary><div><b class="dept-example"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M9 4h6v4H9zM9 15h6"/></svg><span data-i18n="extraHelpExample"></span></b><span data-i18n="extraHelp"></span></div></details></div>
+      <div class="dept-choice"><label class="panel-choice"><input type="checkbox" id="panelTimer"><span data-i18n="timerGroup">Таймер и ручной ввод</span></label><details class="dept-help"><summary aria-label="?" data-i18n-aria="timerHelpTitle">?</summary><div><b class="dept-example"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span data-i18n="timerHelpExample"></span></b><span data-i18n="timerEntryHelp"></span></div></details></div>
+      <div class="dept-choice"><label class="panel-choice"><input type="checkbox" id="panelExtra"><span data-i18n="extraGroup">Дополнительная работа</span></label><details class="dept-help"><summary aria-label="?" data-i18n-aria="extraHelpTitle">?</summary><div><b class="dept-example"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M9 4h6v4H9zM9 15h6"/></svg><span data-i18n="extraHelpExample"></span></b><span data-i18n="extraHelp"></span></div></details></div>
       <div class="dept-choice"><label class="panel-choice"><input type="checkbox" id="panelAutoComp"><span data-i18n="autoComp">Автокомпенсация</span></label><details class="dept-help"><summary aria-label="?" data-i18n-aria="carHelpTitle">?</summary><div><b class="dept-example"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 2-5h12l2 5M3 11h18v7H3zM6 18v2m12-2v2M6 14h2m8 0h2"/></svg><span data-i18n="carHelpExample"></span></b><span data-i18n="carHelp"></span></div></details></div>
     </fieldset>
-    <p class="mod-note" data-i18n="totalAlways">Общее время за сегодня видно всегда.</p>
+    <p class="mod-note" data-i18n="totalAlways">История и итоги всегда видны работнику.</p>
     <div id="departmentPanelStatus" class="mod-status" role="status" aria-live="polite"></div>
     <div class="mod-form-actions"><button type="button" class="mod-save" id="departmentPanelSave" data-i18n="save" disabled>Сохранить</button></div>
     </section>
@@ -1223,14 +1229,24 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
           <h3 id="monthlyTitle" data-i18n="myRecords">Мои записи</h3>
           <div class="history-sub" id="monthlyWorkerName"></div>
         </div>
-        <button class="monthly-close" id="monthlyClose" type="button" aria-label="Close">×</button>
+        <button class="monthly-close" id="monthlyClose" type="button" aria-label="Close" data-i18n-aria="dismiss">×</button>
       </div>
       <div class="monthly-filters">
-        <select id="monthlyMonth" aria-label="Month"></select>
-        <select id="monthlyYear" aria-label="Year"></select>
+        <div>
+          <span id="monthlyMonthLabel" class="sr-only" data-i18n="monthLabel">Месяц</span>
+          <div id="monthlyMonth" class="period-picker"></div>
+        </div>
+        <div class="mod-date-filter" id="monthlyDateFilter">
+          <button type="button" class="date-filter-btn" id="monthlyDateToggle" aria-expanded="false" aria-controls="monthlyCalendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18"/></svg><span id="monthlyDateLabel"></span></button>
+          <div id="monthlyCalendar" class="mod-calendar" hidden>
+            <div class="calendar-grid" id="monthlyCalendarWeekdays"></div>
+            <div class="calendar-grid" id="monthlyCalendarDays"></div>
+            <button type="button" id="monthlyCalendarAll" class="calendar-all" data-i18n="allDates">Все даты</button>
+          </div>
+        </div>
       </div>
       <div class="monthly-summary">
-        <span data-i18n="monthlyTotal">Общее время за месяц</span>
+        <span id="monthlyTotalLabel" data-i18n="monthlyTotal">Общее время за месяц</span>
         <strong id="monthlyTotal">00:00:00</strong>
       </div>
       <div id="monthlyLoading" class="monthly-empty" hidden></div>
@@ -1239,7 +1255,7 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
           <thead><tr>
             <th data-i18n="monthlyDate">Дата</th>
             <th data-i18n="monthlyTime">Время</th>
-            <th data-i18n="monthlyStore">Магазин</th>
+            <th data-i18n="entryActivity">Магазин / Вид работы</th>
             <th data-i18n="monthlyDuration">Продолжительность</th>
           </tr></thead>
           <tbody id="monthlyBody"></tbody>
@@ -1313,22 +1329,6 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
       </div>
     </div>
   </div>
-
-<dialog id="departmentTimeDialog" aria-labelledby="departmentTimeTitle">
-  <header class="department-time-header">
-    <h2 id="departmentTimeTitle" data-i18n="departmentTimeTitle">Время по отделам</h2>
-    <button type="button" id="departmentTimeClose" class="department-time-close" data-i18n-aria="departmentTimeClose" aria-label="Закрыть" autofocus>×</button>
-  </header>
-  <div class="department-time-filters">
-    <div><label id="departmentTimeMonthLabel" for="departmentTimeMonthButton" data-i18n="monthLabel">Месяц</label>
-      <div id="departmentTimeMonth" class="period-picker"></div>
-    </div>
-    <div id="departmentTimeTotal" hidden><span data-i18n="recordsTotal">Общее время</span><strong></strong></div>
-  </div>
-  <p id="departmentTimeStatus" role="status"></p>
-  <button type="button" id="departmentTimeRetry" data-i18n="refreshErrors" hidden>Обновить</button>
-  <div id="departmentTimeGroups"></div>
-</dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="worker-timer.js?v=1103"></script>
@@ -1443,13 +1443,13 @@ Object.assign(translations.en,{archiveLabel:"Archived",showArchivedWorkers:"Show
 Object.assign(translations.et,{archiveLabel:"Arhiivis",showArchivedWorkers:"Näita arhiivi",archiveWorkerAction:"Arhiveeri",archiveWorkerConfirm:"Kas eemaldada aktiivsest loendist ja sulgeda juurdepääs? Ajalugu jääb vaatamiseks ja PDF-ekspordiks alles.",archiveWorkerDone:"✓ Töötaja arhiveeritud. Juurdepääs suletud, ajalugu säilitatud.",archiveRetry:"Lõpeta sisselogimise blokeerimine",archiveAuthPending:"Sisselogimise blokeerimine vajab lõpetamist",archivePartial:"Töötaja on arhiivis ja juurdepääs andmetele suletud. Sisselogimise blokeerimine pole veel kinnitatud. Proovi uuesti; töötaja leiad valikust „Näita arhiivi“.",archiveNotConfirmed:"Arhiveerimine pole kinnitatud. Kontrolli SQL V91 ja mõlema serverifunktsiooni paigaldust.",archivePending:"Arhiveerimine…",archiveEmpty:"Arhiveeritud töötajaid veel pole."});
 translations.en.accountArchived="This account has been archived. Please contact your company moderator.";
 Object.assign(translations.en,{"headRole": "Department head", "headDepts": "Assigned departments", "headPick": "Select at least one department.", "headErrors": "Reports from your assigned departments", "accountSaved": "Account saved.", "headNoDepts": "No departments available.", "managedNameRequired": "Enter a name.", "managedCredentials": "Enter a valid email address and a password of at least 6 characters."});
-Object.assign(translations.en,{"deptManagement": "Department management", "timerGroup": "Timer, add entry and recent entries", "extraGroup": "Additional work and its entries", "totalAlways": "Today’s total is always visible.", "panelSaved": "Settings saved for this worker.", "panelEmpty": "There are no active workers in your departments.", "settingsChanged": "These settings have changed. Reopen them to continue.", "usersTab": "Users", "editUser": "Edit user", "accountName": "Name", "adminRolesNote": "User roles across all companies.", "companyRequired": "Select a company", "headDeptRequired": "Select at least one department in this company for the department head.", "lastAdmin": "Assign another administrator before changing the last administrator’s role.", "accountInvalid": "Check the selected account and department.", "adminRequired": "Administrator access is required."});
+Object.assign(translations.en,{"deptManagement": "Department management", "panelSaved": "Settings saved for this worker.", "panelEmpty": "There are no active workers in your departments.", "settingsChanged": "These settings have changed. Reopen them to continue.", "usersTab": "Users", "editUser": "Edit user", "accountName": "Name", "adminRolesNote": "User roles across all companies.", "companyRequired": "Select a company", "headDeptRequired": "Select at least one department in this company for the department head.", "lastAdmin": "Assign another administrator before changing the last administrator’s role.", "accountInvalid": "Check the selected account and department.", "adminRequired": "Administrator access is required."});
 Object.assign(translations.en,{autoComp:"Car compensation",autoCompLoad:"Could not open the car report. Check your connection and try again."});
 Object.assign(translations.ru,{"headRole": "Руководитель отдела", "headDepts": "Подчинённые отделы", "headPick": "Выберите хотя бы один отдел.", "headErrors": "Ошибки работников ваших отделов", "accountSaved": "Аккаунт сохранён.", "headNoDepts": "Нет доступных отделов.", "managedNameRequired": "Введите имя.", "managedCredentials": "Укажите действующий email и пароль длиной от 6 символов."});
-Object.assign(translations.ru,{"deptManagement": "Управление отделом", "timerGroup": "Таймер, добавление и последние записи", "extraGroup": "Дополнительная работа и её записи", "totalAlways": "Общее время за сегодня видно всегда.", "panelSaved": "Для этого работника настройки сохранены.", "panelEmpty": "В ваших отделах нет активных работников.", "settingsChanged": "Данные изменились. Откройте настройки заново.", "usersTab": "Пользователи", "editUser": "Изменить пользователя", "accountName": "Имя", "adminRolesNote": "Роли пользователей всех компаний.", "companyRequired": "Выберите компанию", "headDeptRequired": "Для руководителя выберите хотя бы один отдел этой компании.", "lastAdmin": "Чтобы сменить роль последнего администратора, сначала назначьте другого.", "accountInvalid": "Проверьте выбранный аккаунт и его отдел.", "adminRequired": "Нужны права администратора."});
+Object.assign(translations.ru,{"deptManagement": "Управление отделом", "panelSaved": "Для этого работника настройки сохранены.", "panelEmpty": "В ваших отделах нет активных работников.", "settingsChanged": "Данные изменились. Откройте настройки заново.", "usersTab": "Пользователи", "editUser": "Изменить пользователя", "accountName": "Имя", "adminRolesNote": "Роли пользователей всех компаний.", "companyRequired": "Выберите компанию", "headDeptRequired": "Для руководителя выберите хотя бы один отдел этой компании.", "lastAdmin": "Чтобы сменить роль последнего администратора, сначала назначьте другого.", "accountInvalid": "Проверьте выбранный аккаунт и его отдел.", "adminRequired": "Нужны права администратора."});
 Object.assign(translations.ru,{autoComp:"Автокомпенсация",autoCompLoad:"Не удалось открыть бланк. Проверьте подключение и повторите попытку."});
 Object.assign(translations.et,{"headRole": "Osakonnajuht", "headDepts": "Määratud osakonnad", "headPick": "Vali vähemalt üks osakond.", "headErrors": "Sinu osakondade veateated", "accountSaved": "Konto on salvestatud.", "headNoDepts": "Ühtegi osakonda pole saadaval.", "managedNameRequired": "Sisesta nimi.", "managedCredentials": "Sisesta kehtiv e-posti aadress ja vähemalt 6 tähemärgi pikkune parool."});
-Object.assign(translations.et,{"deptManagement": "Osakonna haldus", "timerGroup": "Taimer, kirje lisamine ja viimased kirjed", "extraGroup": "Lisatöö ja selle kirjed", "totalAlways": "Tänane koguaeg on alati nähtav.", "panelSaved": "Selle töötaja seaded on salvestatud.", "panelEmpty": "Sinu osakondades pole aktiivseid töötajaid.", "settingsChanged": "Seaded on muutunud. Ava need uuesti.", "usersTab": "Kasutajad", "editUser": "Muuda kasutajat", "accountName": "Nimi", "adminRolesNote": "Kõigi ettevõtete kasutajate rollid.", "companyRequired": "Vali ettevõte", "headDeptRequired": "Vali osakonnajuhile vähemalt üks selle ettevõtte osakond.", "lastAdmin": "Enne viimase administraatori rolli muutmist määra teine administraator.", "accountInvalid": "Kontrolli valitud kasutajat ja osakonda.", "adminRequired": "Vaja on administraatori õigusi."});
+Object.assign(translations.et,{"deptManagement": "Osakonna haldus", "panelSaved": "Selle töötaja seaded on salvestatud.", "panelEmpty": "Sinu osakondades pole aktiivseid töötajaid.", "settingsChanged": "Seaded on muutunud. Ava need uuesti.", "usersTab": "Kasutajad", "editUser": "Muuda kasutajat", "accountName": "Nimi", "adminRolesNote": "Kõigi ettevõtete kasutajate rollid.", "companyRequired": "Vali ettevõte", "headDeptRequired": "Vali osakonnajuhile vähemalt üks selle ettevõtte osakond.", "lastAdmin": "Enne viimase administraatori rolli muutmist määra teine administraator.", "accountInvalid": "Kontrolli valitud kasutajat ja osakonda.", "adminRequired": "Vaja on administraatori õigusi."});
 Object.assign(translations.et,{autoComp:"Sõiduhüvitis",autoCompLoad:"Aruannet ei saanud avada. Kontrolli ühendust ja proovi uuesti."});
 function historyWorkerLabel(worker){return (worker.name||"—")+(worker.archived_at?` · ${t("archiveLabel")}`:"");}
 let lang="en";
@@ -1605,9 +1605,28 @@ function refreshMenuProfileTags(){
   menuTags.innerHTML=`<span class="menu-profile-tag">${escapeReportText(roleLabel)}</span>${departmentName?`<span class="menu-profile-tag department">${escapeReportText(departmentName)}</span>`:""}`;
 }
 // Switch back on when the car-compensation form is ready.
-Object.assign(translations.ru, {departmentTimeTitle:"Время по отделам", departmentTimeClose:"Закрыть", departmentTimeEmpty:"За этот месяц записей нет.", departmentTimeUnknownWorker:"Имя недоступно", departmentTimeUnknownDept:"Название отдела недоступно"});
-Object.assign(translations.en, {departmentTimeTitle:"Time by department", departmentTimeClose:"Close", departmentTimeEmpty:"No entries this month.", departmentTimeUnknownWorker:"Name unavailable", departmentTimeUnknownDept:"Department name unavailable"});
-Object.assign(translations.et, {departmentTimeTitle:"Tööaeg osakondade kaupa", departmentTimeClose:"Sulge", departmentTimeEmpty:"Sellel kuul kirjeid pole.", departmentTimeUnknownWorker:"Nimi pole saadaval", departmentTimeUnknownDept:"Osakonna nimi pole saadaval"});
+const recordLabels={
+  departmentTimeTitle:["Статистика","Statistics","Statistika"],
+  departmentTimeEmpty:["За этот месяц записей нет.","No entries this month.","Sellel kuul kirjeid pole."],
+  departmentTimeUnknownWorker:["Имя недоступно","Name unavailable","Nimi pole saadaval"],
+  departmentTimeUnknownDept:["Название отдела недоступно","Department name unavailable","Osakonna nimi pole saadaval"],
+  copyHours:["Скопировать имена и общее время","Copy names and total time","Kopeeri nimed ja kogu tööaeg"],
+  copiedHours:["Скопировано","Copied","Kopeeritud"],
+  copyManually:["Выделите текст и скопируйте его.","Select the text and copy it.","Vali tekst ja kopeeri see."],
+  clearEntryFilter:["Сбросить фильтр","Clear filter","Eemalda filter"],
+  workerActivity:["Работник / Магазин или вид работы","Worker / Store or task","Töötaja / Kauplus või töö liik"],
+  entryActivity:["Магазин / Вид работы","Store / Task","Kauplus / Töö liik"],
+  entryPieces:["шт.","pcs","tk"],
+  addExtraShort:["Доп. работа","Additional work","Lisatöö"],
+  timerGroup:["Таймер и ручной ввод","Timer and manual time entry","Taimer ja aja käsitsi sisestamine"],
+  extraGroup:["Дополнительная работа","Additional work","Lisatöö"],
+  timerEntryHelp:["Работник выбирает магазин и запускает таймер или вводит время вручную.","The worker selects a store and starts the timer or enters times manually.","Töötaja valib kaupluse ja käivitab taimeri või sisestab aja käsitsi."],
+  totalAlways:["Работник всегда видит историю записей и итоги.","Workers can always see their entries and totals.","Töötaja näeb alati oma kirjeid ja koguaega."]
+};
+for(const [key,labels] of Object.entries(recordLabels)){
+  ["ru","en","et"].forEach((locale,index)=>translations[locale][key]=labels[index]);
+}
+
 const carCompensationPaused=true;
 $("autoCompBtn").disabled=carCompensationPaused;
 function applyLanguage(){
@@ -1631,7 +1650,13 @@ function applyLanguage(){
   refreshCollapseToggles();
   refreshMenuProfileTags();
   render();
-  if(currentProfile?.role==="worker" && currentUser?.id) renderManualWorkRecords();
+  if(currentProfile?.role==="worker" && currentUser?.id){
+    if(ownRecentRows)renderWorkerHistory();
+    if($("monthlyOverlay").classList.contains("show")){
+      monthlyPicker.set(ownMonth,lang);
+      if(monthlyRows)renderMonthlyRecords();
+    }
+  }
   if(managesRecords()){
     refreshModeratorLanguage();
   }
@@ -1647,8 +1672,7 @@ function applyWorkerPanels(){
   const extraOff=worker && currentProfile.show_extra_panels===false;
   document.body.classList.toggle("worker-timer-off",timerOff);
   document.body.classList.toggle("worker-extra-off",extraOff);
-  if(timerOff){closeMonthlyRecords();$("reportModal").classList.remove("show");}
-  if(extraOff)closeManualReport();
+  if(worker && monthlyRows && $("monthlyOverlay").classList.contains("show"))renderMonthlyRecords();
 }
 function updateRecordActions(){
   // Availability depends on the signed-in role, never on a finished timer or loaded history.
@@ -1675,47 +1699,107 @@ function render(){
   }
 }
 
+function entrySeconds(row){
+  const saved=row.duration_seconds??row.assembly_seconds;
+  if(saved!=null && saved!==""){
+    const seconds=Math.round(Number(saved));
+    if(!Number.isSafeInteger(seconds) || seconds<0)throw new Error(t("loadFailed"));
+    return seconds;
+  }
+  return recordDurationSeconds({start:dbTimeToInput(row.start_time),end:dbTimeToInput(row.end_time)});
+}
+
+async function readEntries(userId,{month,limit,signal}={}){
+  const profile=currentProfile;
+  if(!profile?.company_id || profile.archived_at || profile.id!==currentUser?.id || !userId ||
+     !(managesRecords(profile) || (profile.role==="worker" && profile.id===userId)))throw Error(t("loadFailed"));
+  const bounds=month && moderatorMonthBounds(month);
+  const common="id,user_id,company_id,department_id,work_date,start_time,end_time,created_at";
+  async function read(kind,table,fields){
+    const query=()=>{
+      let q=supabaseClient.from(table).select(common+","+fields)
+        .eq("company_id",profile.company_id).eq("user_id",userId);
+      if(bounds)q=q.gte("work_date",bounds.start).lt("work_date",bounds.end);
+      q=q.order("work_date",{ascending:false}).order("created_at",{ascending:false})
+        .order("start_time",{ascending:false,nullsFirst:false}).order("id",{ascending:false});
+      return signal?q.abortSignal(signal):q;
+    };
+    let rows;
+    if(limit){
+      const {data,error}=await query().limit(limit);
+      if(error)throw error;
+      rows=data;
+    }else rows=await allAccountRows(query);
+    return rows.map(row=>{
+      if(row.company_id!==profile.company_id || row.user_id!==userId ||
+         (month && !row.work_date?.startsWith(month+"-")))throw Error(t("loadFailed"));
+      return {...row,kind,seconds:entrySeconds(row)};
+    });
+  }
+  const [timer,manual]=await Promise.all([
+    read("timer","work_records","store_id,store_name,duration_seconds,assembly_seconds"),
+    read("manual","manual_work_records","work_type,quantity_or_notes,sheets_sheet,sheets_row")
+  ]);
+  const rows=timer.concat(manual);
+  rows.sort((a,b)=>b.work_date.localeCompare(a.work_date) ||
+    (!limit && (b.start_time||"").localeCompare(a.start_time||"")) ||
+    (b.created_at||"").localeCompare(a.created_at||"") || b.id.localeCompare(a.id));
+  return limit?rows.slice(0,limit):rows;
+}
+
+function entryDescription(row){
+  const manual=row.kind==="manual";
+  const activity=manual ? row.work_type : row.store_name||t("noStore");
+  const quantity=manual?String(row.quantity_or_notes??"").trim():"";
+  const pieces=quantity && /^\d+$/.test(quantity) ? quantity+" "+t("entryPieces") : quantity;
+  const text=[activity,pieces].filter(Boolean).join(" · ");
+  return `<span class="entry-kind">${escapeReportText(t(manual?"manualWorkTitle":"timerHeading"))}</span> ${escapeReportText(text)}`;
+}
+function entryTimeRange(row){
+  return row.start_time && row.end_time?dbTimeToInput(row.start_time)+"–"+dbTimeToInput(row.end_time):"";
+}
+function entryTime(row){
+  return row.kind==="manual" && !row.start_time?"—":fmt(row.seconds);
+}
+function historyRow(row,name){
+  const time=entryTimeRange(row);
+  let actions="";
+  if(managesRecords()){
+    const tools=row.kind==="manual"
+      ? recordIcon("edit","data-manual-edit-id",row.id)+recordIcon("delete","data-manual-delete-id",row.id)
+      : (isDepartmentHead()?recordIcon("edit","data-head-edit-id",row.id):"")+recordIcon("delete","data-mod-record-delete-id",row.id);
+    actions=`<div class="record-row-actions">${tools}</div>`;
+  }
+  return `<div class="history-row" data-kind="${row.kind}">
+    <div class="history-main">
+      <div class="history-title">${escapeReportText(name)}</div>
+      <div class="history-sub">${entryDescription(row)}</div>
+    </div>
+    <div class="history-date">${escapeReportText(formatISODateForDisplay(row.work_date))}${time?"<br>"+time:""}</div>
+    <div class="history-duration">${entryTime(row)}${actions}</div>
+  </div>`;
+}
+function renderWorkerHistory(){
+  $("history").innerHTML=ownRecentRows.map(row=>historyRow(row,currentProfile.name)).join("") ||
+    `<div class="empty">${escapeReportText(t("noRecords"))}</div>`;
+  $("recordsCount").textContent=String(ownRecentRows.length);
+}
 async function renderWorkerRecentFromSheet(isCurrent=recordsViewGuard()){
-  if(!currentProfile?.name || currentProfile?.role !== "worker" || !isCurrent()) return false;
-  if(currentProfile.show_timer_panels===false)return true;
-  const workerName=currentProfile.name,version=++ownRecentVersion;
+  if(currentProfile?.role!=="worker" || !isCurrent())return false;
+  const version=++ownRecentVersion;
   const valid=()=>isCurrent() && version===ownRecentVersion;
-  window._sheetRecentLoaded = false;
-  $("history").innerHTML=`<div class="empty">${t("loadingRecords")}</div>`;
   try{
-    const data=await fetchSheetRecordsForWorker(workerName,{limit:5});
-    if(!valid()) return false;
-    const recent=data.slice().sort((a,b)=>{
-      const ad=parseSheetDate(a.date), bd=parseSheetDate(b.date);
-      const at=parseTimeToSeconds(a.start)||0, bt=parseTimeToSeconds(b.start)||0;
-      return (bd?.year||0)-(ad?.year||0) || (bd?.month||0)-(ad?.month||0) || (bd?.day||0)-(ad?.day||0) || bt-at;
-    }).slice(0,5);
-    if(!recent.length){
-      $("history").innerHTML=`<div class="empty">${t("noRecords")}</div>`;
-      $("recordsCount").textContent="0";
-      window._sheetRecentLoaded = true;
-      return true;
-    }
-    $("history").innerHTML=recent.map(r=>{
-      const date=formatSheetDate(r.date);
-      const duration=recordDurationSeconds(r);
-      return `<div class="history-row">
-        <div class="history-main">
-          <div class="history-title">${escapeReportText(workerName)}</div>
-          <div class="history-sub">${escapeReportText(r.store||t("noStore"))}</div>
-        </div>
-        <div class="history-date">${escapeReportText(date)}<br>${escapeReportText(r.start||"—")}–${escapeReportText(r.end||"—")}</div>
-        <div class="history-duration">${fmt(duration)}</div>
-      </div>`;
-    }).join("");
-    $("recordsCount").textContent=String(recent.length);
-    window._sheetRecentLoaded = true;
+    const rows=await readEntries(currentUser.id,{limit:5});
+    if(!valid())return false;
+    ownRecentRows=rows;
+    window._sheetRecentLoaded=true;
+    renderWorkerHistory();
     return true;
-  }catch(err){
-    if(!valid()) return false;
-    $("history").innerHTML=`<div class="empty">❌ ${escapeReportText(err.message||t("loadFailed"))}</div>`;
-    $("recordsCount").textContent="0";
-    window._sheetRecentLoaded = true;
+  }catch{
+    if(!valid())return false;
+    window._sheetRecentLoaded=true;
+    if(!ownRecentRows)$("history").innerHTML=`<div class="empty">${escapeReportText(t("loadFailed"))}</div>`;
+    else showRecordsRefreshStatus("recordsRefreshFailed",true);
     return false;
   }
 }
@@ -1915,7 +1999,8 @@ $("manualWorkSave").onclick=async()=>{
     $("manualWorkType").value="";$("manualWorkStart").value="";$("manualWorkEnd").value="";$("manualWorkQuantity").value="";
     resetSavedEntryDate("manualWorkDate",work_date);
     setManualStatus("manualWorkStatus",t("manualWorkSaved"),"ok");
-    loadManualWorkForUser(accountId,profile.name||"",false).catch(()=>{});
+    void renderWorkerRecentFromSheet();
+    void refreshWorkerTimeTotals();
   }catch(err){
     if(isCurrent())setManualStatus("manualWorkStatus","❌ "+String(err?.message||err||t("manualWorkSaveFailed")),"err");
   }finally{if(isCurrent())button.disabled=false;}
@@ -1999,15 +2084,17 @@ async function refreshWorkerTimeTotals(isCurrent=recordsViewGuard()){
   if(workerTotalsDay!==today)$("today").textContent=$("workerMonthTotal").textContent="—";
   workerTotalsDay=today;
   try{
-    const rows=await allAccountRows(()=>supabaseClient.from("work_records")
-      .select("work_date,duration_seconds,assembly_seconds,start_time,end_time")
-      .eq("company_id",company).eq("user_id",user).gte("work_date",first).lt("work_date",next)
-      .order("work_date").order("id"));
+    const read=(table,fields)=>allAccountRows(()=>supabaseClient.from(table)
+      .select(fields).eq("company_id",company).eq("user_id",user)
+      .gte("work_date",first).lt("work_date",next).order("work_date").order("id"));
+    const [timer,extra]=await Promise.all([
+      read("work_records","work_date,duration_seconds,assembly_seconds,start_time,end_time"),
+      read("manual_work_records","work_date,start_time,end_time")
+    ]);
     if(version!==workerTotalsVersion || !isCurrent())return false;
     let daySeconds=0,monthSeconds=0;
-    for(const row of rows){
-      const seconds=Number(row.duration_seconds??row.assembly_seconds??
-        recordDurationSeconds({start:row.start_time,end:row.end_time}));
+    for(const row of [...timer,...extra]){
+      const seconds=entrySeconds(row);
       monthSeconds+=seconds;
       if(row.work_date===today)daySeconds+=seconds;
     }
@@ -2246,12 +2333,8 @@ async function loadMyProfile(user,isCurrent=()=>currentUser?.id===user.id,{resto
     $("monthlyRecordsBtn").style.display="";
     if(data.show_timer_panels!==false)await loadWorkerStores(isCurrent);
     if(!isCurrent()) return false;
-    if(data.show_timer_panels!==false)await renderWorkerRecentFromSheet();
-    if(!isCurrent()) return false;
-    if(data.show_extra_panels!==false)await loadManualWorkForUser(currentUser.id,userName);
-    if(!isCurrent()) return false;
-    await refreshWorkerTimeTotals();
-    if(!isCurrent()) return false;
+    await Promise.all([renderWorkerRecentFromSheet(),refreshWorkerTimeTotals()]);
+    if(!isCurrent())return false;
     if($("info")) $("info").innerHTML=t("info");
   } else {
     // Non-workers are authenticated successfully but do not create time entries.
@@ -2482,35 +2565,14 @@ async function initAuth(){
   await restoreAccountSession();
 }
 
-// Monthly records view — reads the worker's own records from Google Sheets via Apps Script.
-let sheetRecordsCache=null,monthlyLoadVersion=0;
-let ownRecentVersion=0;
+let monthlyRows=null,monthlyLoadVersion=0,monthlyPicker,monthlyAbort;
+let ownMonth="",ownDay="",ownRecentRows=null,ownRecentVersion=0;
 const MONTH_NAMES={
   ru:["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"],
   en:["January","February","March","April","May","June","July","August","September","October","November","December"],
   et:["Jaanuar","Veebruar","Märts","Aprill","Mai","Juuni","Juuli","August","September","Oktoober","November","Detsember"]
 };
 function monthLabel(i){return (MONTH_NAMES[lang]||MONTH_NAMES.ru)[i]}
-function initMonthlySelectors(){
-  const now=new Date();
-  $("monthlyMonth").innerHTML=Array.from({length:12},(_,i)=>`<option value="${i}">${monthLabel(i)}</option>`).join("");
-  if(currentProfile?.role==="worker"){
-    $("monthlyYear").innerHTML=`<option value="${now.getFullYear()}">${now.getFullYear()}</option>`;
-    $("monthlyYear").disabled=true;
-  }else{
-    const years=[];
-    for(let y=now.getFullYear();y>=now.getFullYear()-4;y--) years.push(y);
-    $("monthlyYear").innerHTML=years.map(y=>`<option value="${y}">${y}</option>`).join("");
-    $("monthlyYear").disabled=false;
-  }
-  $("monthlyMonth").value=String(now.getMonth());
-  $("monthlyYear").value=String(now.getFullYear());
-}
-function parseSheetDate(v){
-  const m=String(v||"").trim().match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
-  if(!m)return null;
-  return {day:Number(m[1]),month:Number(m[2])-1,year:Number(m[3])};
-}
 function parseTimeToSeconds(v){
   const m=String(v||"").trim().match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
   if(!m)return null;
@@ -2523,33 +2585,21 @@ function recordDurationSeconds(r){
   if(a==null||b==null)return 0;
   return Math.max(0,b-a+(b<a?86400:0));
 }
-let manualWorkRecordsCache=[];
-let manualWorkWorkerName="";
-let manualWorkSelectedUserId="",manualReportTarget=null,manualEditTarget=null,manualEditErrorId=null;
-let manualWorkViewScope=null,manualWorkLoadVersion=0,manualWorkLoadPending=false,manualEditOpenVersion=0;
-
-function manualWorkContext(userId){
-  const profile=currentProfile,accountId=currentUser?.id;
-  if(!accountId || profile?.id!==accountId || !profile.company_id || profile.archived_at)return null;
-  if(profile.role==="worker" && profile.show_extra_panels===false)return null;
-  const selected=profile.role==="worker"?accountId:managesRecords(profile)?$("modRecentWorker")?.value:"";
-  if(!selected || userId!==selected)return null;
-  return {profile,accountId,companyId:profile.company_id,targetId:selected};
-}
-function manualWorkContextMatches(scope){
-  if(!scope)return false;
-  const current=manualWorkContext(scope.targetId);
-  return !!current && current.profile===scope.profile && current.accountId===scope.accountId && current.companyId===scope.companyId;
-}
+let manualReportTarget=null,manualEditTarget=null,manualEditErrorId=null,manualEditOpenVersion=0;
 function resetManualWorkAccountState(){
   window.ETimerDepartmentTime?.reset();
   if($("headEntry").open)$("headEntry").close();
-  closeMonthlyRecords();sheetRecordsCache=null;ownRecentVersion++;
+  closeMonthlyRecords();ownRecentRows=null;ownRecentVersion++;
+  window._sheetRecentLoaded=false;
+  clearStatisticsFilter();
   workerTotalsVersion++;workerTotalsDay="";
   $("workerTimeTotals").hidden=true;
   $("today").textContent=$("workerMonthTotal").textContent="—";
   $("store").replaceChildren();$("manualRecordStore").replaceChildren();
-  $("monthlyBody").replaceChildren();
+  $("monthlyWorkerName").textContent="";
+  $("monthlyCalendarDays").replaceChildren();
+  $("monthlyTotal").textContent="—";
+  $("modRecentMonth").replaceChildren();
   if($("templateManager")?.open)$("templateManager").close();
   if($("departmentPanel").open)$("departmentPanel").close();
   document.body.classList.remove("worker-timer-off","worker-extra-off","worker-finishing");
@@ -2563,7 +2613,6 @@ function resetManualWorkAccountState(){
   modEditingWorkerId=null;modDepartmentsCache=[];
   if(typeof setDateToday==="function")setDateToday();
   setTimerSync("");
-  clearManualWorkView(t("manualWorkEmpty"));
   closeManualReport();closeManualEdit();
   setManualStatus("manualRecordStatus","");
   setManualStatus("manualWorkStatus","");
@@ -2571,159 +2620,17 @@ function resetManualWorkAccountState(){
   for(const id of ["manualReportComment","manualEditWorker","manualEditDepartment","manualEditDate","manualEditType","manualEditStart","manualEditEnd","manualEditQuantity","manualRecordStart","manualRecordEnd","manualRecordStore","manualWorkType","manualWorkStart","manualWorkEnd","manualWorkQuantity"]){$(id).value="";}
   for(const id of ["manualRecordSave","manualWorkSave","manualReportSend","manualEditSave"]){$(id).disabled=false;}
 }
-async function refreshSelectedManualWork(){
-  const targetId=currentProfile?.role==="worker"?currentUser?.id:$("modRecentWorker")?.value;
-  const name=currentProfile?.role==="worker"?currentProfile.name:moderatorRecentWorkersCache.find(w=>w.id===targetId)?.name||"";
-  if(!targetId){clearManualWorkView(t("manualWorkSelectWorker"));return false;}
-  return loadManualWorkForUser(targetId,name,false);
-}
-
-function currentManualWorkMonthKey(){
-  const now=new Date();
-  return `${now.getFullYear()}-${pad(now.getMonth()+1)}`;
-}
-
-function manualWorkMonthLabel(monthKey){
-  const match=String(monthKey||"").match(/^(\d{4})-(\d{2})$/);
-  if(!match) return monthKey||"";
-  return `${monthLabel(Number(match[2])-1)} ${match[1]}`;
-}
-
-function populateManualWorkMonthSelector(resetToCurrent=false){
-  const select=$("manualWorkMonth");
-  if(!select) return currentManualWorkMonthKey();
-  const currentMonth=currentManualWorkMonthKey();
-  const previous=select.value;
-  const months=new Set([currentMonth]);
-  manualWorkRecordsCache.forEach(record=>{
-    const match=String(record.work_date||"").match(/^(\d{4}-\d{2})-/);
-    if(match) months.add(match[1]);
-  });
-  const values=Array.from(months).sort().reverse();
-  select.innerHTML=values.map(month=>`<option value="${month}">${manualWorkMonthLabel(month)}</option>`).join("");
-  select.value=resetToCurrent || !months.has(previous) ? currentMonth : previous;
-  select.disabled=false;
-  return select.value;
-}
-
-function manualWorkDurationSeconds(record){
-  const start=parseTimeToSeconds(record.start_time||"");
-  const end=parseTimeToSeconds(record.end_time||"");
-  if(start==null||end==null) return 0;
-  return Math.max(0,end-start+(end<start?86400:0));
-}
-
-function clearManualWorkView(message){
-  ++manualWorkLoadVersion;manualWorkLoadPending=false;manualWorkViewScope=null;
-  manualWorkRecordsCache=[];
-  manualWorkWorkerName="";
-  manualWorkSelectedUserId="";
-  const select=$("manualWorkMonth");
-  if(select){
-    const currentMonth=currentManualWorkMonthKey();
-    select.innerHTML=`<option value="${currentMonth}">${manualWorkMonthLabel(currentMonth)}</option>`;
-    select.value=currentMonth;
-    select.disabled=true;
-  }
-  $("manualWorkMonthCount").textContent="0";
-  $("manualWorkMonthTotal").textContent="00:00:00";
-  $("manualWorkList").innerHTML=`<div class="empty">${escapeReportText(message)}</div>`;
-}
-
 function recordIcon(action,attribute,id){
   const edit=action==="edit";
   const label=escapeReportText(t(edit?"editAction":action==="report"?"reportError":"deleteAction"));
   const paths=action==="report"?'<path d="M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3zM12 9v4m0 3v.2"/>':edit?'<path d="m15 5 4 4M4 20l4-1 12-12a2.8 2.8 0 0 0-4-4L4 15z"/>':'<path d="M3 6h18M9 6V3h6v3M5 6l1 14h12l1-14M10 10v6m4-6v6"/>';
   return `<button type="button" class="record-icon${action==="delete"?" danger":""}" ${attribute}="${escapeReportText(id)}" aria-label="${label}" title="${label}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg></button>`;
 }
-function renderManualWorkRecords(){
-  if(!manualWorkContextMatches(manualWorkViewScope)){
-    clearManualWorkView(t(managesRecords()?"manualWorkSelectWorker":"manualWorkEmpty"));return;
-  }
-  if(manualWorkLoadPending && !manualWorkRecordsCache.length){
-    $("manualWorkList").innerHTML=`<div class="empty">${escapeReportText(t("manualWorkLoading"))}</div>`;return;
-  }
-  const selectedMonth=populateManualWorkMonthSelector(false);
-  const monthRows=manualWorkRecordsCache.filter(row=>String(row.work_date||"").startsWith(selectedMonth+"-"));
-  const monthTotal=monthRows.reduce((sum,row)=>sum+manualWorkDurationSeconds(row),0);
-  $("manualWorkMonthCount").textContent=String(monthRows.length);
-  $("manualWorkMonthTotal").textContent=fmt(monthTotal);
-  if(!monthRows.length){
-    $("manualWorkList").innerHTML=`<div class="empty">${escapeReportText(t("manualWorkEmpty"))}</div>`;
-    return;
-  }
-  const visibleRows=managesRecords()?monthRows.slice(0,50):monthRows;
-  $("manualWorkList").innerHTML=visibleRows.map(row=>{
-    const date=formatISODateForDisplay(row.work_date)||"—";
-    const start=dbTimeToInput(row.start_time)||"—";
-    const end=dbTimeToInput(row.end_time)||"—";
-    const time=start!=="—"&&end!=="—"?`${start}–${end} · ${fmt(manualWorkDurationSeconds(row))}`:"—";
-    const actions=managesRecords()
-      ? `<div class="manual-work-actions">${recordIcon("edit","data-manual-edit-id",row.id)}${recordIcon("delete","data-manual-delete-id",row.id)}</div>`
-      : ownEntryActions("manual",row,true);
-    return `<div class="manual-work-row">
-      <div><div class="manual-work-type">${escapeReportText(row.work_type||"—")}</div><div class="manual-work-meta">${escapeReportText(date)}${manualWorkWorkerName?` · ${escapeReportText(manualWorkWorkerName)}`:""}</div>${actions}</div>
-      <div class="manual-work-notes">${escapeReportText(row.quantity_or_notes||"—")}</div>
-      <div class="manual-work-time">${escapeReportText(time)}</div>
-    </div>`;
-  }).join("");
-}
-
-async function loadManualWorkForUser(userId, workerName="", resetMonth=true, isCurrent=recordsViewGuard()){
-  if(!isCurrent()) return false;
-  const scope=manualWorkContext(userId);
-  if(!scope){
-    if(!manualWorkContextMatches(manualWorkViewScope))clearManualWorkView(t("manualWorkEmpty"));
-    return false;
-  }
-  const keepCache=manualWorkContextMatches(manualWorkViewScope) && manualWorkViewScope.targetId===userId;
-  if(!keepCache)clearManualWorkView(t("manualWorkLoading"));
-  const token=++manualWorkLoadVersion,companyId=scope.companyId;
-  manualWorkViewScope=scope;manualWorkSelectedUserId=userId;
-  manualWorkWorkerName=scope.profile.role==="worker"?(scope.profile.name||""):workerName;
-  manualWorkLoadPending=true;
-  const valid=()=>token===manualWorkLoadVersion && isCurrent() && manualWorkContextMatches(scope);
-  $("manualWorkList").innerHTML=`<div class="empty">${escapeReportText(t("manualWorkLoading"))}</div>`;
-  try{
-    const pageSize=1000,all=[];
-    for(let from=0;;from+=pageSize){
-      const {data,error}=await supabaseClient.from("manual_work_records")
-        .select("id,user_id,company_id,department_id,work_date,work_type,start_time,end_time,quantity_or_notes,created_at,sheets_sheet,sheets_row")
-        .eq("company_id",companyId)
-        .eq("user_id",userId)
-        .order("work_date",{ascending:false})
-        .order("created_at",{ascending:false})
-        .order("id",{ascending:false})
-        .range(from,from+pageSize-1);
-      if(!valid()) return false;
-      if(error) throw error;
-      const batch=data||[];
-      if(!Array.isArray(batch) || batch.some(row=>row.user_id!==userId || row.company_id!==companyId))throw new Error(t("loadFailed"));
-      all.push(...batch);
-      if(batch.length<pageSize) break;
-    }
-    manualWorkRecordsCache=all;
-    manualWorkLoadPending=false;
-    populateManualWorkMonthSelector(resetMonth);
-    renderManualWorkRecords();
-    return true;
-  }catch(err){
-    if(!valid()) return false;
-    manualWorkLoadPending=false;
-    if(!resetMonth && keepCache){
-      // A refresh failure must not discard the month filter or already loaded records.
-      renderManualWorkRecords();
-    }else{
-      clearManualWorkView("❌ "+String(err?.message||err||t("manualWorkEmpty")));
-    }
-    return false;
-  }
-}
 function closeManualReport(){ $("manualReportOverlay").classList.remove("show");manualReportTarget=null; }
 function openManualReport(id){
-  const row=manualWorkRecordsCache.find(item=>String(item.id)===String(id));
-  if(!row||currentProfile?.role!=="worker"||!manualWorkContextMatches(manualWorkViewScope)||row.user_id!==currentUser?.id||row.company_id!==currentProfile.company_id) return;
-  manualReportTarget=row;
+  const row=monthlyRows?.find(item=>item.kind==="manual" && item.id===id);
+  if(!row||currentProfile?.role!=="worker"||row.user_id!==currentUser?.id||row.company_id!==currentProfile.company_id) return;
+  manualReportTarget=row;$("manualReportSend").disabled=false;
   $("manualReportRecord").textContent=`${formatISODateForDisplay(row.work_date)} · ${row.work_type}`;
   $("manualReportReason").value="Время";$("manualReportComment").value="";$("manualReportStatus").textContent="";$("manualReportStatus").className="manual-modal-status";
   $("manualReportOverlay").classList.add("show");
@@ -2731,7 +2638,7 @@ function openManualReport(id){
 async function sendManualReport(){
   if(!currentUser?.id || currentProfile?.role !== "worker")return;
   const row=manualReportTarget,reason=$("manualReportReason").value,comment=$("manualReportComment").value.trim();
-  if(!row||!reason||!manualWorkContextMatches(manualWorkViewScope)||row.user_id!==currentUser.id||row.company_id!==currentProfile.company_id)return;
+  if(!row||!reason||row.user_id!==currentUser.id||row.company_id!==currentProfile.company_id)return;
   const profile=currentProfile,accountId=currentUser.id;
   const isCurrent=()=>currentProfile===profile&&currentUser?.id===accountId&&manualReportTarget===row;
   const button=$("manualReportSend");button.disabled=true;$("manualReportStatus").className="manual-modal-status";$("manualReportStatus").textContent=t("manualSaving");
@@ -2745,12 +2652,12 @@ function closeManualEdit(){ ++manualEditOpenVersion;$("manualEditOverlay").class
 async function openManualEdit(id,workerName="",errorId=null){
   if(!managesRecords())return;
   const profile=currentProfile,accountId=currentUser?.id,version=++manualEditOpenVersion;
-  let row=manualWorkContextMatches(manualWorkViewScope)?manualWorkRecordsCache.find(item=>String(item.id)===String(id)):null;
+  let row=moderatorRecentRecordsCache.find(item=>item.kind==="manual" && item.id===id);
   if(!row){const {data,error}=await supabaseClient.from("manual_work_records").select("id,user_id,department_id,work_date,work_type,start_time,end_time,quantity_or_notes").eq("id",id).eq("company_id",currentProfile.company_id).maybeSingle();if(error)throw error;row=data;}
   if(!row||currentProfile!==profile||currentUser?.id!==accountId||version!==manualEditOpenVersion)return;
   const department=await getDepartmentNameForErrorRecord(row,{});
   if(currentProfile!==profile||currentUser?.id!==accountId||version!==manualEditOpenVersion)return;
-  const editWorkerName=workerName||moderatorRecentWorkersCache.find(w=>w.id===row.user_id)?.name||(row.user_id===manualWorkSelectedUserId?manualWorkWorkerName:"");
+  const editWorkerName=workerName||moderatorRecentWorkersCache.find(w=>w.id===row.user_id)?.name||"";
   manualEditTarget=row;manualEditErrorId=errorId;$("manualEditWorker").value=editWorkerName;$("manualEditDate").value=row.work_date||"";$("manualEditType").value=row.work_type||"";$("manualEditStart").value=dbTimeToInput(row.start_time);$("manualEditEnd").value=dbTimeToInput(row.end_time);$("manualEditQuantity").value=row.quantity_or_notes||"";$("manualEditStatus").textContent="";
   $("manualEditSave").disabled=false;
   $("manualEditQuantity").setCustomValidity("");
@@ -2773,178 +2680,228 @@ async function saveManualEdit(){
     $("manualEditStatus").textContent=t("changesSaved");
     if(manualEditTarget!==row)return;
     closeManualEdit();
-    await refreshSelectedManualWork();
+    await refreshManagerEntries();
   }catch(err){
     if(currentUser?.id===userId&&currentProfile?.company_id===companyId){$("manualEditStatus").className="manual-modal-status err";$("manualEditStatus").textContent="❌ "+String(err?.message||err);}
   }finally{button.disabled=false;}
 }
 async function deleteManualWork(id){
-  if(!managesRecords()||!confirm(t("confirmDeleteManual")))return;
+  if(!managesRecords() || !moderatorRecentRecordsCache.some(row=>row.kind==="manual" && row.id===id))return;
+  if(!confirm(t("confirmDeleteManual")))return;
   const profile=currentProfile,accountId=currentUser?.id;
   const isCurrent=()=>currentProfile===profile&&currentUser?.id===accountId;
-  try{const {data,error}=isDepartmentHead()?await changeHeadRecord("manual",id,"delete"):await supabaseClient.rpc("moderator_delete_manual_work_record",{p_manual_work_record_id:id});if(error)throw error;if(data?.ok===false)throw new Error(data.error);if(isCurrent())await refreshSelectedManualWork();}catch(err){if(isCurrent())alert(String(err?.message||err||t("saveFailed")));}
-}
-  $("manualWorkList").addEventListener("click",event=>{const errorButton=event.target.closest("[data-manual-error-id]"),editButton=event.target.closest("[data-manual-edit-id]"),deleteButton=event.target.closest("[data-manual-delete-id]");if(errorButton)openManualReport(errorButton.dataset.manualErrorId);if(editButton)openManualEdit(editButton.dataset.manualEditId);if(deleteButton)deleteManualWork(deleteButton.dataset.manualDeleteId);});
-$("manualReportClose").onclick=closeManualReport;$("manualReportCancel").onclick=closeManualReport;$("manualReportSend").onclick=sendManualReport;$("manualEditClose").onclick=closeManualEdit;$("manualEditCancel").onclick=closeManualEdit;$("manualEditSave").onclick=saveManualEdit;
-function formatSheetDate(v){
-  const d=parseSheetDate(v); if(!d)return v||"—";
-  return `${pad(d.day)}.${pad(d.month+1)}.${d.year}`;
-}
-async function fetchSupabaseRecordsForWorker(workerName,{limit}={}){
-  const name=String(workerName||"").trim();
-  if(!name || !currentProfile?.company_id) return [];
-  let userId=currentProfile.id;
-  if(managesRecords()) {
-    const {data,error}=await supabaseClient.from("profiles")
-      .select("id,name,company_id")
-      .eq("company_id",currentProfile.company_id)
-      .eq("name",name)
-      .in("role",["worker","archived"])
-      .maybeSingle();
-    if(error) throw error;
-    if(!data) return [];
-    userId=data.id;
-  }
-  const companyId=currentProfile.company_id;
-  const query=()=>supabaseClient.from("work_records")
-    .select("id,user_id,company_id,department_id,store_id,store_name,work_date,start_time,end_time,duration_seconds,assembly_seconds,source_sheet,source_row,created_at")
-    .eq("company_id",companyId)
-    .eq("user_id",userId)
-    .order("work_date",{ascending:false})
-    .order("start_time",{ascending:false}).order("created_at",{ascending:false}).order("id",{ascending:false});
-  let rows;
-  if(Number.isInteger(limit) && limit>0){
-    const {data,error}=await query().limit(limit);
-    if(error)throw error;
-    rows=data||[];
-  }else{
-    rows=await allAccountRows(query);
-  }
-  return rows.map(r=>{
-    const d=String(r.work_date||"").match(/^(\d{4})-(\d{2})-(\d{2})$/);
-    const date=d?`${d[3]}.${d[2]}.${d[1]}`:(r.work_date||"");
-    return {
-      original:r,date,
-      start:r.start_time||"",
-      end:r.end_time||"",
-      duration:(r.duration_seconds??r.assembly_seconds)!=null ? fmt(r.duration_seconds??r.assembly_seconds) : "",
-      store:r.store_name||"—",
-      worker:name
-    };
-  });
-}
-async function fetchSheetRecordsForWorker(workerName,options){
-  // Keep the legacy name for callers; Supabase is the primary read source.
-  return fetchSupabaseRecordsForWorker(workerName,options);
-}
-async function fetchOwnSheetRecords(){
-  return fetchSupabaseRecordsForWorker(currentProfile?.name || "");
+  try{const {data,error}=isDepartmentHead()?await changeHeadRecord("manual",id,"delete"):await supabaseClient.rpc("moderator_delete_manual_work_record",{p_manual_work_record_id:id});if(error)throw error;if(data?.ok===false)throw new Error(data.error);if(isCurrent())await refreshManagerEntries();}catch(err){if(isCurrent())alert(String(err?.message||err||t("saveFailed")));}
 }
 
-function renderMonthlyRecords(){
-  const month=Number($("monthlyMonth").value),year=Number($("monthlyYear").value);
-  const all=sheetRecordsCache||[];
-  const rows=all.filter(r=>{const d=parseSheetDate(r.date);return d&&d.month===month&&d.year===year;});
-  rows.sort((a,b)=>{
-    const da=parseSheetDate(a.date), db=parseSheetDate(b.date);
-    const ta=parseTimeToSeconds(a.start)||0,tb=parseTimeToSeconds(b.start)||0;
-    return (db.year-da.year||db.month-da.month||db.day-da.day||tb-ta);
-  });
-  let total=0;
-  $("monthlyBody").innerHTML=rows.map(r=>{
-    const dur=recordDurationSeconds(r); total+=dur;
-    const date=formatSheetDate(r.date);
-    const time=`${r.start||"—"}–${r.end||"—"}`;
-    return `<tr><td>${escapeReportText(date)}</td><td>${escapeReportText(time)}</td><td>${escapeReportText(r.store||"—")}</td><td>${fmt(dur)}${ownEntryActions("timer",r.original)}</td></tr>`;
+$("manualReportClose").onclick=closeManualReport;$("manualReportCancel").onclick=closeManualReport;$("manualReportSend").onclick=sendManualReport;$("manualEditClose").onclick=closeManualEdit;$("manualEditCancel").onclick=closeManualEdit;$("manualEditSave").onclick=saveManualEdit;
+function renderEntryDays(container,period,available,selected){
+  const [year,month]=period.split("-").map(Number);
+  const offset=(new Date(year,month-1,1).getDay()+6)%7,days=new Date(year,month,0).getDate();
+  container.innerHTML='<span aria-hidden="true"></span>'.repeat(offset)+Array.from({length:days},(_,i)=>{
+    const date=`${period}-${pad(i+1)}`;
+    return `<button class="calendar-day" type="button" data-calendar-date="${date}" aria-label="${formatISODateForDisplay(date)}" aria-pressed="${date===selected}" ${available.has(date)?"":"disabled"}>${i+1}</button>`;
   }).join("");
-  $("monthlyTotal").textContent=fmt(total);
+}
+function closeOwnCalendar(){
+  $("monthlyCalendar").hidden=true;
+  $("monthlyDateToggle").setAttribute("aria-expanded","false");
+}
+function renderMonthlyRecords(){
+  const dates=new Set(monthlyRows.map(row=>row.work_date));
+  if(!dates.has(ownDay))ownDay="";
+  $("monthlyDateToggle").disabled=!dates.size;
+  $("monthlyDateLabel").textContent=ownDay?formatISODateForDisplay(ownDay):t("allDates");
+  $("monthlyDateToggle").setAttribute("aria-label",t("filterDate")+": "+$("monthlyDateLabel").textContent);
+  $("monthlyCalendarWeekdays").innerHTML=t("weekdays").map(day=>`<span class="calendar-weekday">${escapeReportText(day)}</span>`).join("");
+  renderEntryDays($("monthlyCalendarDays"),ownMonth,dates,ownDay);
+  const rows=monthlyRows.filter(row=>!ownDay || row.work_date===ownDay);
+  $("monthlyBody").innerHTML=rows.map(row=>{
+    const time=entryTimeRange(row);
+    return `<tr data-kind="${row.kind}">
+      <td>${escapeReportText(formatISODateForDisplay(row.work_date))}</td>
+      <td>${time||"—"}</td>
+      <td>${entryDescription(row)}</td>
+      <td>${entryTime(row)}${ownEntryActions(row.kind,row,row.kind==="manual")}</td>
+    </tr>`;
+  }).join("");
+  const label=$("monthlyTotalLabel");
+  label.dataset.i18n=ownDay?"recordsTotal":"monthlyTotal";
+  label.textContent=t(label.dataset.i18n);
+  $("monthlyTotal").textContent=fmt(rows.reduce((sum,row)=>sum+row.seconds,0));
   $("monthlyEmpty").hidden=rows.length>0;
   $("monthlyEmpty").textContent=t("monthlyEmpty");
-  $("monthlyTableWrap").style.display=rows.length?"block":"none";
+  $("monthlyTableWrap").hidden=!rows.length;
 }
-async function openMonthlyRecords(workerOverride=null){
-  const workerName = workerOverride || (managesRecords() ? $("modRecentWorker")?.value : currentProfile?.name);
-  if(!workerName)return;
-  $("monthlyTitle").textContent = managesRecords() ? t("workerMonthlyRecords") : t("myRecords");
-  $("monthlyWorkerName").textContent=workerName;
-  initMonthlySelectors();
+function openMonthlyRecords(){
+  if(currentProfile?.role!=="worker" || currentProfile.id!==currentUser?.id)return;
+  $("monthlyWorkerName").textContent=currentProfile.name;
+  if(!monthlyPicker)monthlyPicker=ETimerPeriodPicker($("monthlyMonth"),{
+    mode:"month",minYear:1900,maxYear:9998,
+    onSelect(value){ownMonth=value;ownDay="";reloadMonthlyRecords();}
+  });
+  ownMonth=localDateISO().slice(0,7);
+  ownDay="";
+  monthlyPicker.set(ownMonth,lang);
   $("monthlyOverlay").classList.add("show");
   $("monthlyOverlay").setAttribute("aria-hidden","false");
-  $("monthlyLoading").hidden=false;
-  $("monthlyLoading").textContent=t("monthlyLoading");
-  $("monthlyTableWrap").style.display="none";
-  $("monthlyEmpty").hidden=true;
-  return reloadMonthlyRecords(workerName);
+  $("monthlyOverlay").querySelector(".monthly-modal").scrollTop=0;
+  $("monthlyClose").focus();
+  return reloadMonthlyRecords();
 }
-async function reloadMonthlyRecords(workerName){
+async function reloadMonthlyRecords(){
   const view=recordsViewGuard(),version=++monthlyLoadVersion;
   const valid=()=>view() && monthlyLoadVersion===version && $("monthlyOverlay").classList.contains("show");
+  if(currentProfile?.role!=="worker" || !valid())return false;
+  monthlyAbort?.abort();
+  monthlyAbort=new AbortController();
+  closeOwnCalendar();
+  monthlyRows=null;
+  $("monthlyBody").replaceChildren();
+  $("monthlyTableWrap").hidden=$("monthlyEmpty").hidden=true;
+  $("monthlyLoading").hidden=false;
+  $("monthlyLoading").textContent=t("monthlyLoading");
+  $("monthlyDateToggle").disabled=true;
+  $("monthlyDateLabel").textContent=ownDay?formatISODateForDisplay(ownDay):t("allDates");
+  $("monthlyTotal").textContent="—";
   try{
-    const rows=await fetchSheetRecordsForWorker(workerName);
+    const rows=await readEntries(currentUser.id,{month:ownMonth,signal:monthlyAbort.signal});
     if(!valid())return false;
-    sheetRecordsCache=rows;
-    if(currentProfile.role==="worker"){
-      const select=$("monthlyYear"),previous=select.value;
-      const years=new Set([String(new Date().getFullYear()),...rows.map(r=>r.original.work_date.slice(0,4))]);
-      select.replaceChildren(...[...years].sort().reverse().map(y=>new Option(y,y)));
-      select.value=years.has(previous)?previous:String(new Date().getFullYear());select.disabled=years.size===1;
-    }
-    renderMonthlyRecords();return true;
+    monthlyRows=rows;
+    renderMonthlyRecords();
+    return true;
   }catch{
     if(valid()){
-      sheetRecordsCache=[];renderMonthlyRecords();$("monthlyEmpty").textContent=t("loadFailed");
+      $("monthlyEmpty").hidden=false;
+      $("monthlyEmpty").textContent=t("loadFailed");
     }
     return false;
-  }finally{if(valid())$("monthlyLoading").hidden=true;}
+  }finally{
+    if(valid()){$("monthlyLoading").hidden=true;monthlyAbort=null;}
+  }
 }
 function closeMonthlyRecords(){
   monthlyLoadVersion++;
+  monthlyAbort?.abort();
+  monthlyAbort=null;
+  monthlyRows=null;
+  monthlyPicker?.close();
+  closeOwnCalendar();
+  $("monthlyBody").replaceChildren();
   $("monthlyOverlay").classList.remove("show");
   $("monthlyOverlay").setAttribute("aria-hidden","true");
 }
-$("monthlyRecordsBtn").onclick=()=>openMonthlyRecords();
+$("monthlyRecordsBtn").onclick=openMonthlyRecords;
 $("monthlyClose").onclick=closeMonthlyRecords;
-$("monthlyOverlay").addEventListener("click",e=>{if(e.target===$("monthlyOverlay"))closeMonthlyRecords()});
-$("monthlyMonth").addEventListener("change",renderMonthlyRecords);
-$("monthlyYear").addEventListener("change",renderMonthlyRecords);
-$("manualWorkMonth").addEventListener("change",renderManualWorkRecords);
-$("modRecentWorker").addEventListener("change",()=>{
+$("monthlyOverlay").addEventListener("click",event=>{
+  if(event.target===$("monthlyOverlay"))closeMonthlyRecords();
+  if(!$("monthlyDateFilter").contains(event.target))closeOwnCalendar();
+});
+$("monthlyOverlay").addEventListener("keydown",event=>{
+  if(event.key!=="Escape" || event.defaultPrevented)return;
+  event.preventDefault();
+  if(!$("monthlyCalendar").hidden){closeOwnCalendar();$("monthlyDateToggle").focus();}
+  else closeMonthlyRecords();
+});
+$("monthlyDateToggle").onclick=()=>{
+  const opening=$("monthlyCalendar").hidden;
+  $("monthlyCalendar").hidden=!opening;
+  $("monthlyDateToggle").setAttribute("aria-expanded",String(opening));
+  if(opening){
+    monthlyPicker.close();
+    const days=$("monthlyCalendarDays");
+    (days.querySelector('[aria-pressed="true"]')||days.querySelector("button:enabled"))?.focus();
+  }
+};
+$("monthlyCalendar").onclick=event=>{
+  const day=event.target.closest("button[data-calendar-date]:enabled");
+  if(!monthlyRows || (!day && event.target!==$("monthlyCalendarAll")))return;
+  ownDay=day?.dataset.calendarDate||"";
+  closeOwnCalendar();
+  renderMonthlyRecords();
+  $("monthlyDateToggle").focus();
+};
+
+let statisticsFilter=null;
+function renderStatisticsFilter(){
+  const button=$("statisticsFilter");
+  button.hidden=!statisticsFilter;
+  if(!statisticsFilter)return;
+  const {kind,department}=statisticsFilter;
+  const label=(department.id==null?t("noDepartment"):department.name||t("departmentTimeUnknownDept"))+
+    " · "+t(kind==="timer"?"timerHeading":"manualWorkTitle");
+  button.firstElementChild.textContent=label;
+  button.title=t("clearEntryFilter");
+  button.setAttribute("aria-label",t("clearEntryFilter")+": "+label);
+}
+function clearStatisticsFilter(){
+  statisticsFilter=null;
+  $("modRecentWorker").querySelector("[data-history-only]")?.remove();
+  renderStatisticsFilter();
+}
+function filteredManagerEntries(){
+  if(!statisticsFilter)return moderatorRecentRecordsCache;
+  const {kind,department}=statisticsFilter;
+  return moderatorRecentRecordsCache.filter(row=>row.kind===kind && (row.department_id??null)===department.id);
+}
+function openStatisticsEntries(worker,department,kind,month){
+  if(!managesRecords() || !worker.id)return;
+  const select=$("modRecentWorker");
+  clearStatisticsFilter();
+  if(!moderatorRecentWorkersCache.some(item=>item.id===worker.id)){
+    // Historical workers can be inspected without adding them to the active directory.
+    const option=new Option(worker.name||t("departmentTimeUnknownWorker"),worker.id);
+    option.dataset.historyOnly="true";
+    option.hidden=true;
+    select.add(option);
+    select.disabled=false;
+  }
+  select.value=worker.id;
+  statisticsFilter={kind,department:{id:department.id,name:department.name}};
+  renderStatisticsFilter();
+  selectManagerWorker(month);
+  $("recentSection").scrollIntoView({block:"start"});
+  $("statisticsFilter").focus({preventScroll:true});
+}
+$("statisticsFilter").onclick=()=>{
+  const historical=$("modRecentWorker").selectedOptions[0]?.hasAttribute("data-history-only");
+  clearStatisticsFilter();
+  moderatorSelectedDate="";
+  if(historical){
+    $("modRecentWorker").value="";
+    selectManagerWorker();
+  }else renderModeratorRecentList();
+  $("modRecentWorker").focus({preventScroll:true});
+};
+function selectManagerWorker(month=""){
   refreshHeadEntryButtons();
   moderatorWorkerEpoch++;
-  moderatorMonthLoadToken++;moderatorMonthAbort?.abort();
+  moderatorMonthsToken++;
+  moderatorMonthLoadToken++;
+  moderatorMonthAbort?.abort();
   moderatorAvailableMonths=[];
-  const workerId=$("modRecentWorker").value;
-  clearManualWorkView(t(workerId?"manualWorkLoading":"manualWorkSelectWorker"));
-  moderatorSelectedDate="";moderatorCalendarMonth="";
   moderatorRecentRecordsCache=[];
-  $("modRecentMonth").value="";
+  moderatorCalendarMonth=moderatorSelectedDate="";
+  $("modRecentMonth").replaceChildren(new Option(t("chooseMonth"),""));
   $("modRecentMonth").disabled=true;
-  closeModeratorCalendar();renderModeratorCalendar();
-  const status=$("modRecentStatus");
-  if(status){status.textContent="";status.className="mod-recent-status";}
-  if(!workerId){
-    moderatorRecentRecordsCache=[];
-    $("modRecentMonth").innerHTML=`<option value="">${escapeReportText(t("chooseMonth"))}</option>`;
-    $("modRecentMonth").disabled=true;
-    $("modRecentMonthTotal").textContent="00:00:00";
-    $("history").innerHTML=`<div class="empty">${escapeReportText(t("chooseWorker"))}</div>`;
-    $("recordsCount").textContent="0";
-    clearManualWorkView(t("manualWorkSelectWorker"));
-    return;
-  }
-  const isCurrent=recordsViewGuard();
-  renderModeratorRecent(true,isCurrent).catch(err=>{
-    if(!isCurrent())return;
-    $("history").innerHTML=`<div class="empty">${escapeReportText(err.message||t("genericError"))}</div>`;
-    clearManualWorkView(t("loadFailed"));
-  });
+  closeModeratorCalendar();
+  renderModeratorRecentList();
+  renderModeratorRecent(month).catch(()=>{});
+}
+$("modRecentWorker").addEventListener("change",()=>{
+  clearStatisticsFilter();
+  selectManagerWorker();
 });
 $("modRecentMonth").addEventListener("change",()=>{
   moderatorSelectedDate="";
-  moderatorCalendarMonth=$("modRecentMonth").value;
   loadModeratorSelectedMonth().catch(()=>{});
 });
+
 $("history").addEventListener("click",e=>{
+  if(!managesRecords())return;
+  const manualEdit=e.target.closest("[data-manual-edit-id]");
+  if(manualEdit){openManualEdit(manualEdit.dataset.manualEditId);return;}
+  const manualDelete=e.target.closest("[data-manual-delete-id]");
+  if(manualDelete){deleteManualWork(manualDelete.dataset.manualDeleteId);return;}
   const edit=e.target.closest("[data-head-edit-id]");
   if(edit && isDepartmentHead()){
     const worker=moderatorRecentWorkersCache.find(w=>w.id===$("modRecentWorker").value);
@@ -2968,7 +2925,7 @@ function closeModeratorCalendar(){
   $("modDateToggle").setAttribute("aria-expanded","false");
 }
 function moderatorRecordDates(){
-  return [...new Set(moderatorRecentRecordsCache.map(r=>String(r.work_date||"")).filter(date=>/^\d{4}-\d{2}-\d{2}$/.test(date)))].sort();
+  return [...new Set(filteredManagerEntries().map(r=>String(r.work_date||"")).filter(date=>/^\d{4}-\d{2}-\d{2}$/.test(date)))].sort();
 }
 function currentModeratorMonthKey(){
   const now=new Date();
@@ -2995,12 +2952,8 @@ function renderModeratorCalendar(){
   const index=months.indexOf(moderatorCalendarMonth);
   $("modCalendarPrev").disabled=index<=0;$("modCalendarNext").disabled=index>=months.length-1;
   const [year,month]=moderatorCalendarMonth.split("-").map(Number);
-  $("modCalendarTitle").textContent=`${monthLabel(month-1)} ${year}`;
-  const offset=(new Date(year,month-1,1).getDay()+6)%7,days=new Date(year,month,0).getDate();
-  $("modCalendarDays").innerHTML='<span aria-hidden="true"></span>'.repeat(offset)+Array.from({length:days},(_,i)=>{
-    const date=`${moderatorCalendarMonth}-${pad(i+1)}`,enabled=available.has(date);
-    return `<button class="calendar-day" type="button" data-calendar-date="${date}" aria-label="${escapeReportText(formatISODateForDisplay(date))}" aria-pressed="${date===moderatorSelectedDate}" ${enabled?"":"disabled"}>${i+1}</button>`;
-  }).join("");
+  $("modCalendarTitle").textContent=monthLabel(month-1)+" "+year;
+  renderEntryDays($("modCalendarDays"),moderatorCalendarMonth,available,moderatorSelectedDate);
 }
 function moveModeratorCalendar(step){
   const months=moderatorRecordMonths();
@@ -3068,46 +3021,17 @@ function populateModeratorMonthSelector(){
 
 function renderModeratorRecentList(){
   renderModeratorCalendar();
-  const workerId=$("modRecentWorker")?.value || "";
-  const worker=moderatorRecentWorkersCache.find(w=>String(w.id)===String(workerId));
-  const workerName=worker?.name || "";
-  const monthKey=String($("modRecentMonth")?.value||"");
-  const status=$("modRecentStatus");
-  if(!workerId){
-    moderatorRecentRecordsCache=[];
-    $("modRecentMonth").disabled=true;
-    $("modRecentMonthTotal").textContent="00:00:00";
-    $("history").innerHTML=`<div class="empty">${escapeReportText(t("chooseWorker"))}</div>`;
-    $("recordsCount").textContent="0";
-    return;
-  }
-  const rows=moderatorRecentRecordsCache.filter(r=>{
-    const value=String(r.work_date||"");
-    return value.startsWith(monthKey+"-") && (!moderatorSelectedDate||value===moderatorSelectedDate);
-  });
-  let total=0;
-  const html=rows.map(r=>{
-    const date=formatISODateForDisplay(r.work_date);
-    const start=dbTimeToInput(r.start_time);
-    const end=dbTimeToInput(r.end_time);
-    const duration=Number(r.duration_seconds??r.assembly_seconds??0);
-    total+=duration;
-    return `<div class="history-row">
-      <div class="history-main">
-        <div class="history-title">${escapeReportText(workerName)}</div>
-        <div class="history-sub">${escapeReportText(r.store_name||t("noStore"))}</div>
-      </div>
-      <div class="history-date">${escapeReportText(date||"—")}<br>${escapeReportText(start||"—")}–${escapeReportText(end||"—")}</div>
-      <div class="history-duration">
-        <div>${fmt(duration)}</div>
-        <div class="record-row-actions">${isDepartmentHead()?recordIcon("edit","data-head-edit-id",r.id):""}${recordIcon("delete","data-mod-record-delete-id",r.id)}</div>
-      </div>
-    </div>`;
-  }).join('');
-  $("history").innerHTML=html || `<div class="empty">${escapeReportText(t("monthlyEmpty"))}</div>`;
+  const select=$("modRecentWorker");
+  const workerName=select.selectedOptions[0]?.textContent||"";
+  const rows=filteredManagerEntries().filter(row=>row.work_date.startsWith($("modRecentMonth").value+"-") &&
+    (!moderatorSelectedDate || row.work_date===moderatorSelectedDate));
+  const message=!select.value?t("chooseWorker"):t("monthlyEmpty");
+  $("history").innerHTML=rows.map(row=>historyRow(row,workerName)).join("") ||
+    `<div class="empty">${escapeReportText(message)}</div>`;
   $("recordsCount").textContent=String(rows.length);
-  $("modRecentMonthTotal").textContent=fmt(total);
-  if(status && status.classList.contains('loading')) status.className='mod-recent-status';
+  $("modRecentMonthTotal").textContent=fmt(rows.reduce((sum,row)=>sum+row.seconds,0));
+  const status=$("modRecentStatus");
+  if(status.classList.contains("ok"))status.textContent=tm("recordsLoaded",{count:rows.length});
 }
 
 function moderatorMonthBounds(month){
@@ -3116,100 +3040,93 @@ function moderatorMonthBounds(month){
   return {start:month+"-01",end:`${String(number===12?year+1:year).padStart(4,"0")}-${pad(number===12?1:number+1)}-01`};
 }
 
+function managerLoading(){
+  moderatorRecentRecordsCache=[];
+  $("recordsCount").textContent="0";
+  $("modRecentMonthTotal").textContent="—";
+  $("modDateToggle").disabled=true;
+  $("history").innerHTML=`<div class="empty">${escapeReportText(t("loadingRecords"))}</div>`;
+  $("modRecentStatus").className="mod-recent-status loading";
+  $("modRecentStatus").textContent=t("loadingRecords");
+}
+function managerLoadFailed(){
+  $("history").innerHTML=`<div class="empty">${escapeReportText(t("loadFailed"))}</div>`;
+  $("modRecentStatus").className="mod-recent-status err";
+  $("modRecentStatus").textContent=t("recordsRefreshFailed");
+  closeModeratorCalendar();
+}
 async function loadModeratorSelectedMonth(isCurrent=recordsViewGuard()){
-  if(!isCurrent()||!managesRecords())return false;
+  if(!isCurrent() || !managesRecords())return false;
   const workerId=$("modRecentWorker").value,month=$("modRecentMonth").value;
-  if(!workerId||!month)return false;
-  const bounds=moderatorMonthBounds(month),companyId=currentProfile.company_id;
+  if(!workerId || !month)return false;
   const token=++moderatorMonthLoadToken;
   moderatorMonthAbort?.abort();
-  const controller=new AbortController();moderatorMonthAbort=controller;
-  const valid=()=>token===moderatorMonthLoadToken&&isCurrent()&&$("modRecentMonth").value===month;
-  const status=$("modRecentStatus");
-  moderatorRecentRecordsCache=[];renderModeratorRecentList();
-  $("history").innerHTML=`<div class="empty">${escapeReportText(t("loadingRecords"))}</div>`;
-  status.textContent=t("loadingRecords");status.className="mod-recent-status loading";
+  const controller=new AbortController();
+  moderatorMonthAbort=controller;
+  const valid=()=>token===moderatorMonthLoadToken && isCurrent() && $("modRecentMonth").value===month;
+  managerLoading();
   try{
-    const all=[],pageSize=1000;
-    for(let from=0;;from+=pageSize){
-      const {data,error}=await supabaseClient.from("work_records")
-        .select("id,work_date,start_time,end_time,store_name,duration_seconds,assembly_seconds,sheets_synced,sheets_sheet,sheets_row,created_at")
-        .eq("company_id",companyId).eq("user_id",workerId)
-        .gte("work_date",bounds.start).lt("work_date",bounds.end)
-        .order("work_date",{ascending:false}).order("start_time",{ascending:false})
-        .order("created_at",{ascending:false}).order("id",{ascending:false})
-        .abortSignal(controller.signal).range(from,from+pageSize-1);
-      if(!valid())return false;
-      if(error)throw error;
-      const batch=data||[];all.push(...batch);
-      if(batch.length<pageSize)break;
-    }
-    moderatorRecentRecordsCache=all;renderModeratorRecentList();
-    status.textContent=tm("recordsLoaded",{count:all.length});status.className="mod-recent-status ok";
+    const rows=await readEntries(workerId,{month,signal:controller.signal});
+    if(!valid())return false;
+    moderatorRecentRecordsCache=rows;
+    $("modRecentStatus").className="mod-recent-status ok";
+    renderModeratorRecentList();
     return true;
   }catch(error){
     if(!valid())return false;
-    $("history").innerHTML=`<div class="empty">${escapeReportText(t("loadFailed"))}</div>`;
-    status.textContent=t("recordsRefreshFailed");status.className="mod-recent-status err";
-    throw error;
+    controller.abort();
+    managerLoadFailed();
+    return false;
   }finally{if(token===moderatorMonthLoadToken)moderatorMonthAbort=null;}
 }
-
-async function loadModeratorTimerMonths(workerId,valid,entryDate=""){
-  const months=[];
-  for(let from=0;;from+=1000){
-    const {data,error}=await supabaseClient.rpc(isDepartmentHead()?"department_head_months":"moderator_work_record_months",{p_worker_id:workerId}).range(from,from+999);
-    if(!valid())return false;
-    if(error)throw error;
-    const batch=data||[];
-    months.push(...batch.map(row=>row.month_key).filter(month=>/^\d{4}-(0[1-9]|1[0-2])$/.test(month)));
-    if(batch.length<1000)break;
-  }
-  moderatorAvailableMonths=[...new Set(months)];
-  populateModeratorMonthSelector();
-  if(entryDate){
-    $("modRecentMonth").value=entryDate.slice(0,7);
-    if(moderatorSelectedDate!==entryDate)moderatorSelectedDate="";
-    moderatorCalendarMonth=$("modRecentMonth").value;
-  }
-  return loadModeratorSelectedMonth(valid);
-}
-async function renderModeratorRecent(resetManualMonth=true, isCurrent=recordsViewGuard()){
-  if(!isCurrent()||!managesRecords()) return false;
-  const companyId=currentProfile?.company_id;
-  const sel=$("modRecentWorker");
-  const workerId=sel?.value || "";
-  const status=$("modRecentStatus");
-  if(status){status.textContent=t("loadingRecords");status.className="mod-recent-status loading";}
+async function renderModeratorRecent(preferredMonth="",isCurrent=recordsViewGuard()){
+  if(!isCurrent() || !managesRecords())return false;
+  const workerId=$("modRecentWorker").value;
   if(!workerId){
-    moderatorAvailableMonths=[];
-    moderatorRecentRecordsCache=[];
-    $("modRecentMonth").innerHTML=`<option value="">${escapeReportText(t("chooseMonth"))}</option>`;
-    $("modRecentMonth").disabled=true;
-    $("modRecentMonthTotal").textContent="00:00:00";
-    $("history").innerHTML=`<div class="empty">${escapeReportText(t("chooseWorker"))}</div>`;
-    $("recordsCount").textContent="0";
-    if(status){status.textContent="";status.className="mod-recent-status";}
-    return;
+    $("modRecentStatus").className="mod-recent-status";
+    $("modRecentStatus").textContent="";
+    renderModeratorRecentList();
+    return true;
   }
-  $("history").innerHTML=`<div class="empty">${escapeReportText(t("loadingRecords"))}</div>`;
-  const worker=moderatorRecentWorkersCache.find(w=>String(w.id)===String(workerId));
-  const token=++moderatorMonthsToken;
-  const valid=()=>isCurrent()&&token===moderatorMonthsToken;
-  const timerLoad=loadModeratorTimerMonths(workerId,valid);
-  // Additional work is independent: changing the timer month never reloads it.
-  const results=await Promise.allSettled([timerLoad,loadManualWorkForUser(workerId,worker?.name||"",resetManualMonth,isCurrent)]);
-  if(!valid())return false;
-  const failure=results.find(result=>result.status==="rejected");
-  if(failure){
-    status.textContent=t("recordsRefreshFailed");status.className="mod-recent-status err";
-    throw failure.reason;
+  const token=++moderatorMonthsToken,companyId=currentProfile.company_id;
+  const valid=()=>isCurrent() && token===moderatorMonthsToken;
+  moderatorMonthLoadToken++;
+  moderatorMonthAbort?.abort();
+  $("modRecentMonth").disabled=true;
+  managerLoading();
+  try{
+    // The installed month RPC covers timers only. Read just the date column for additional work.
+    const rpc=isDepartmentHead()?"department_head_months":"moderator_work_record_months";
+    const [timers,manual]=await Promise.all([
+      allAccountRows(()=>supabaseClient.rpc(rpc,{p_worker_id:workerId})),
+      allAccountRows(()=>supabaseClient.from("manual_work_records").select("work_date")
+        .eq("company_id",companyId).eq("user_id",workerId).order("work_date").order("id"))
+    ]);
+    if(!valid())return false;
+    const months=new Set(timers.map(row=>row.month_key));
+    for(const row of manual)months.add(row.work_date?.slice(0,7));
+    const period=preferredMonth.slice(0,7);
+    if(period)months.add(period);
+    moderatorAvailableMonths=[...months].filter(key=>/^\d{4}-(0[1-9]|1[0-2])$/.test(key));
+    populateModeratorMonthSelector();
+    if(period){
+      $("modRecentMonth").value=period;
+      if(preferredMonth!==moderatorSelectedDate)moderatorSelectedDate="";
+    }
+    return loadModeratorSelectedMonth(valid);
+  }catch{
+    if(valid())managerLoadFailed();
+    return false;
   }
-  return results.every(result=>result.value!==false);
 }
+async function refreshManagerEntries(){
+  window.ETimerDepartmentTime?.refresh();
+  if($("modRecentWorker").value)return renderModeratorRecent();
+}
+
 async function deleteModeratorWorkRecordById(id){
   if(!managesRecords()||!id) return;
-  const rec=moderatorRecentRecordsCache.find(r=>String(r.id)===String(id));
+  const rec=moderatorRecentRecordsCache.find(r=>r.kind==="timer" && r.id===id);
   if(!rec) return;
   const date=formatISODateForDisplay(rec.work_date)||"";
   const start=dbTimeToInput(rec.start_time)||"";
@@ -3217,21 +3134,24 @@ async function deleteModeratorWorkRecordById(id){
   const store=rec.store_name||t("noStore");
   const prompt=`${t("confirmDeleteRecord")}\n\n${date} · ${start}–${end} · ${store}`;
   if(!confirm(prompt)) return;
+  const isCurrent=recordsViewGuard();
   const status=$("modRecentStatus");
   if(status){status.className="mod-recent-status";status.textContent=t("recordDeleteSaving");}
   try{
     const {data,error}=isDepartmentHead()?await changeHeadRecord("timer",id,"delete"):await supabaseClient.rpc("moderator_delete_work_record",{p_work_record_id:id});
     if(error) throw error;
     if(data?.ok===false) throw new Error(data?.error||t("recordDeleteFailed"));
+    if(!isCurrent())return;
     if(status){status.className="mod-recent-status ok";status.textContent=t("recordDeleted");}
-    await renderModeratorRecent();
+    await refreshManagerEntries();
   }catch(err){
-    if(status){status.className="mod-recent-status err";status.textContent="❌ "+String(err?.message||err||t("recordDeleteFailed"));}
+    if(isCurrent() && status){status.className="mod-recent-status err";status.textContent="❌ "+String(err?.message||err||t("recordDeleteFailed"));}
   }
 }
 
 async function initModeratorRecentView(){
   if(!managesRecords()) return;
+  clearStatisticsFilter();
   moderatorWorkerEpoch++;moderatorMonthLoadToken++;moderatorMonthAbort?.abort();
   moderatorAvailableMonths=[];
   const isCurrent=recordsViewGuard();
@@ -3250,7 +3170,6 @@ async function initModeratorRecentView(){
   $("modRecentMonth").innerHTML=`<option value="">${escapeReportText(t("chooseMonth"))}</option>`;
   $("modRecentMonth").disabled=true;
   $("modRecentMonthTotal").textContent="00:00:00";
-  clearManualWorkView(t("manualWorkSelectWorker"));
   const status=$("modRecentStatus");
   if(status){status.textContent="";status.className="mod-recent-status";}
   if(moderatorRecentWorkersCache.length){
@@ -3293,13 +3212,10 @@ function refreshModeratorLanguage(){
   }else if(!monthSelect.value){
     monthSelect.innerHTML=`<option value="" data-i18n="chooseMonth">${escapeReportText(t("chooseMonth"))}</option>`;
   }
+  renderStatisticsFilter();
   if(status.classList.contains("loading")) status.textContent=t("loadingRecords");
-  else {
-    renderModeratorRecentList();
-    if(status.classList.contains("ok")) status.textContent=tm("recordsLoaded",{count:moderatorRecentRecordsCache.length});
-  }
-  if(workerSelect.value) renderManualWorkRecords();
-  else clearManualWorkView(t("manualWorkSelectWorker"));
+  else if(status.classList.contains("err"))managerLoadFailed();
+  else renderModeratorRecentList();
   if($("errorsOverlay").classList.contains("show") && $("errorsLoading").hidden){$("errorsScopeNote").textContent=t(isDepartmentHead()?"headErrors":"errorsForCompany");renderModeratorErrorsFromCache();}
   if(moderatorErrorEditing?.item){
     const item=moderatorErrorEditing.item;
@@ -3615,7 +3531,7 @@ async function saveModeratorErrorEdit(){
     $("errorEditStatus").textContent=t("correctionSaved");
 
     if(moderatorErrorEditing===editing)closeModeratorErrorEdit();
-    if(isDepartmentHead() && $("modRecentWorker").value)await renderModeratorRecent(false);
+    await refreshManagerEntries();
   }catch(err){
     if(currentUser?.id===userId&&currentProfile?.company_id===companyId&&moderatorErrorEditing===editing){
       $("errorEditStatus").className='error-edit-status err';
@@ -4491,22 +4407,22 @@ async function changeOwnEntry(draft,action,values={}){
 }
 async function refreshAfterOwnEntry(draft,message){
   if(!draft.view())return;
-  const tasks=draft.kind==="manual"?[refreshSelectedManualWork()]:[
-    renderWorkerRecentFromSheet(draft.view),refreshWorkerTimeTotals(draft.view)
-  ];
-  if(draft.kind==="timer" && $("monthlyOverlay").classList.contains("show"))
-    tasks.push(reloadMonthlyRecords(currentProfile.name));
+  const tasks=[renderWorkerRecentFromSheet(draft.view),refreshWorkerTimeTotals(draft.view)];
+  if($("monthlyOverlay").classList.contains("show"))tasks.push(reloadMonthlyRecords());
   const results=await Promise.allSettled(tasks);
   if(draft.view()){
     const failed=results.some(r=>r.status==="rejected" || r.value===false);
     showRecordsRefreshStatus(failed?"ownRefresh":message,failed);
   }
 }
-function ownListActions(container,kind,findRow){
-  container.addEventListener("click",async event=>{
+$("monthlyBody").addEventListener("click",async event=>{
+    const report=event.target.closest("[data-manual-error-id]");
+    if(report){openManualReport(report.dataset.manualErrorId);return;}
     const button=event.target.closest("[data-own-edit],[data-own-delete]");
     if(!button || button.disabled)return;
-    const row=findRow(button.dataset.ownEdit||button.dataset.ownDelete);
+    const kind=button.closest("tr").dataset.kind;
+    const id=button.dataset.ownEdit||button.dataset.ownDelete;
+    const row=monthlyRows?.find(entry=>entry.kind===kind && entry.id===id);
     if(!canChangeOwn(kind,row))return;
     const draft={kind,id:row.id,worker:currentProfile,original:row,view:recordsViewGuard(),saving:false};
     if(button.hasAttribute("data-own-edit")){await openEntryForm(draft);return;}
@@ -4519,10 +4435,7 @@ function ownListActions(container,kind,findRow){
     }catch(err){
       if(draft.view())alert(t(ownErrorKey(err)));
     }finally{button.disabled=false;}
-  });
-}
-ownListActions($("monthlyBody"),"timer",id=>sheetRecordsCache?.find(r=>r.original?.id===id)?.original);
-ownListActions($("manualWorkList"),"manual",id=>manualWorkRecordsCache.find(r=>r.id===id));
+});
 
 function selectedHeadEntryWorker(){
   if(!isDepartmentHead())return null;
@@ -4548,7 +4461,7 @@ async function openEntryForm(draft){
   $("headEntryQuantity").setCustomValidity("");
   $("headEntryWorker").textContent=worker.name;
   $("headEntryTitle").textContent=t(original?(timer?"ownEditTimer":"editManualTitle"):timer?"manualRecordTitle":"headAddExtra");
-  $("headEntryDate").value=timer && moderatorSelectedDate?moderatorSelectedDate:localDateISO();
+  $("headEntryDate").value=moderatorSelectedDate || localDateISO();
   if(original){
     $("headEntryDate").value=original.work_date;
     $("headEntryStart").value=original.start_time||"";
@@ -4589,15 +4502,9 @@ async function openEntryForm(draft){
 }
 async function refreshAfterHeadEntry(draft,date){
   if(!draft.view())return false;
-  if(draft.kind==="timer"){
-    const version=++moderatorMonthsToken;
-    return loadModeratorTimerMonths(draft.worker.id,()=>draft.view() && version===moderatorMonthsToken,date);
-  }
-  const loaded=await loadManualWorkForUser(draft.worker.id,draft.worker.name,false,draft.view);
-  if(!loaded || !draft.view())return false;
-  $("manualWorkMonth").value=date.slice(0,7);
-  renderManualWorkRecords();
-  return true;
+  clearStatisticsFilter();
+  window.ETimerDepartmentTime?.refresh();
+  return renderModeratorRecent(date,draft.view);
 }
 $("headEntryForm").onsubmit=async event=>{
   event.preventDefault();
@@ -4803,7 +4710,7 @@ async function submitManagedAccount(creating){
       const selected=$("modRecentWorker").value;
       await initModeratorRecentView();
       if(selected && currentProfile===profile && moderatorRecentWorkersCache.some(w=>w.id===selected)){
-        $("modRecentWorker").value=selected;await renderModeratorRecent(false);
+        $("modRecentWorker").value=selected;await renderModeratorRecent();
       }
     }
   }catch(err){
@@ -4877,6 +4784,7 @@ async function refreshVisibleRecords(onlyPanelChanges=false){
   const profile=currentProfile;
   if(profile.role!=="worker" && !managesRecords(profile)) return;
   if(managesRecords(profile) && !$("modRecentWorker").value){
+    if(!$("departmentTimePanel").hidden){await window.ETimerDepartmentTime?.refresh();return;}
     showRecordsRefreshStatus("chooseWorker");
     return;
   }
@@ -4902,10 +4810,9 @@ async function refreshVisibleRecords(onlyPanelChanges=false){
       if(onlyPanelChanges && !recordPanelsChanged)return;
     }
     const results=await Promise.allSettled(profile.role==="worker" ? [
-      profile.show_timer_panels ? renderWorkerRecentFromSheet(isCurrent) : true,
-      profile.show_extra_panels ? loadManualWorkForUser(currentUser.id,profile.name,false,isCurrent) : true,
-      refreshWorkerTimeTotals(isCurrent)
-    ] : [renderModeratorRecent(false,isCurrent)]);
+      renderWorkerRecentFromSheet(isCurrent),refreshWorkerTimeTotals(isCurrent),
+      $("monthlyOverlay").classList.contains("show") ? reloadMonthlyRecords() : true
+    ] : [renderModeratorRecent("",isCurrent),window.ETimerDepartmentTime?.refresh()]);
     if(!isCurrent()) return;
     const failed=results.some(result=>result.status==="rejected" || result.value===false);
     if(failed && managesRecords(profile)){
@@ -5164,12 +5071,12 @@ if ("serviceWorker" in navigator) {
 })();
 </script>
 
-<script src="period-picker.js?v=106"></script>
+<script src="period-picker.js?v=111"></script>
 <script src="department-tools.js?v=1091"></script>
 <script src="company-templates.js?v=1092"></script>
 <script src="pdf-export.js?v=108"></script>
 <script src="pdf-assets-inline.js?v=80"></script>
 <script src="pdf-export-ui.js?v=109"></script>
-<script src="department-time.js?v=1104"></script>
+<script src="department-time.js?v=111"></script>
 </body>
 </html>

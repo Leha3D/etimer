@@ -121,7 +121,7 @@ window.ETimerPeriodPicker = function (host, {mode, minYear, maxYear, onSelect}) 
   host.addEventListener('focusout', event => {
     if (event.relatedTarget && !host.contains(event.relatedTarget)) close();
   });
-  host.closest('[role="dialog"],dialog').addEventListener('pointerdown', event => {
+  (host.closest('[role="dialog"],dialog') || document).addEventListener('pointerdown', event => {
     if (!host.contains(event.target)) close();
   });
   return {set, close};

@@ -16,7 +16,7 @@
 #recentSection .recent-tool svg { width: 21px; height: 21px; }
 #recentSection .recent-tool:hover,
 #recentSection .recent-tool:focus-visible { background: #293a37; border-color: #73e1ae; }
-#recentSection .recent-tool:focus-visible, #departmentTimeDialog :focus-visible { outline: 2px solid #73e1ae; outline-offset: 2px; }
+#recentSection .recent-tool:focus-visible, #departmentTimeSection :focus-visible { outline: 2px solid #73e1ae; outline-offset: 2px; }
 .recent-tool-label {
   position: absolute;
   z-index: 4;
@@ -40,90 +40,174 @@
 #pdfExportBtn .recent-tool-label { left: auto; right: 0; }
 @media (hover: hover) { .recent-tool:hover .recent-tool-label { visibility: visible; } }
 .recent-tool:focus-visible .recent-tool-label { visibility: visible; }
-#departmentTimeDialog {
-  box-sizing: border-box;
-  width: min(45rem, calc(100% - 24px));
-  max-height: 87vh;
-  max-height: 87dvh;
-  margin: auto;
-  padding: clamp(16px, 3vw, 28px);
-  overflow: auto;
-  overscroll-behavior: contain;
-  color-scheme: dark;
-  color: #edf5f1;
-  background: #1b2324;
-  border: 1px solid #48615f;
-  border-radius: 20px;
+/* Both kinds of entry share the same history and worker filters. */
+#recentSection { scroll-margin-top: calc(var(--menu-top, 16px) + 64px); }
+.worker-timer-off #recentSection .section-head { margin-bottom: 18px; }
+#manualWorkContent .manual-date-control :is(input, .mobile-date-picker) { padding-inline-start: 41px; }
+#manualWorkContent .manual-date-control input { width: 100%; min-width: 0; }
+#manualWorkContent .manual-date-control { min-width: 0; }
+.history-main, .history-row .history-sub, .monthly-table td:nth-child(3) { min-width: 0; overflow-wrap: anywhere; }
+.entry-kind {
+  display: inline-block;
+  padding: 2px 7px;
+  margin: 2px 4px 2px 0;
+  border-radius: 6px;
+  font-size: .78rem;
+  font-weight: 600;
+  line-height: 1.35;
+  background: #253635;
+  color: #c5dad3;
 }
-#departmentTimeDialog::backdrop { background: rgb(5 12 13 / 79%); }
-#departmentTimeDialog [hidden] { display: none !important; }
-.department-time-header, .department-time-group summary {
-  display: flex;
+[data-kind="manual"] .entry-kind { background: #233e35; color: #82dfb3; }
+#monthlyTableWrap[hidden], #statisticsFilter[hidden], #departmentTimePanel[hidden] { display: none !important; }
+#monthlyDateToggle { height: 46px; border-radius: 10px; background: #151c1d; }
+#monthlyCalendar { position: static; width: 100%; margin-top: 5px; box-shadow: none; }
+.monthly-filters { align-items: start; }
+.monthly-table th:last-child { text-align: right; }
+.monthly-table td:nth-child(2) { white-space: nowrap; }
+#statisticsFilter {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-.department-time-header h2 { margin: 0; font-size: clamp(1.25rem, 3.5vw, 1.6rem); line-height: 1.2; }
-#departmentTimeClose, #departmentTimeRetry {
-  background: #242f30;
-  color: #e8f4ed;
-  border: 1px solid #48615f;
+  gap: 10px;
+  padding: 6px 10px;
+  color: #91e9bf;
+  border: 1px solid #427461;
+  background: #20362e;
   border-radius: 10px;
+  text-align: start;
+  overflow-wrap: anywhere;
   cursor: pointer;
 }
-#departmentTimeClose { flex: 0 0 44px; height: 44px; padding: 0; font-size: 25px; }
-#departmentTimeRetry { padding: .6rem 1rem; font: inherit; }
-.department-time-filters {
+#statisticsFilter span:last-child { font-size: 1.25rem; line-height: 1; }
+#statisticsFilter:focus-visible { outline: 2px solid #73e1ae; outline-offset: 2px; }
+#departmentTimeSection { display: none; }
+body.moderator-mode #departmentTimeSection { display: block; }
+#departmentTimeBtn {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  flex-wrap: wrap;
+  align-items: center;
   gap: 12px;
-  margin: 18px 0;
+  width: 100%;
+  text-align: start;
+  cursor: pointer;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
 }
-.department-time-filters > div:first-child { flex: 1 1 12rem; max-width: 21rem; }
-.department-time-filters label, #departmentTimeTotal span { display: block; margin-bottom: 5px; color: #bdcec8; font-size: .86rem; }
-#departmentTimeTotal { margin-inline-start: auto; text-align: end; }
-#departmentTimeTotal strong { color: #73e1ae; font-size: 1.5rem; }
-#departmentTimeStatus { color: #bdcec8; margin: 12px 0; }
-#departmentTimeStatus:empty { margin: 0; }
-#departmentTimeGroups { display: grid; gap: 12px; }
-.department-time-group { min-width: 0; border: 1px solid #3b5150; border-radius: 12px; }
-.department-time-group summary { padding: 12px; cursor: pointer; list-style: none; }
-.department-time-group summary::-webkit-details-marker { display: none; }
-.department-time-group summary::before { content: ''; width: 7px; height: 7px; border: solid #73e1ae; border-width: 0 2px 2px 0; transform: rotate(-45deg); flex: none; }
-.department-time-group[open] summary::before { transform: rotate(45deg); }
-.department-time-group summary span { margin-inline-end: auto; overflow-wrap: anywhere; font-weight: 650; }
-.department-time-group summary strong { color: #73e1ae; }
-#departmentTimeDialog strong, .department-time-group td { font-variant-numeric: tabular-nums; }
-.department-time-group table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .89rem; }
-.department-time-group th, .department-time-group td { padding: 8px; border-top: 1px solid #364745; text-align: end; vertical-align: middle; }
-.department-time-group th { color: #bdcec8; font-weight: 550; overflow-wrap: anywhere; }
-.department-time-group th:first-child { width: 33%; text-align: start; padding-inline-start: 12px; }
-.department-time-group tbody th { color: #edf5f1; }
-.department-time-group td:last-child, .department-time-group th:last-child { padding-inline-end: 12px; }
-.department-time-group td:last-child { font-weight: 700; }
-@media (max-width: 520px) {
-  #departmentTimeBtn .recent-tool-label { left: auto; right: 0; }
-  .department-time-group thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .department-time-group tbody { display: block; }
-  .department-time-group tbody tr {
+#departmentTimeBtn .heading-icon { display: inline-flex; color: #73e1ae; }
+#departmentTimeBtn svg { width: 23px; height: 23px; }
+.stats-expand, .stats-copy, #departmentTimeRefresh {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  margin-inline-start: auto;
+  padding: 0;
+  color: #73e1ae;
+  border-radius: 10px;
+  border: 1px solid #48615f;
+  background: #222d2c;
+  cursor: pointer;
+}
+.stats-expand::before { content: "+"; font-size: 21px; line-height: 1; }
+[aria-expanded="true"] > .stats-expand::before { content: "−"; }
+.stats-copy svg, #departmentTimeRefresh svg { width: 19px; height: 19px; }
+#departmentTimeRefresh { height: 46px; width: 46px; margin: 0; }
+.stats-controls, .stats-title, .stats-name { display: flex; align-items: center; gap: 12px; }
+.stats-controls { margin-top: 18px; align-items: flex-start; }
+#departmentTimeMonth { flex: 1 1 auto; max-width: 340px; }
+#departmentTimeStatus:not(:empty) { color: #bdcec8; margin: 16px 0 0; }
+#departmentTimeStatus:empty, .stats-feedback:empty { display: none; }
+.stats-group {
+  margin-top: 16px;
+  border: 1px solid #3b5150;
+  border-radius: 14px;
+  background: #182122;
+}
+.stats-title { padding: 12px 16px; }
+.stats-title h3 { margin: 0; font-size: 1.1rem; overflow-wrap: anywhere; }
+.stats-feedback { padding: 0 16px 8px; color: #73e1ae; font-size: .85rem; }
+.stats-feedback textarea { display: block; height: 5rem; width: 100%; background: #151c1d; color: inherit; }
+.stats-columns, .stats-worker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(132px, 22%) minmax(150px, 24%);
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+}
+.stats-columns { color: #c2d3cc; font-size: .85rem; background: #23302f; }
+.stats-columns span:not(:first-child) { text-align: center; }
+.stats-worker + .stats-worker { border-top: 1px solid #314441; }
+.stats-name { flex-wrap: wrap; gap: 3px 12px; min-width: 0; }
+.stats-name span { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.stats-name strong { font-weight: 700; color: #73e1ae; white-space: nowrap; }
+.stats-time, .stats-name strong { font-variant-numeric: tabular-nums; }
+.stats-time {
+  display: grid;
+  place-content: center;
+  justify-self: center;
+  min-height: 38px;
+  color: #aec1ba;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: .95rem;
+  padding: 5px 12px;
+  text-align: center;
+}
+button.stats-time { color: #e9f3ee; border-color: #405653; background: #202c2b; cursor: pointer; }
+.stats-copy:hover, #departmentTimeRefresh:hover, button.stats-time:hover,
+#departmentTimeBtn:hover .stats-expand { border-color: #73e1ae; background: #273c36; }
+@media(max-width: 690px) {
+  .stats-columns { display: none; }
+  .stats-title { padding: 10px 12px; }
+  .stats-worker {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    padding: 12px;
+    border-top: 1px solid #314441;
+    align-items: stretch;
+  }
+  .stats-name { grid-column: 1 / -1; }
+  .stats-time { width: 100%; padding: 6px 2px; grid-template-rows: 1fr auto; gap: 4px; font-size: .88rem; }
+  .stats-time::before { content: attr(data-label); color: #b6c8c0; font-size: .75rem; align-self: center; overflow-wrap: anywhere; }
+  #departmentTimeBtn { font-size: 1.3rem; gap: 9px; }
+  #departmentTimeBtn .stats-expand { width: 34px; height: 34px; }
+  #recentSection .history-row { grid-template-columns: minmax(0, 1fr) auto; }
+  #recentSection .history-main { display: contents; }
+  #recentSection .history-title { grid-area: 1 / 1; overflow-wrap: anywhere; }
+  #recentSection .history-row .history-sub { grid-area: 2 / 1 / auto / -1; margin-top: 0; }
+  #recentSection .history-date { font-size: .79rem; }
+  #recentSection .history-row .history-date { grid-area: 1 / 2; }
+  #recentSection .history-duration { display: flex; align-items: center; gap: 12px; grid-column: 1 / -1; }
+  .history-duration .record-row-actions { margin: 0 0 0 auto; }
+  body.department-head-mode .mod-recent-actions { width: 100%; }
+  body.department-head-mode .mod-recent-actions .head-entry-trigger { flex: 1 1 0; padding: 6px; justify-content: center; font-size: .85rem; }
+  .monthly-table, .monthly-table tbody { display: block; }
+  .monthly-table thead { position: absolute; height: 1px; width: 1px; overflow: hidden; clip-path: inset(50%); }
+  .monthly-table tr {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
-    padding: 10px;
-    border-top: 1px solid #364745;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 5px 8px;
+    padding: 12px 8px;
+    border-bottom: 1px solid #344743;
+    background: #182122;
   }
-  .department-time-group tbody th:first-child { grid-column: 1 / -1; width: auto; padding: 0; border: 0; }
-  .department-time-group tbody td, .department-time-group tbody td:last-child {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 3px;
-    border: 0;
-    padding: 0;
-    font-size: .83rem;
-    text-align: start;
-  }
-  .department-time-group td::before { content: attr(data-label); font-size: .73rem; font-weight: 500; color: #b6c8c0; overflow-wrap: anywhere; }
+  .monthly-table td, .monthly-table td:nth-child(2) { display: block; border: 0; padding: 0; font-size: .84rem; }
+  .monthly-table td:nth-child(2) { grid-row: 2; font-size: .76rem; color: #b9cbc4; }
+  .monthly-table td:nth-child(3) { grid-area: 3 / 1 / auto / -1; }
+  .monthly-table td:last-child { grid-area: 1 / 2 / 3 / 3; color: #73e1ae; }
+  .monthly-table .own-entry-actions { gap: 3px; }
+  .monthly-table .record-icon { width: 32px; height: 32px; }
+  .monthly-table td:first-child { font-weight: 600; }
+}
+@media(max-width: 390px) {
+  .stats-worker { padding: 9px 7px; gap: 7px; }
+  .stats-time::before { font-size: .71rem; }
+  #monthlyOverlay { padding: 8px; }
+  #monthlyOverlay .monthly-modal { padding: 16px 10px; }
+  #monthlyOverlay .monthly-table td:nth-child(2) { font-size: .71rem; }
 }
