@@ -66,9 +66,14 @@
     const target = worker.id && worker.sources.has(kind);
     const value = element(target ? 'button' : 'span', target ? fmt(worker[kind]) : '—', 'stats-time');
     value.dataset.label = t(key);
+    if (kind === 'manual' && worker.sources.has(kind)) {
+      const quantity = worker.pieces + ' ' + t('entryPieces');
+      value.replaceChildren(element('strong', quantity, 'stats-pieces'));
+      if (worker.manual) value.append(element('span', fmt(worker.manual), 'stats-duration'));
+    }
     if (target) {
       value.type = 'button';
-      value.setAttribute('aria-label', [workerName(worker), t(key), value.textContent, t('recent')].join(' · '));
+      value.setAttribute('aria-label', [workerName(worker), t(key), Array.from(value.childNodes, n=>n.textContent).join(' · '), t('recent')].join(' · '));
       value.onclick = () => {
         if (permitted(currentProfile) && !panel.hidden) openStatisticsEntries(worker, dept, kind, month);
       };
@@ -132,7 +137,7 @@
     }
     const [timer, extra] = await Promise.all([
       entries('work_records', fields + ',duration_seconds,assembly_seconds'),
-      entries('manual_work_records', fields)
+      entries('manual_work_records', fields + ',quantity_or_notes')
     ]);
     if (!timer.length && !extra.length) return result;
     const people = await read(() => (head
@@ -155,11 +160,15 @@
         }
         const dept = result.departments.get(id);
         if (!dept.workers.has(row.user_id)) {
-          dept.workers.set(row.user_id, {id: row.user_id, name: names.get(row.user_id), timer: 0, manual: 0, sources: new Set()});
+          dept.workers.set(row.user_id, {id: row.user_id, name: names.get(row.user_id), timer: 0, manual: 0, pieces: 0n, sources: new Set()});
         }
         const worker = dept.workers.get(row.user_id);
         worker[source] += seconds;
         worker.sources.add(source);
+        if (source === 'manual') {
+          const quantity = String(row.quantity_or_notes ?? '').trim();
+          if (/^\d+$/.test(quantity)) worker.pieces += BigInt(quantity);
+        }
       }
     }
     return result;

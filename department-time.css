@@ -12,7 +12,7 @@
   background: #222c2d;
   color: #73e1ae;
 }
-.mod-recent-actions .recent-tool { display: inline-flex; }
+.mod-recent-actions .recent-tool:not(.head-entry-trigger) { display: inline-flex; }
 #recentSection .recent-tool svg { width: 21px; height: 21px; }
 #recentSection .recent-tool:hover,
 #recentSection .recent-tool:focus-visible { background: #293a37; border-color: #73e1ae; }
@@ -47,18 +47,13 @@
 #manualWorkContent .manual-date-control input { width: 100%; min-width: 0; }
 #manualWorkContent .manual-date-control { min-width: 0; }
 .history-main, .history-row .history-sub, .monthly-table td:nth-child(3) { min-width: 0; overflow-wrap: anywhere; }
-.entry-kind {
-  display: inline-block;
-  padding: 2px 7px;
-  margin: 2px 4px 2px 0;
-  border-radius: 6px;
-  font-size: .78rem;
-  font-weight: 600;
-  line-height: 1.35;
-  background: #253635;
-  color: #c5dad3;
-}
-[data-kind="manual"] .entry-kind { background: #233e35; color: #82dfb3; }
+.ui-symbol { width: 20px; height: 20px; flex: none; pointer-events: none; }
+.entry-kind { display: inline-flex; vertical-align: -.19em; margin-inline-end: 3px; color: #9bbeb5; }
+.entry-kind .ui-symbol { width: 1.16em; height: 1.16em; }
+[data-kind="manual"] .entry-kind { color: #73e1ae; }
+.stats-pieces { color: #73e1ae; font-weight: 650; overflow-wrap: anywhere; }
+.stats-duration { font-size: .83rem; color: #ccdbd5; }
+.stats-time { max-width: 100%; min-width: 0; }
 #monthlyTableWrap[hidden], #statisticsFilter[hidden], #departmentTimePanel[hidden] { display: none !important; }
 #monthlyDateToggle { height: 46px; border-radius: 10px; background: #151c1d; }
 #monthlyCalendar { position: static; width: 100%; margin-top: 5px; box-shadow: none; }
@@ -184,7 +179,6 @@ button.stats-time { color: #e9f3ee; border-color: #405653; background: #202c2b; 
   #recentSection .history-duration { display: flex; align-items: center; gap: 12px; grid-column: 1 / -1; }
   .history-duration .record-row-actions { margin: 0 0 0 auto; }
   body.department-head-mode .mod-recent-actions { width: 100%; }
-  body.department-head-mode .mod-recent-actions .head-entry-trigger { flex: 1 1 0; padding: 6px; justify-content: center; font-size: .85rem; }
   .monthly-table, .monthly-table tbody { display: block; }
   .monthly-table thead { position: absolute; height: 1px; width: 1px; overflow: hidden; clip-path: inset(50%); }
   .monthly-table tr {
@@ -211,3 +205,110 @@ button.stats-time { color: #e9f3ee; border-color: #405653; background: #202c2b; 
   #monthlyOverlay .monthly-modal { padding: 16px 10px; }
   #monthlyOverlay .monthly-table td:nth-child(2) { font-size: .71rem; }
 }
+
+/* Compact record actions and source switch */
+#recentSection #headAddEntry { flex: 0 0 44px; }
+#recentSection #headAddEntry .ui-symbol { width: 24px; height: 24px; }
+#headEntry .entry-context { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 0 18px; }
+#headEntryWorker { color: #c1d1ca; margin: 0; overflow-wrap: anywhere; }
+#headKinds { display: flex; gap: 3px; padding: 3px; background: #131c1b; border: 1px solid #3b504b; border-radius: 14px; }
+#headKinds button { display: grid; place-items: center; width: 44px; height: 40px; color: #b3ccc2; background: transparent; border: 0; padding: 0; border-radius: 10px; cursor: pointer; }
+#headKinds [aria-pressed=true] { color: #10241b; background: #73e1ae; }
+#headKinds[inert] { opacity: .65; }
+#pdfForm { margin-top: 20px; }
+#pdfForm .pdf-grid { margin-bottom: 18px; }
+#pdfForm .pdf-department { position: relative; display: flex; align-items: center; }
+#pdfTarget { padding-inline-start: 42px; text-overflow: ellipsis; }
+.pdf-department .ui-symbol { position: absolute; left: 13px; color: #73e1ae; }
+#pdfStatus:empty, #pdfWarning:empty { display: none; }
+#pdfExportOverlay:has(#pdfPreview[hidden]) .pdf-dialog { max-width: 720px; }
+.mod-overlay { background: #070e0ecc; }
+.mod-overlay .mod-modal { padding: clamp(15px, 3vw, 26px); color: #eff7f3; max-height: 90dvh; }
+.mod-overlay .mod-modal:not([aria-labelledby=modTitle]) { width: min(520px, 100%); }
+.mod-modal .admin-close, #departmentPanel .admin-close, #headEntry .admin-close {
+  background: #24312f; border: 1px solid #465e5a; color: #dfede7; flex: 0 0 40px; height: 40px;
+  display: grid; place-items: center; padding: 0; line-height: 1;
+}
+.mod-modal .mod-cancel, #departmentPanel #deptCancel, #headEntry .mod-cancel {
+  background: #232f2f; border: 1px solid #4b625f; color: #e4eee9;
+}
+.mod-modal .mod-form label { color: #c1d4cc; font-size: .9rem; }
+.mod-modal .mod-form :is(input,select) { color: #f0f6f3; accent-color: #73e1ae; }
+.mod-modal .mod-form input::placeholder { color: #94aba3; }
+.mod-modal .mod-form .head-scope { border-color: #405652; }
+#modTitle, #modOverlay .mod-tab, #modOverlay .admin-add, .company-archive {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+}
+#modTitle { line-height: 1.2; }
+#modTitle svg { color: #73e1ae; width: 25px; height: 25px; }
+#modCompanyTitle { color: #afc6bd; font-weight: 500; font-size: .9rem; margin: 4px 0 0 34px; overflow-wrap: anywhere; }
+#modOverlay .mod-tabs { padding: 4px; border: 1px solid #374b47; background: #141e1e; border-radius: 14px; margin: 20px 0; gap: 4px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); }
+#modOverlay .mod-tab { min-width: 0; padding: 10px 4px; border-radius: 10px; font-size: .95rem; border: 0; background: none; color: #bdd2ca; }
+#modOverlay .mod-tab.active { background: #73e1ae; color: #10241b; }
+#modOverlay .mod-tab:not(.active):hover { background: #243532; }
+#modOverlay .admin-add { background: #253b33; border: 1px solid #426c58; border-radius: 11px; color: #87e9bc; min-height: 42px; padding: 8px 13px; font-size: .95rem; }
+#modOverlay .mod-toolbar { margin-bottom: 16px; }
+.company-archive { font-size: .87rem; color: #bdd2ca; cursor: pointer; gap: 7px; }
+.company-archive input { width: 17px; height: 17px; accent-color: #73e1ae; margin: 0; }
+.company-archive svg { width: 17px; height: 17px; }
+#modOverlay .mod-row, #deptPeople .dept-row {
+  background: #17201f; border: 1px solid #354b47; padding: 13px 15px; border-radius: 13px;
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 8px 0;
+}
+#modOverlay .mod-row > :first-child, #departmentPanel .who { flex: 1 1 110px; min-width: 0; overflow-wrap: anywhere; }
+#modOverlay .worker-name, #deptPeople .who { color: #eff6f3; font-weight: 650; line-height: 1.4; }
+#modOverlay .worker-role { display: inline-block; color: #9be4c3; background: #243b32; margin: 2px 0 2px 8px; padding: 3px 8px; border-radius: 8px; font-weight: 550; font-size: .74rem; }
+#modOverlay .worker-meta, #modOverlay .admin-empty, #deptPeople .who small { color: #aec4bc; margin-top: 3px; font-weight: 400; }
+#modOverlay .mod-actions, #deptPeople .actions { display: flex; flex: 0 0 auto; flex-wrap: nowrap; gap: 7px; width: auto; }
+#modOverlay .mod-actions .team-action, #departmentPanel #deptPeople .team-action {
+  background: #22332f; color: #80deb4; display: grid; place-items: center; padding: 0;
+  border: 1px solid #405c55; border-radius: 10px; width: 39px; height: 39px;
+}
+#modOverlay .mod-actions .team-action.danger, #departmentPanel #deptPeople .team-action.danger { color: #ffb1ba; background: #38252a; border-color: #69424a; }
+.team-action .ui-symbol { width: 18px; height: 18px; }
+:is(.mod-modal,#departmentPanel,#headEntry) button:hover { filter: brightness(1.17); }
+:is(.mod-modal,#departmentPanel,#headEntry) :focus-visible { outline: 2px solid #73e1ae; outline-offset: 2px; }
+#departmentPanel .dept-tabs { border-bottom: 1px solid #3b514d; padding-bottom: 14px; }
+#deptPerson .person-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px; }
+#deptFormTitle { margin: 0 0 14px; font-size: 1.1rem; }
+#deptPerson .person-fields label { margin: 0; min-width: 0; color: #c4d7cf; font-size: .91rem; }
+#deptPerson .person-fields :is(input,select) { width: 100%; min-width: 0; color: #edf5f1; height: 44px; font-size: 1rem; margin: 0; align-self: end; }
+#deptPerson #departmentPanelChoices { margin: 18px 0 10px; min-width: 0; }
+#departmentPanelChoices legend { padding: 0 6px; color: #abe3c9; font-weight: 600; }
+#deptPerson .dept-choice { padding: 4px 0; align-items: center; }
+#deptPerson .panel-choice { display: flex; align-items: center; gap: 9px; margin: 0; cursor: pointer; }
+#deptPerson .panel-choice input { width: 18px; height: 18px; padding: 0; flex: none; margin: 0; }
+#deptPerson .mod-note { color: #b1c8be; margin: 0 0 14px; }
+#deptFeedback:empty, #modStatus:empty { display: none; }
+@media (max-width: 560px) {
+  #deptPerson .person-fields { grid-template-columns: minmax(0,1fr); }
+  .mod-overlay { padding: 9px; }
+  .mod-overlay .admin-head h3, #headEntryTitle, #departmentPanelTitle { font-size: 1.16rem; }
+  #modOverlay .mod-tab { display: flex; flex-direction: column; gap: 6px; font-size: clamp(.69rem, 3.3vw, .86rem); }
+  #modOverlay .mod-toolbar { gap: 13px; }
+  #modOverlay .mod-row, #deptPeople .dept-row { padding: 10px; flex-direction: row; flex-wrap: wrap; gap: 8px; }
+  #modOverlay .mod-actions, #deptPeople .actions { margin-inline-start: auto; gap: 6px; }
+  #modOverlay .worker-role { display: table; margin: 4px 0; }
+  #modOverlay .worker-name { display: block; }
+  #modOverlay .admin-add { font-size: .88rem; }
+  #modOverlay .mod-tabs { gap: 2px; }
+  #modOverlay .mod-actions .team-action, #departmentPanel #deptPeople .team-action { width: 40px; height: 40px; }
+  #departmentPanel .admin-head { gap: 6px; }
+  #departmentPanel .dept-tabs button { padding-inline: 9px; }
+}
+
+
+#deptPerson #deptPasswordHelp { margin: 8px 0 0; font-size: .82rem; }
+#departmentPanel #deptPerson :is(.mod-save,#deptCancel) { min-height: 42px; }
+#departmentPanel .mod-form-actions { flex-wrap: wrap; gap: 8px; }
+#departmentPanel .admin-close:disabled { opacity: .5; cursor: progress; }
+#deptPeople .who, #modOverlay .mod-row > :first-child { flex-basis: 92px; }
+#deptPerson .panel-choice input, .company-archive input { color-scheme: dark; }
+#modOverlay .worker-role { max-width: 100%; white-space: normal; }
+@media(max-width: 360px) {
+  #departmentPanel { padding: 12px; }
+  #departmentPanel #departmentPanelChoices { padding: 7px 9px; }
+  #departmentPanel .dept-tabs button { padding: 8px; }
+  #deptPerson .panel-choice { font-size: .89rem; }
+}
+

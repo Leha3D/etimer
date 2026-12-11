@@ -587,7 +587,7 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
 
 <link rel="stylesheet" href="department-tools.css?v=1092">
 <link rel="stylesheet" href="worker-timer.css?v=1103">
-<link rel="stylesheet" href="department-time.css?v=111">
+<link rel="stylesheet" href="department-time.css?v=112">
 </head>
 <body>
 
@@ -789,8 +789,7 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
         <strong id="modRecentMonthTotal">00:00:00</strong>
       </div>
       <div class="mod-recent-actions">
-        <button id="headAddTimer" class="head-entry-trigger" type="button" disabled aria-haspopup="dialog"><span aria-hidden="true">＋</span><span data-i18n="manualRecordTitle">Добавить запись</span></button>
-        <button id="headAddExtra" class="head-entry-trigger" type="button" disabled aria-haspopup="dialog" data-i18n-aria="headAddExtra"><span aria-hidden="true">＋</span><span data-i18n="addExtraShort">Доп. работа</span></button>
+        <button id="headAddEntry" class="head-entry-trigger recent-tool" type="button" disabled aria-haspopup="dialog" aria-labelledby="headAddLabel"><svg class="ui-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span id="headAddLabel" class="recent-tool-label" data-i18n="manualRecordTitle">Добавить запись</span></button>
         <button class="recent-tool" id="modOpenSheetBtn" type="button" aria-labelledby="modOpenSheetBtnLabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 9v11"/></svg><span class="recent-tool-label" id="modOpenSheetBtnLabel" data-i18n="openSheet">Открыть таблицу</span></button>
         <button class="recent-tool" id="modErrorsBtn" type="button" aria-labelledby="modErrorsBtnLabel" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-6 4v-4a2 2 0 0 1-2-2V7a3 3 0 0 1 3-3Z"/><path d="M11.5 7v4m0 3h.01"/></svg><span class="recent-tool-label" id="modErrorsBtnLabel" data-i18n="viewErrors">Отправленные ошибки</span></button>
       </div>
@@ -821,7 +820,13 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
 
   <dialog id="headEntry" aria-labelledby="headEntryTitle" aria-describedby="headEntryWorker">
     <div class="admin-head"><h3 id="headEntryTitle"></h3><button type="button" id="headEntryClose" class="admin-close" data-i18n-aria="dismiss" aria-label="Закрыть">×</button></div>
-    <p id="headEntryWorker"></p>
+    <div class="entry-context">
+      <p id="headEntryWorker"></p>
+      <div id="headKinds" role="group" data-i18n-aria="manualRecordTitle" hidden>
+        <button type="button" id="headAddTimer" data-kind="timer" data-i18n-aria="timerHeading"><svg class="ui-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>
+        <button type="button" id="headAddExtra" data-kind="manual" data-i18n-aria="manualWorkTitle"><svg class="ui-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6m-8 3v7m-3.5-3.5h7"/></svg></button>
+      </div>
+    </div>
     <form id="headEntryForm">
       <fieldset id="headEntryFields" class="manual-modal-grid">
         <label class="full"><span data-i18n="recordDate">Дата записи</span><input type="date" id="headEntryDate" required></label>
@@ -897,31 +902,28 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
   <div id="modOverlay" class="mod-overlay" aria-hidden="true">
     <div class="mod-modal" role="dialog" aria-modal="true" aria-labelledby="modTitle">
       <div class="admin-head">
-        <div><h3 id="modTitle" data-i18n="moderatorPanel">Управление компанией</h3><div id="modCompanyTitle" class="mod-company-title"></div></div>
-        <button class="admin-close" id="modClose" type="button" aria-label="Close">×</button>
+        <div><h3 id="modTitle"><svg class="ui-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V3h10v18m0-13h4v13M9 21v-4h2v4M9 7h2m-2 5h2"/></svg><span data-i18n="moderatorPanel">Управление компанией</span></h3><div id="modCompanyTitle" class="mod-company-title"></div></div>
+        <button class="admin-close" id="modClose" type="button" data-i18n-aria="dismiss">×</button>
       </div>
       <div class="mod-tabs">
-        <button class="mod-tab active" id="modTabWorkers" type="button" data-i18n="workersTab">👥 Работники</button>
-        <button class="mod-tab" id="modTabStores" type="button" data-i18n="storesTab">🏪 Магазины</button>
-        <button class="mod-tab" id="modTabDepartments" type="button" data-i18n="departmentsTab">📂 Отделы</button>
+        <button class="mod-tab active" id="modTabWorkers" type="button" aria-pressed="true"><svg class="ui-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1m0-16a3.5 3.5 0 0 1 0 7m2 3a5 5 0 0 1 4 5v1"/></svg><span data-i18n="teamWorkers">Работники</span></button>
+        <button class="mod-tab" id="modTabStores" type="button" aria-pressed="false"><svg class="ui-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v9h16v-9M2 9l2-6h16l2 6a3.33 3.33 0 0 1-6.66 0 3.34 3.34 0 0 1-6.68 0A3.33 3.33 0 0 1 2 9Zm7 12v-6h6v6"/></svg><span data-i18n="teamStores">Магазины</span></button>
+        <button class="mod-tab" id="modTabDepartments" type="button" aria-pressed="false"><svg class="ui-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="6" rx="1.5"/><rect x="2" y="15" width="8" height="6" rx="1.5"/><rect x="14" y="15" width="8" height="6" rx="1.5"/><path d="M12 9v3m-6 3v-3h12v3"/></svg><span data-i18n="teamDepartments">Отделы</span></button>
       </div>
 
       <div id="modWorkersSection" class="mod-section show">
-        <div class="mod-toolbar"><button class="admin-add" id="modAddWorker" type="button">＋ <span data-i18n="addWorker">Добавить работника</span></button></div>
-        <div class="mod-note" data-i18n="moderatorWorkersNote">Работники только вашей компании.</div>
-        <label style="display:flex;gap:10px;align-items:center;margin:14px 0"><input id="modArchivedWorkers" type="checkbox" style="width:auto"><span data-i18n="showArchivedWorkers">Показать архив</span></label>
+        <div class="mod-toolbar"><button class="admin-add" id="modAddWorker" type="button"><svg class="ui-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span data-i18n="addWorker">Добавить работника</span></button>
+        <label class="company-archive"><svg class="ui-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="5" rx="1.5"/><path d="M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9M9 13h6"/></svg><input id="modArchivedWorkers" type="checkbox"><span data-i18n="showArchivedWorkers">Показать архив</span></label></div>
         <div id="modWorkerList"></div>
       </div>
 
       <div id="modStoresSection" class="mod-section">
-        <div class="mod-toolbar"><button class="admin-add" id="modAddStore" type="button">＋ <span data-i18n="addStore">Добавить магазин</span></button></div>
-        <div class="mod-note" data-i18n="moderatorStoresNote">Магазины только вашей компании.</div>
+        <div class="mod-toolbar"><button class="admin-add" id="modAddStore" type="button"><svg class="ui-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span data-i18n="addStore">Добавить магазин</span></button></div>
         <div id="modStoreList"></div>
       </div>
 
       <div id="modDepartmentsSection" class="mod-section">
-        <div class="mod-toolbar"><button class="admin-add" id="modAddDepartment" type="button">＋ <span data-i18n="addDepartment">Добавить отдел</span></button></div>
-        <div class="mod-note" data-i18n="moderatorDepartmentsNote">Отделы только вашей компании.</div>
+        <div class="mod-toolbar"><button class="admin-add" id="modAddDepartment" type="button"><svg class="ui-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span data-i18n="addDepartment">Добавить отдел</span></button></div>
         <div id="modDepartmentList"></div>
       </div>
       <div id="modStatus" class="mod-status"></div>
@@ -932,43 +934,39 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
     <div class="admin-head"><h3 id="departmentPanelTitle" data-i18n="deptManagement">Управление отделом</h3><button class="admin-close" id="departmentPanelClose" type="button" data-i18n-aria="dismiss">×</button></div>
     <nav id="deptTabs" class="dept-tabs" aria-labelledby="departmentPanelTitle">
       <button type="button" data-view="active" aria-pressed="true" data-i18n="workersTab">Работники</button>
-      <button type="button" data-view="panels" aria-pressed="false" data-i18n="workerPanelsTab">Блоки работника</button>
       <button type="button" data-view="archive" aria-pressed="false" data-i18n="archiveLabel">Архив</button>
     </nav>
     <div id="deptRoster">
-      <label for="deptFilter" data-i18n="departmentLabel">Отдел</label><select id="deptFilter"></select>
+      <div id="deptRosterFilter"><label for="deptFilter" data-i18n="departmentLabel">Отдел</label><select id="deptFilter"></select></div>
       <button type="button" id="deptAdd" class="mod-save" data-i18n="registerWorker">Зарегистрировать работника</button>
       <form id="deptPerson" hidden>
-        <label><span data-i18n="workerLabel">Работник</span><input name="name" required autocomplete="off"></label>
+        <h4 id="deptFormTitle"></h4><div class="person-fields">
+        <label><span data-i18n="workerLabel">Работник</span><input name="name" required maxlength="200" autocomplete="off"></label>
         <label><span data-i18n="departmentLabel">Отдел</span><select name="department" required></select></label>
-        <label><span>Email</span><input type="email" name="email" autocomplete="off" required></label>
-        <label><span data-i18n="password">Пароль</span><input type="password" name="password" minlength="6" autocomplete="new-password" required></label>
-        <div class="mod-form-actions"><button type="button" id="deptCancel" data-i18n="cancel">Отмена</button><button type="submit" class="mod-save" data-i18n="save">Сохранить</button></div>
-      </form>
-      <div id="deptPeople"></div><div id="deptFeedback" class="mod-status" role="status"></div>
-    </div>
-    <section id="deptPanels" hidden>
-    <label for="departmentPanelWorker" data-i18n="workerLabel">Работник</label><select id="departmentPanelWorker"></select>
-    <fieldset id="departmentPanelChoices" disabled>
+        <label><span>Email</span><input type="email" name="email" maxlength="254" autocomplete="off" required></label>
+        <label><span id="deptPasswordLabel"></span><input type="password" name="password" minlength="6" autocomplete="new-password" required aria-describedby="deptPasswordHelp"></label></div>
+        <p class="mod-note" id="deptPasswordHelp" data-i18n="passwordKeep" hidden></p>
+    <fieldset id="departmentPanelChoices"><legend data-i18n="workerPanelsTab">Блоки работника</legend>
       <div class="dept-choice"><label class="panel-choice"><input type="checkbox" id="panelTimer"><span data-i18n="timerGroup">Таймер и ручной ввод</span></label><details class="dept-help"><summary aria-label="?" data-i18n-aria="timerHelpTitle">?</summary><div><b class="dept-example"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span data-i18n="timerHelpExample"></span></b><span data-i18n="timerEntryHelp"></span></div></details></div>
       <div class="dept-choice"><label class="panel-choice"><input type="checkbox" id="panelExtra"><span data-i18n="extraGroup">Дополнительная работа</span></label><details class="dept-help"><summary aria-label="?" data-i18n-aria="extraHelpTitle">?</summary><div><b class="dept-example"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M9 4h6v4H9zM9 15h6"/></svg><span data-i18n="extraHelpExample"></span></b><span data-i18n="extraHelp"></span></div></details></div>
       <div class="dept-choice"><label class="panel-choice"><input type="checkbox" id="panelAutoComp"><span data-i18n="autoComp">Автокомпенсация</span></label><details class="dept-help"><summary aria-label="?" data-i18n-aria="carHelpTitle">?</summary><div><b class="dept-example"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 2-5h12l2 5M3 11h18v7H3zM6 18v2m12-2v2M6 14h2m8 0h2"/></svg><span data-i18n="carHelpExample"></span></b><span data-i18n="carHelp"></span></div></details></div>
     </fieldset>
     <p class="mod-note" data-i18n="totalAlways">История и итоги всегда видны работнику.</p>
-    <div id="departmentPanelStatus" class="mod-status" role="status" aria-live="polite"></div>
-    <div class="mod-form-actions"><button type="button" class="mod-save" id="departmentPanelSave" data-i18n="save" disabled>Сохранить</button></div>
-    </section>
+        <div class="mod-form-actions"><button type="button" id="deptCancel" data-i18n="cancel">Отмена</button><button type="submit" class="mod-save" data-i18n="save">Сохранить</button></div>
+      </form>
+      <div id="deptFeedback" class="mod-status" role="status"></div><div id="deptPeople"></div>
+    </div>
   </dialog>
   <div id="modWorkerFormOverlay" class="mod-overlay" aria-hidden="true">
     <div class="mod-modal" role="dialog" aria-modal="true" aria-labelledby="modWorkerFormTitle">
-      <div class="admin-head"><h3 id="modWorkerFormTitle" data-i18n="addWorker">Добавить работника</h3><button class="admin-close" id="modWorkerFormClose" type="button">×</button></div>
+      <div class="admin-head"><h3 id="modWorkerFormTitle" data-i18n="addWorker">Добавить работника</h3><button class="admin-close" id="modWorkerFormClose" data-i18n-aria="dismiss" type="button">×</button></div>
       <div class="mod-form">
         <label for="modWorkerNameInput" data-i18n="workerNameField">Имя работника</label>
-        <input id="modWorkerNameInput" type="text" maxlength="120" placeholder="Имя Фамилия">
+        <input id="modWorkerNameInput" type="text" maxlength="120" autocomplete="off">
         <label for="modWorkerEmailInput">Email</label>
         <input id="modWorkerEmailInput" type="email" maxlength="180" placeholder="name@example.com">
         <label for="modWorkerPasswordInput" data-i18n="passwordField">Пароль</label>
-        <input id="modWorkerPasswordInput" type="password" maxlength="120" placeholder="Минимум 6 символов">
+        <input id="modWorkerPasswordInput" type="password" maxlength="120" autocomplete="new-password" data-i18n-placeholder="teamPasswordMin">
         <label for="modWorkerRole" data-i18n="roleField">Роль</label>
         <select id="modWorkerRole"><option value="worker" data-i18n="workerRole">Работник</option><option value="department_head" data-i18n="headRole">Руководитель отдела</option></select>
         <fieldset class="head-scope" id="modWorkerScope" hidden><legend data-i18n="headDepts">Подчинённые отделы</legend><div id="modWorkerChoices"></div></fieldset>
@@ -982,7 +980,7 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
 
   <div id="modWorkerEditOverlay" class="mod-overlay" aria-hidden="true">
     <div class="mod-modal" role="dialog" aria-modal="true" aria-labelledby="modWorkerEditTitle">
-      <div class="admin-head"><h3 id="modWorkerEditTitle">Изменить работника</h3><button class="admin-close" id="modWorkerEditClose" type="button">×</button></div>
+      <div class="admin-head"><h3 id="modWorkerEditTitle" data-i18n="editUser">Изменить работника</h3><button class="admin-close" id="modWorkerEditClose" data-i18n-aria="dismiss" type="button">×</button></div>
       <div class="mod-form">
         <label for="modWorkerEditNameInput" data-i18n="workerNameField">Имя работника</label><input id="modWorkerEditNameInput" type="text" maxlength="120">
         <label for="modWorkerEditRole" data-i18n="roleField">Роль</label>
@@ -997,7 +995,7 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
 
   <div id="modStoreFormOverlay" class="mod-overlay" aria-hidden="true">
     <div class="mod-modal" role="dialog" aria-modal="true" aria-labelledby="modStoreFormTitle">
-      <div class="admin-head"><h3 id="modStoreFormTitle" data-i18n="addStore">Добавить магазин</h3><button class="admin-close" id="modStoreFormClose" type="button">×</button></div>
+      <div class="admin-head"><h3 id="modStoreFormTitle" data-i18n="addStore">Добавить магазин</h3><button class="admin-close" id="modStoreFormClose" data-i18n-aria="dismiss" type="button">×</button></div>
       <div class="mod-form"><label for="modStoreNameInput" data-i18n="storeNameField">Название магазина</label><input id="modStoreNameInput" type="text" maxlength="120">
         <div class="mod-form-actions"><button id="modStoreFormCancel" class="mod-cancel" type="button" data-i18n="close">Отмена</button><button id="modStoreFormSave" class="mod-save" type="button" data-i18n="save">Сохранить</button></div>
         <div id="modStoreFormStatus" class="mod-status"></div></div>
@@ -1006,7 +1004,7 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
 
   <div id="modDepartmentFormOverlay" class="mod-overlay" aria-hidden="true">
     <div class="mod-modal" role="dialog" aria-modal="true" aria-labelledby="modDepartmentFormTitle">
-      <div class="admin-head"><h3 id="modDepartmentFormTitle" data-i18n="addDepartment">Добавить отдел</h3><button class="admin-close" id="modDepartmentFormClose" type="button">×</button></div>
+      <div class="admin-head"><h3 id="modDepartmentFormTitle" data-i18n="addDepartment">Добавить отдел</h3><button class="admin-close" id="modDepartmentFormClose" data-i18n-aria="dismiss" type="button">×</button></div>
       <div class="mod-form"><label for="modDepartmentNameInput" data-i18n="departmentNameField">Название отдела</label><input id="modDepartmentNameInput" type="text" maxlength="120">
         <div class="mod-form-actions"><button id="modDepartmentFormCancel" class="mod-cancel" type="button" data-i18n="close">Отмена</button><button id="modDepartmentFormSave" class="mod-save" type="button" data-i18n="save">Сохранить</button></div>
         <div id="modDepartmentFormStatus" class="mod-status"></div></div>
@@ -1617,7 +1615,12 @@ const recordLabels={
   workerActivity:["Работник / Магазин или вид работы","Worker / Store or task","Töötaja / Kauplus või töö liik"],
   entryActivity:["Магазин / Вид работы","Store / Task","Kauplus / Töö liik"],
   entryPieces:["шт.","pcs","tk"],
-  addExtraShort:["Доп. работа","Additional work","Lisatöö"],
+  teamPasswordMin:["Минимум 6 символов","At least 6 characters","Vähemalt 6 tähemärki"],
+  teamEditStore:["Изменить магазин","Edit store","Muuda kauplust"],
+  teamEditDepartment:["Изменить отдел","Edit department","Muuda osakonda"],
+  teamWorkers:["Работники","Workers","Töötajad"],
+  teamStores:["Магазины","Stores","Kauplused"],
+  teamDepartments:["Отделы","Departments","Osakonnad"],
   timerGroup:["Таймер и ручной ввод","Timer and manual time entry","Taimer ja aja käsitsi sisestamine"],
   extraGroup:["Дополнительная работа","Additional work","Lisatöö"],
   timerEntryHelp:["Работник выбирает магазин и запускает таймер или вводит время вручную.","The worker selects a store and starts the timer or enters times manually.","Töötaja valib kaupluse ja käivitab taimeri või sisestab aja käsitsi."],
@@ -1627,6 +1630,21 @@ for(const [key,labels] of Object.entries(recordLabels)){
   ["ru","en","et"].forEach((locale,index)=>translations[locale][key]=labels[index]);
 }
 
+const uiSymbols={
+  "timer": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>",
+  "manual": "<path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6m-8 3v7m-3.5-3.5h7\"/>",
+  "edit": "<path d=\"m14.5 5.5 4 4M4 16 16 4a2.83 2.83 0 0 1 4 4L8 20l-5 1z\"/>",
+  "archive": "<rect x=\"2\" y=\"4\" width=\"20\" height=\"5\" rx=\"1.5\"/><path d=\"M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9M9 13h6\"/>",
+  "restore": "<path d=\"M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2\"/>",
+  "delete": "<path d=\"M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7\"/>",
+  "activate": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/>",
+  "deactivate": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M10 9v6m4-6v6\"/>"
+};
+function uiSymbol(key){return `<svg class="ui-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${uiSymbols[key]}</svg>`;}
+function actionIcon(symbol,label,attrs,danger=false){
+  const title=escapeReportText(t(label));
+  return `<button type="button" class="team-action${danger?' danger':''}" ${attrs} aria-label="${title}" title="${title}">${uiSymbol(symbol)}</button>`;
+}
 const carCompensationPaused=true;
 $("autoCompBtn").disabled=carCompensationPaused;
 function applyLanguage(){
@@ -1753,7 +1771,8 @@ function entryDescription(row){
   const quantity=manual?String(row.quantity_or_notes??"").trim():"";
   const pieces=quantity && /^\d+$/.test(quantity) ? quantity+" "+t("entryPieces") : quantity;
   const text=[activity,pieces].filter(Boolean).join(" · ");
-  return `<span class="entry-kind">${escapeReportText(t(manual?"manualWorkTitle":"timerHeading"))}</span> ${escapeReportText(text)}`;
+  const label=escapeReportText(t(manual?"manualWorkTitle":"timerHeading"));
+  return `<span class="entry-kind" role="img" title="${label}" aria-label="${label}">${uiSymbol(manual?"manual":"timer")}</span> ${escapeReportText(text)}`;
 }
 function entryTimeRange(row){
   return row.start_time && row.end_time?dbTimeToInput(row.start_time)+"–"+dbTimeToInput(row.end_time):"";
@@ -4314,64 +4333,10 @@ async function allAccountRows(query){
     if(data.length<size)return rows;
   }
 }
-let panelDirectory=[],panelEpoch=0;
-function selectPanelWorker(){
-  const worker=panelDirectory.find(w=>w.id===$("departmentPanelWorker").value);
-  $("departmentPanelChoices").disabled=!worker;
-  $("departmentPanelSave").disabled=!worker;
-  $("panelTimer").checked=worker?.show_timer_panels===true;
-  $("panelExtra").checked=worker?.show_extra_panels===true;
-  $("panelAutoComp").checked=worker?.show_auto_comp===true;
-  $("departmentPanelStatus").textContent="";
-}
-async function openDepartmentPanel(){
-  if(!isDepartmentHead())return;
-  const dialog=$("departmentPanel"),selector=$("departmentPanelWorker"),profile=currentProfile,epoch=++panelEpoch;
-  menuPanel.classList.remove("show");$("menuBtn").setAttribute("aria-expanded","false");
-  panelDirectory=[];selector.replaceChildren(new Option(t("chooseWorker"),""));selector.disabled=true;selectPanelWorker();
-  const status=$("departmentPanelStatus");status.className="mod-status";status.textContent=t("loading");
-  if(!dialog.open)dialog.showModal();
-  try{
-    const rows=await allAccountRows(()=>supabaseClient.rpc("head_worker_settings").order("department_name").order("name").order("id"));
-    if(currentProfile!==profile||epoch!==panelEpoch||!dialog.open)return;
-    panelDirectory=rows;
-    for(const row of rows)selector.add(new Option(row.name+" · "+row.department_name,row.id));
-    selector.disabled=!rows.length;status.textContent=rows.length?"":t("panelEmpty");
-  }catch(err){if(epoch===panelEpoch && dialog.open){status.className="mod-status err";status.textContent=t("loadFailed");}}
-}
-async function savePanelWorker(){
-  const worker=panelDirectory.find(w=>w.id===$("departmentPanelWorker").value);
-  if(!worker||!isDepartmentHead()||$("departmentPanelSave").disabled)return;
-  const epoch=panelEpoch,profile=currentProfile,status=$("departmentPanelStatus");
-  const timer=$("panelTimer").checked,extra=$("panelExtra").checked;
-  const autoComp=$("panelAutoComp").checked;
-  const current=()=>epoch===panelEpoch && currentProfile===profile && $("departmentPanel").open;
-  $("departmentPanelSave").disabled=true;$("departmentPanelChoices").disabled=true;$("departmentPanelWorker").disabled=true;
-  status.className="mod-status";status.textContent=t("manualSaving");
-  try{
-    const {error}=await supabaseClient.rpc("head_save_worker_settings",{
-      p_worker:worker.id,p_timer:timer,p_extra:extra,p_auto_comp:autoComp,
-      p_expected_timer:worker.show_timer_panels,p_expected_extra:worker.show_extra_panels,
-      p_expected_auto_comp:worker.show_auto_comp
-    });
-    if(error)throw error;
-    if(!current())return;
-    Object.assign(worker,{show_timer_panels:timer,show_extra_panels:extra,show_auto_comp:autoComp});
-    status.className="mod-status ok";status.textContent=t("panelSaved");
-  }catch(err){
-    if(!current())return;
-    status.className="mod-status err";
-    status.textContent=t(err.message==="settings_changed"?"settingsChanged":"saveFailed");
-  }finally{if(current()){$("departmentPanelWorker").disabled=false;$("departmentPanelChoices").disabled=false;$("departmentPanelSave").disabled=false;}}
-}
-$("departmentMenuBtn").onclick=openDepartmentPanel;
-$("departmentPanelWorker").onchange=selectPanelWorker;
-$("departmentPanelSave").onclick=savePanelWorker;
 $("departmentPanelClose").onclick=()=>$("departmentPanel").close();
 $("departmentPanel").addEventListener("close",()=>{
   if($("templateManager")?.open)$("templateManager").close();
   if($("departmentPanel").open)return;
-  panelEpoch++;panelDirectory=[];$("departmentPanelWorker").replaceChildren();
   if(isDepartmentHead())$("departmentMenuBtn").focus();
 });
 function isDepartmentHead(){return currentProfile?.role === "department_head";}
@@ -4443,25 +4408,28 @@ function selectedHeadEntryWorker(){
 }
 function refreshHeadEntryButtons(){
   const available=!!selectedHeadEntryWorker();
-  for(const id of ["headAddTimer","headAddExtra"]){
-    $(id).disabled=!available;
-    $(id).title=available?"":t($("modRecentWorker").value?"headCurrentOnly":"chooseWorker");
-  }
+  $("headAddEntry").disabled=!available;
+  $("headAddEntry").title=available?"":t($("modRecentWorker").value?"headCurrentOnly":"chooseWorker");
 }
 async function openHeadEntry(kind){
   const worker=selectedHeadEntryWorker();
   if(worker)return openEntryForm({kind,worker,id:crypto.randomUUID(),view:recordsViewGuard(),saving:false});
 }
-async function openEntryForm(draft){
+async function openEntryForm(draft, switching=false){
   const {kind,worker,original}=draft,dialog=$("headEntry"),profile=currentProfile;
-  if(dialog.open || !draft.view())return;
+  if(dialog.open!==switching || !draft.view())return;
   const timer=kind==="timer";
+  $("headKinds").hidden=!!original || !isDepartmentHead();
+  for(const button of $("headKinds").querySelectorAll("button")){
+    button.title=t(button.dataset.i18nAria);
+    button.setAttribute("aria-pressed",String(button.dataset.kind===kind));
+  }
   headEntryDraft=draft;
-  $("headEntryForm").reset();
+  if(!switching)$("headEntryForm").reset();
   $("headEntryQuantity").setCustomValidity("");
   $("headEntryWorker").textContent=worker.name;
-  $("headEntryTitle").textContent=t(original?(timer?"ownEditTimer":"editManualTitle"):timer?"manualRecordTitle":"headAddExtra");
-  $("headEntryDate").value=moderatorSelectedDate || localDateISO();
+  $("headEntryTitle").textContent=t(original?(timer?"ownEditTimer":"editManualTitle"):timer?"manualRecordTitle":"manualWorkTitle");
+  if(!switching)$("headEntryDate").value=moderatorSelectedDate || localDateISO();
   if(original){
     $("headEntryDate").value=original.work_date;
     $("headEntryStart").value=original.start_time||"";
@@ -4477,17 +4445,18 @@ async function openEntryForm(draft){
   $("headEntryStore").required=$("headEntryStart").required=$("headEntryEnd").required=timer;
   $("headEntryStatus").className="mod-status";
   $("headEntryStatus").textContent=timer?t("loading"):"";
-  $("headEntryFields").disabled=false;
+  $("headEntryFields").disabled=false;$("headKinds").inert=false;
   $("headEntryClose").disabled=$("headEntryCancel").disabled=false;
   $("headEntrySave").disabled=timer;
   $("headEntryStore").replaceChildren(new Option(t("chooseStore"),""));
-  dialog.showModal();
+  if(!switching)dialog.showModal();
   if(!timer)return;
   try{
     const stores=await allAccountRows(()=>supabaseClient.from("stores").select("id,name")
       .eq("company_id",profile.company_id).eq("active",true).order("name").order("id"));
     if(headEntryDraft!==draft || !dialog.open || !draft.view())return;
     for(const store of stores)$("headEntryStore").add(new Option(store.name,store.id));
+    if(draft.store)$("headEntryStore").value=draft.store;
     if(original){
       const choice=[...$("headEntryStore").options].find(o=>o.value===original.store_id && o.textContent===original.store_name);
       if(choice)choice.value="keep";
@@ -4516,7 +4485,7 @@ $("headEntryForm").onsubmit=async event=>{
   if(!timer && !type){status.textContent=t("manualWorkRequired");return;}
   if(!timer && Boolean(start)!==Boolean(end)){status.textContent=t("manualWorkTimePair");return;}
   if(!timer && !isValidManualQuantity(quantity)){status.textContent=t("manualQuantityInvalid");return;}
-  draft.saving=true;button.disabled=true;$("headEntryFields").disabled=true;
+  draft.saving=true;button.disabled=true;$("headEntryFields").disabled=true;$("headKinds").inert=true;
   $("headEntryClose").disabled=$("headEntryCancel").disabled=true;
   status.className="mod-status";status.textContent=t("manualSaving");
   let duplicate=false;
@@ -4540,7 +4509,7 @@ $("headEntryForm").onsubmit=async event=>{
       const message={worker_unavailable:"headCurrentOnly",store_unavailable:"headStoreUnavailable",invalid_time:"manualRecordTimeInvalid",
         invalid_time_pair:"manualWorkTimePair",invalid_quantity:"manualQuantityInvalid",invalid_work_type:"manualWorkRequired",entry_conflict:"headEntryConflict"}[err.message];
       status.textContent=t(draft.original?ownErrorKey(err):(err.code==="42501"?"headCurrentOnly":message||"saveFailed"));status.className="mod-status err";
-      button.disabled=false;$("headEntryFields").disabled=false;
+      button.disabled=false;$("headEntryFields").disabled=false;$("headKinds").inert=false;
     }
     return;
   }finally{
@@ -4553,8 +4522,13 @@ $("headEntryForm").onsubmit=async event=>{
   const refreshed=await refreshAfterHeadEntry(draft,date).catch(()=>false);
   if(draft.view())showRecordsRefreshStatus(!refreshed?"headSavedReload":duplicate?"manualRecordDuplicate":timer?"manualRecordSaved":"manualWorkSaved");
 };
-$("headAddTimer").onclick=()=>openHeadEntry("timer");
-$("headAddExtra").onclick=()=>openHeadEntry("manual");
+$("headAddEntry").onclick=()=>openHeadEntry("timer");
+$("headKinds").onclick=e=>{
+  const draft=headEntryDraft,kind=e.target.closest("button[data-kind]")?.dataset.kind;
+  if(!draft || !kind || kind===draft.kind || draft.original || draft.saving || !isDepartmentHead())return;
+  const store=draft.kind==="timer"?$("headEntryStore").value:draft.store;
+  void openEntryForm({...draft,store,kind},true);
+};
 $("headEntryClose").onclick=$("headEntryCancel").onclick=()=>{if(!headEntryDraft?.saving)$("headEntry").close();};
 $("headEntry").addEventListener("cancel",e=>{if(headEntryDraft?.saving)e.preventDefault();});
 $("headEntry").addEventListener("close",()=>{if(!$("headEntry").open)headEntryDraft=null;});
@@ -4565,6 +4539,7 @@ function setModTab(tab){
   $("modTabWorkers").classList.toggle("active",tab==="workers");
   $("modTabStores").classList.toggle("active",tab==="stores");
   $("modTabDepartments").classList.toggle("active",tab==="departments");
+  for(const b of document.querySelectorAll("#modOverlay .mod-tab"))b.setAttribute("aria-pressed",String(b.classList.contains("active")));
 }
 async function loadModeratorCompany(){
   if(!isModerator()||!currentProfile?.company_id) throw new Error("Компания модератора не назначена.");
@@ -4592,7 +4567,7 @@ async function loadModWorkers(){
     if(memberships.error)throw memberships.error;
     const headNames=id=>memberships.data.filter(a=>a.head_id===id).map(a=>depMap.get(a.department_id)).filter(Boolean).join(", ")||"—";
     if(!data?.length){list.innerHTML=`<div class="admin-empty">${escapeReportText(t($("modArchivedWorkers").checked?"archiveEmpty":"noWorkers"))}</div>`;return}
-    list.innerHTML=data.map(w=>`<div class="mod-row"><div><div class="worker-name">${escapeReportText(w.name||"—")}<span class="worker-role">${escapeReportText(t(w.archived_at?"archiveLabel":w.role==="department_head"?"headRole":"workerRole"))}</span></div><div class="worker-meta">${escapeReportText(w.role==="department_head"?headNames(w.id):depMap.get(w.department_id)||t("noDepartment"))}${w.archived_at&&!w.auth_disabled_at?` · ${escapeReportText(t("archiveAuthPending"))}`:""}</div></div><div class="mod-actions">${w.archived_at?(w.auth_disabled_at && w.archived_role==="worker"?`<button type="button" data-worker-restore="${w.id}">${escapeReportText(t("restoreWorker"))}</button>`:!w.auth_disabled_at?`<button type="button" data-mod-worker-action="delete" data-id="${w.id}">${escapeReportText(t("archiveRetry"))}</button>`:""):`<button type="button" data-mod-worker-action="edit" data-id="${w.id}">${escapeReportText(t("editAction"))}</button><button type="button" class="danger" data-mod-worker-action="delete" data-id="${w.id}">${escapeReportText(t("archiveWorkerAction"))}</button>`}</div></div>`).join("");
+    list.innerHTML=data.map(w=>`<div class="mod-row"><div><div class="worker-name">${escapeReportText(w.name||"—")}<span class="worker-role">${escapeReportText(t(w.archived_at?"archiveLabel":w.role==="department_head"?"headRole":"workerRole"))}</span></div><div class="worker-meta">${escapeReportText(w.role==="department_head"?headNames(w.id):depMap.get(w.department_id)||t("noDepartment"))}${w.archived_at&&!w.auth_disabled_at?` · ${escapeReportText(t("archiveAuthPending"))}`:""}</div></div><div class="mod-actions">${w.archived_at?(w.auth_disabled_at && w.archived_role==="worker"?`${actionIcon("restore","restoreWorker",`data-worker-restore="${w.id}"`)}`:!w.auth_disabled_at?`${actionIcon("archive","archiveRetry",`data-mod-worker-action="delete" data-id="${w.id}"`,true)}`:""):`${actionIcon("edit","editAction",`data-mod-worker-action="edit" data-id="${w.id}"`)}${actionIcon("archive","archiveWorkerAction",`data-mod-worker-action="delete" data-id="${w.id}"`,true)}`}</div></div>`).join("");
   }catch(err){list.innerHTML=`<div class="admin-empty">${escapeReportText(t("workersLoadFailed"))}</div>`;$("modStatus").textContent=err.message||t("statusError");$("modStatus").className="mod-status err";}
 }
 function fillModDepartmentSelect(sel,selected=""){
@@ -4719,11 +4694,11 @@ async function submitManagedAccount(creating){
 }
 async function deleteModWorker(id,button){return deleteManagedWorker(id,button,true);}
 async function loadModStores(){
-  const list=$("modStoreList");list.innerHTML=`<div class="admin-empty">${escapeReportText(t("loading"))}</div>`; try{const {data,error}=await supabaseClient.from("stores").select("id,name,active").eq("company_id",currentProfile.company_id).order("name");if(error)throw error;if(!data?.length){list.innerHTML=`<div class="admin-empty">${escapeReportText(t("noStores"))}</div>`;return}list.innerHTML=data.map(s=>`<div class="mod-row"><div><div class="worker-name">${escapeReportText(s.name)}</div><div class="worker-meta">${s.active?t("activeLabel"):t("inactiveLabel")}</div></div><div class="mod-actions"><button type="button" data-mod-store-action="edit" data-id="${s.id}">${escapeReportText(t("editAction"))}</button><button type="button" data-mod-store-action="toggle" data-id="${s.id}">${s.active?escapeReportText(t("deactivateAction")):escapeReportText(t("activateAction"))}</button><button type="button" class="danger" data-mod-store-action="delete" data-id="${s.id}">${escapeReportText(t("deleteAction"))}</button></div></div>`).join("")}catch(err){list.innerHTML=`<div class="admin-empty">${escapeReportText(t("storesLoadFailed"))}</div>`;$("modStatus").textContent=err.message||t("statusError");$("modStatus").className="mod-status err"}}
-function openModStoreForm(id=null){modEditingStoreId=id;$("modStoreFormTitle").textContent=id?"Изменить":"Добавить магазин";$("modStoreFormStatus").textContent="";$("modStoreFormOverlay").classList.add("show");$("modStoreFormOverlay").setAttribute("aria-hidden","false");if(id){supabaseClient.from("stores").select("id,name").eq("id",id).eq("company_id",currentProfile.company_id).single().then(({data,error})=>{if(error)throw error;$("modStoreNameInput").value=data.name||""}).catch(err=>{$("modStoreFormStatus").textContent=err.message||"Ошибка";$("modStoreFormStatus").className="mod-status err"})}else $("modStoreNameInput").value="";setTimeout(()=>$("modStoreNameInput").focus(),30)}
+  const list=$("modStoreList");list.innerHTML=`<div class="admin-empty">${escapeReportText(t("loading"))}</div>`; try{const {data,error}=await supabaseClient.from("stores").select("id,name,active").eq("company_id",currentProfile.company_id).order("name");if(error)throw error;if(!data?.length){list.innerHTML=`<div class="admin-empty">${escapeReportText(t("noStores"))}</div>`;return}list.innerHTML=data.map(s=>`<div class="mod-row"><div><div class="worker-name">${escapeReportText(s.name)}</div><div class="worker-meta">${s.active?t("activeLabel"):t("inactiveLabel")}</div></div><div class="mod-actions">${actionIcon("edit","editAction",`data-mod-store-action="edit" data-id="${s.id}"`)}${actionIcon(s.active?"deactivate":"activate",s.active?"deactivateAction":"activateAction",`data-mod-store-action="toggle" data-id="${s.id}"`)}${actionIcon("delete","deleteAction",`data-mod-store-action="delete" data-id="${s.id}"`,true)}</div></div>`).join("")}catch(err){list.innerHTML=`<div class="admin-empty">${escapeReportText(t("storesLoadFailed"))}</div>`;$("modStatus").textContent=err.message||t("statusError");$("modStatus").className="mod-status err"}}
+function openModStoreForm(id=null){modEditingStoreId=id;$("modStoreFormTitle").textContent=t(id?"teamEditStore":"addStore");$("modStoreFormStatus").textContent="";$("modStoreFormOverlay").classList.add("show");$("modStoreFormOverlay").setAttribute("aria-hidden","false");if(id){supabaseClient.from("stores").select("id,name").eq("id",id).eq("company_id",currentProfile.company_id).single().then(({data,error})=>{if(error)throw error;$("modStoreNameInput").value=data.name||""}).catch(err=>{$("modStoreFormStatus").textContent=err.message||"Ошибка";$("modStoreFormStatus").className="mod-status err"})}else $("modStoreNameInput").value="";setTimeout(()=>$("modStoreNameInput").focus(),30)}
 async function saveModStore(){const name=$("modStoreNameInput").value.trim(),status=$("modStoreFormStatus");if(!name){status.textContent="Введите название магазина.";status.className="mod-status err";return}try{let r;if(modEditingStoreId)r=await supabaseClient.from("stores").update({name}).eq("id",modEditingStoreId).eq("company_id",currentProfile.company_id);else r=await supabaseClient.from("stores").insert({name,company_id:currentProfile.company_id,active:true});if(r.error)throw r.error;status.textContent="✓ Сохранено.";status.className="mod-status ok";await loadModStores();setTimeout(()=>$("modStoreFormOverlay").classList.remove("show"),250)}catch(err){status.textContent=err.message||"Ошибка";status.className="mod-status err"}}
-async function loadModDepartmentsView(){const list=$("modDepartmentList");list.innerHTML=`<div class="admin-empty">${escapeReportText(t("loading"))}</div>`;try{const {data,error}=await supabaseClient.from("departments").select("id,name,active").eq("company_id",currentProfile.company_id).order("name");if(error)throw error;if(!data?.length){list.innerHTML=`<div class="admin-empty">${escapeReportText(t("noDepartments"))}</div>`;return}list.innerHTML=data.map(d=>`<div class="mod-row"><div><div class="worker-name">${escapeReportText(d.name)}</div><div class="worker-meta">${d.active?t("activeLabel"):t("inactiveLabel")}</div></div><div class="mod-actions"><button type="button" data-mod-dep-action="edit" data-id="${d.id}">${escapeReportText(t("editAction"))}</button><button type="button" data-mod-dep-action="toggle" data-id="${d.id}">${d.active?escapeReportText(t("deactivateAction")):escapeReportText(t("activateAction"))}</button><button type="button" class="danger" data-mod-dep-action="delete" data-id="${d.id}">${escapeReportText(t("deleteAction"))}</button></div></div>`).join("")}catch(err){list.innerHTML=`<div class="admin-empty">${escapeReportText(t("departmentsLoadFailed"))}</div>`;$("modStatus").textContent=err.message||t("statusError");$("modStatus").className="mod-status err"}}
-function openModDepartmentForm(id=null){modEditingDepartmentId=id;$("modDepartmentFormTitle").textContent=id?"Изменить":"Добавить отдел";$("modDepartmentFormStatus").textContent="";$("modDepartmentFormOverlay").classList.add("show");$("modDepartmentFormOverlay").setAttribute("aria-hidden","false");if(id){supabaseClient.from("departments").select("id,name").eq("id",id).eq("company_id",currentProfile.company_id).single().then(({data,error})=>{if(error)throw error;$("modDepartmentNameInput").value=data.name||""}).catch(err=>{$("modDepartmentFormStatus").textContent=err.message||"Ошибка";$("modDepartmentFormStatus").className="mod-status err"})}else $("modDepartmentNameInput").value="";setTimeout(()=>$("modDepartmentNameInput").focus(),30)}
+async function loadModDepartmentsView(){const list=$("modDepartmentList");list.innerHTML=`<div class="admin-empty">${escapeReportText(t("loading"))}</div>`;try{const {data,error}=await supabaseClient.from("departments").select("id,name,active").eq("company_id",currentProfile.company_id).order("name");if(error)throw error;if(!data?.length){list.innerHTML=`<div class="admin-empty">${escapeReportText(t("noDepartments"))}</div>`;return}list.innerHTML=data.map(d=>`<div class="mod-row"><div><div class="worker-name">${escapeReportText(d.name)}</div><div class="worker-meta">${d.active?t("activeLabel"):t("inactiveLabel")}</div></div><div class="mod-actions">${actionIcon("edit","editAction",`data-mod-dep-action="edit" data-id="${d.id}"`)}${actionIcon(d.active?"deactivate":"activate",d.active?"deactivateAction":"activateAction",`data-mod-dep-action="toggle" data-id="${d.id}"`)}${actionIcon("delete","deleteAction",`data-mod-dep-action="delete" data-id="${d.id}"`,true)}</div></div>`).join("")}catch(err){list.innerHTML=`<div class="admin-empty">${escapeReportText(t("departmentsLoadFailed"))}</div>`;$("modStatus").textContent=err.message||t("statusError");$("modStatus").className="mod-status err"}}
+function openModDepartmentForm(id=null){modEditingDepartmentId=id;$("modDepartmentFormTitle").textContent=t(id?"teamEditDepartment":"addDepartment");$("modDepartmentFormStatus").textContent="";$("modDepartmentFormOverlay").classList.add("show");$("modDepartmentFormOverlay").setAttribute("aria-hidden","false");if(id){supabaseClient.from("departments").select("id,name").eq("id",id).eq("company_id",currentProfile.company_id).single().then(({data,error})=>{if(error)throw error;$("modDepartmentNameInput").value=data.name||""}).catch(err=>{$("modDepartmentFormStatus").textContent=err.message||"Ошибка";$("modDepartmentFormStatus").className="mod-status err"})}else $("modDepartmentNameInput").value="";setTimeout(()=>$("modDepartmentNameInput").focus(),30)}
 async function saveModDepartment(){const name=$("modDepartmentNameInput").value.trim(),status=$("modDepartmentFormStatus");if(!name){status.textContent="Введите название отдела.";status.className="mod-status err";return}try{let r;if(modEditingDepartmentId)r=await supabaseClient.from("departments").update({name}).eq("id",modEditingDepartmentId).eq("company_id",currentProfile.company_id);else r=await supabaseClient.from("departments").insert({name,company_id:currentProfile.company_id,active:true});if(r.error)throw r.error;status.textContent="✓ Сохранено.";status.className="mod-status ok";await loadModDepartments();await loadModDepartmentsView();setTimeout(()=>$("modDepartmentFormOverlay").classList.remove("show"),250)}catch(err){status.textContent=err.message||"Ошибка";status.className="mod-status err"}}
 $("modMenuBtn").onclick=openModPanel;$('modClose').onclick=closeModPanel;
 $("modArchivedWorkers").addEventListener("change",loadModWorkers);
@@ -5072,11 +5047,11 @@ if ("serviceWorker" in navigator) {
 </script>
 
 <script src="period-picker.js?v=111"></script>
-<script src="department-tools.js?v=1091"></script>
+<script src="department-tools.js?v=112"></script>
 <script src="company-templates.js?v=1092"></script>
 <script src="pdf-export.js?v=108"></script>
 <script src="pdf-assets-inline.js?v=80"></script>
-<script src="pdf-export-ui.js?v=109"></script>
-<script src="department-time.js?v=111"></script>
+<script src="pdf-export-ui.js?v=112"></script>
+<script src="department-time.js?v=112"></script>
 </body>
 </html>

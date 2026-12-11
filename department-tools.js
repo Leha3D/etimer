@@ -1,5 +1,16 @@
 /* Company templates and the department directory use the signed-in Supabase client. */
 const departmentWords={
+  changeWorker:['Изменить работника','Edit worker','Muuda töötajat'],
+  passwordOptional:['Новый пароль (необязательно)','New password (optional)','Uus parool (valikuline)'],
+  passwordKeep:['Оставьте поле пароля пустым, чтобы сохранить прежний пароль.','Leave blank to keep the current password','Senise parooli säilitamiseks jäta tühjaks'],
+  emailUsed:['Этот адрес уже используется.','This email address is already in use.','See e-posti aadress on juba kasutusel.'],
+  emailInvalid:['Проверьте адрес электронной почты.','Check the email address.','Kontrolli e-posti aadressi.'],
+  passwordPolicy:['Укажите другой пароль длиной от 6 символов.','Choose a different password of at least 6 characters.','Vali teine, vähemalt 6 tähemärgi pikkune parool.'],
+  blockedWorker:['Работник больше недоступен или у вас нет прав на этот отдел.','Worker unavailable or department access denied.','Töötaja pole saadaval või puudub ligipääs osakonnale.'],
+  workerChanged:['Данные изменились. Откройте карточку работника заново.','Details have changed. Reopen the worker profile.','Andmed on muutunud. Ava töötaja andmed uuesti.'],
+  accountCheck:['Сохранение не подтверждено. Проверьте данные работника перед повтором.','Save not confirmed. Check the worker details before retrying.','Salvestamine pole kinnitatud. Enne uuesti proovimist kontrolli töötaja andmeid.'],
+  accountRejected:['Проверьте почту и требования к паролю.','Check the email address and password requirements.','Kontrolli e-posti aadressi ja paroolinõudeid.'],
+  confirmCredentials:['Изменить данные для входа этого работника?','Change this worker’s sign-in details?','Kas muuta selle töötaja sisselogimisandmeid?'],
   workersTab:['Работники','Workers','Töötajad'],workerPanelsTab:['Блоки работника','Worker panels','Töötaja vaated'],
   departmentLabel:['Отдел','Department','Osakond'],deptAll:['Все мои отделы','All my departments','Kõik minu osakonnad'],
   registerWorker:['Зарегистрировать работника','Register worker','Registreeri töötaja'],
@@ -47,7 +58,7 @@ for(const [key,words] of Object.entries(departmentWords)){
   ['ru','en','et'].forEach((locale,i)=>translations[locale][key]=words[i]);
 }
 function departmentError(error){
-  const key={auth_missing:'accountMissing108',archive_incomplete:'archiveIncomplete108',separate_ban:'otherBan108',settings_changed:'settingsChanged',department_scope:'deletionDenied'}[error?.message];
+  const key={email_used:'emailUsed',invalid_email:'emailInvalid',password_policy:'passwordPolicy',check_account:'accountCheck',account_rejected:'accountRejected',unauthorized:'blockedWorker',configuration:'saveFailed',invalid_request:'saveFailed',auth_missing:'accountMissing108',archive_incomplete:'archiveIncomplete108',separate_ban:'otherBan108',settings_changed:'workerChanged',department_scope:'blockedWorker'}[error?.message];
   return key?t(key):error?.message||t('saveFailed');
 }
 async function readCompanyTemplate(company,kind,content=false){
@@ -67,14 +78,20 @@ function companyTemplateLabel(info){
   const members=form.elements;
   let depts=[],people=[],editing=null,tab='active',generation=0,opening=0,locked=false,ready=false;
   const actions=$('deptTabs').querySelectorAll('[data-view]');
-  function notice(text='',bad=false){feedback.textContent=text;feedback.className='mod-status '+(bad?'err':'ok');}
-  function hideForm(){form.hidden=true;form.reset();editing=null;}
+  function notice(text='',bad=false){
+    feedback.textContent=text;feedback.className='mod-status '+(bad?'err':'ok');
+    if(bad && dialog.open)feedback.scrollIntoView({block:'nearest'});
+  }
+  let editRequest=0;
+  function hideForm(){
+    editRequest++;form.hidden=true;form.reset();editing=null;
+    form.querySelectorAll('details').forEach(node=>node.open=false);
+    list.hidden=false;$('deptRosterFilter').hidden=false;$('deptAdd').hidden=tab!=='active';
+  }
   function switchTab(next){
     tab=next;hideForm();notice();
     actions.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===tab)));
-    $('deptPanels').hidden=tab!=='panels';$('deptRoster').hidden=tab==='panels';
-    $('deptAdd').hidden=tab!=='active';
-    if(tab==='panels')void openDepartmentPanel();else draw();
+    draw();
   }
   function draw(){
     list.replaceChildren();if(!ready)return;
@@ -86,7 +103,9 @@ function companyTemplateLabel(info){
       dept.textContent=depts.find(d=>d.id===w.department_id)?.name||'';who.append(dept);
       for(const [key,label] of w.archived?[['restore','restoreWorker']]:[['edit','editAction'],['archive','archiveWorkerAction']]){
         const b=document.createElement('button');b.type='button';b.dataset.person=w.id;b.dataset.action=key;
-        b.textContent=t(label);if(key==='archive')b.className='danger';buttons.append(b);
+        b.title=t(label);b.setAttribute('aria-label',b.title+' · '+w.name);
+        b.className='team-action'+(key==='archive'?' danger':'');
+        b.innerHTML=uiSymbol(key);buttons.append(b);
       }
       row.append(who,buttons);list.append(row);
     }
@@ -104,17 +123,52 @@ function companyTemplateLabel(info){
       $('deptAdd').disabled=!ds.length;notice();draw();
     }catch(e){if(epoch===generation&&dialog.open)notice(departmentError(e),true);}
   }
-  function showForm(worker){
-    hideForm();editing=worker;members.name.value=worker?.name||'';
+  async function account(body) {
+    const {data,error}=await supabaseClient.functions.invoke('department-worker',{body});
+    if(error||data?.error){
+      const details=error?.context?.clone ? await error.context.clone().json().catch(()=>null) : null;
+      throw Error(details?.error||data?.error||'check_account');
+    }
+    if(body.action==='details'){
+      const w=data?.worker;
+      if(w?.id!==body.id || !depts.some(d=>d.id===w.department_id) ||
+        !['show_timer_panels','show_extra_panels','show_auto_comp'].every(k=>typeof w[k]==='boolean'))
+        throw Error('department_scope');
+      return w;
+    }
+    if(!data?.success)throw Error('check_account');
+    return {data};
+  }
+  async function showForm(worker){
+    if(!ready||locked||!isDepartmentHead())return;
+    hideForm();const request=editRequest,profile=currentProfile;
+    const current=()=>request===editRequest && dialog.open && profile===currentProfile && !locked;
+    notice(worker?t('loading'):'');
+    let person=null;
+    if(worker){
+      try{person=await account({action:'details',id:worker.id});}
+      catch(e){if(current())notice(departmentError(e),true);return;}
+    }
+    if(!current())return;
+    notice();editing=person;
+    $('deptFormTitle').textContent=t(person?'changeWorker':'registerWorker');
+    members.name.value=person?.name||'';
     members.department.replaceChildren(new Option(t('chooseDepartment'),''));
     for(const d of depts)members.department.add(new Option(d.name,d.id));
-    members.department.value=worker?.department_id||filter.value||(depts.length===1?depts[0].id:'');
-    for(const input of [members.email,members.password]){input.parentElement.hidden=!!worker;input.disabled=!!worker;}
-    form.hidden=false;members.name.focus();
+    members.department.value=person?.department_id||filter.value||(depts.length===1?depts[0].id:'');
+    members.email.value=person?.email||'';
+    members.password.required=!person;members.password.value='';
+    members.password.placeholder=t('teamPasswordMin');$('deptPasswordHelp').hidden=!person;
+    $('deptPasswordLabel').textContent=t(person?'passwordOptional':'password108');
+    $('panelTimer').checked=person?.show_timer_panels??true;
+    $('panelExtra').checked=person?.show_extra_panels??true;
+    $('panelAutoComp').checked=person?.show_auto_comp??true;
+    list.hidden=true;$('deptRosterFilter').hidden=true;$('deptAdd').hidden=true;form.hidden=false;
+    dialog.scrollTop=0;members.name.focus({preventScroll:true});
   }
   async function mutate(operation,done){
     if(locked||!ready||!isDepartmentHead())return;
-    locked=true;const epoch=generation,instance=opening,p=currentProfile,keep=filter.value;
+    editRequest++;locked=true;$('departmentPanelClose').disabled=true;const epoch=generation,instance=opening,p=currentProfile,keep=filter.value;
     const current=()=>epoch===generation&&p===currentProfile&&dialog.open;
     $('deptRoster').inert=true;$('deptTabs').inert=true;notice(t('manualSaving'));
     try{
@@ -127,17 +181,18 @@ function companyTemplateLabel(info){
       if(!current())return;hideForm();await load(keep);
       if(opening===instance && dialog.open && p===currentProfile && ready){notice(t(done));await initModeratorRecentView();}
     }catch(e){if(opening===instance&&dialog.open&&p===currentProfile)notice(departmentError(e),true);}
-    finally{if(opening===instance&&dialog.open&&p===currentProfile){locked=false;$('deptRoster').inert=false;$('deptTabs').inert=false;}}
+    finally{if(opening===instance&&dialog.open&&p===currentProfile){locked=false;$('departmentPanelClose').disabled=false;$('deptRoster').inert=false;$('deptTabs').inert=false;}}
   }
+  dialog.addEventListener('cancel',e=>{if(locked)e.preventDefault();});
   $('departmentMenuBtn').onclick=()=>{
     if(!isDepartmentHead())return;
     $('menuPanel').classList.remove('show');$('menuBtn').setAttribute('aria-expanded','false');
-    opening++;locked=false;ready=false;$('deptRoster').inert=false;$('deptTabs').inert=false;switchTab('active');dialog.showModal();void load();
+    opening++;locked=false;$('departmentPanelClose').disabled=false;ready=false;$('deptRoster').inert=false;$('deptTabs').inert=false;switchTab('active');dialog.showModal();void load();
   };
   dialog.addEventListener('close',()=>{if(dialog.open)return;opening++;generation++;ready=false;people=[];depts=[];hideForm();list.replaceChildren();});
   actions.forEach(b=>b.onclick=()=>switchTab(b.dataset.view));
   filter.onchange=()=>{hideForm();notice();draw();};
-  $('deptAdd').onclick=()=>showForm(null);$('deptCancel').onclick=hideForm;
+  $('deptAdd').onclick=()=>showForm(null);$('deptCancel').onclick=()=>{hideForm();notice();};
   list.onclick=e=>{
     const b=e.target.closest('button[data-person]'),w=people.find(person=>person.id===b?.dataset.person);
     if(!w||locked)return;
@@ -148,10 +203,20 @@ function companyTemplateLabel(info){
       void mutate(()=>supabaseClient.rpc('worker_archive_state_v108',{p_worker:w.id,p_archive:archive}),archive?'archiveWorkerDone':'restored108');
   };
   form.onsubmit=e=>{
-    e.preventDefault();const name=members.name.value.trim(),dep=members.department.value,w=editing;
-    if(!name||!depts.some(d=>d.id===dep))return;
-    void mutate(()=>w?supabaseClient.rpc('head_edit_worker_v108',{p_worker:w.id,p_name:name,p_department:dep,p_old_name:w.name,p_old_department:w.department_id})
-      :supabaseClient.functions.invoke('moderator-create-user',{body:{name,department_id:dep,role:'worker',email:members.email.value.trim(),password:members.password.value}}),'deptSaved108');
+    e.preventDefault();
+    if(form.hidden||locked||!ready||!isDepartmentHead())return;
+    const name=members.name.value.trim(),dep=members.department.value,w=editing;
+    const email=members.email.value.trim(),password=members.password.value;
+    if(!name||!depts.some(d=>d.id===dep)){notice(t('saveFailed'),true);return;}
+    const changed=w&&(password||email.toLowerCase()!==w.email?.toLowerCase());
+    if(changed && !confirm(w.name+'\n'+email+'\n\n'+t('confirmCredentials')))return;
+    const body={
+      action:w?'edit':'create',name,department_id:dep,email,
+      show_timer_panels:$('panelTimer').checked,show_extra_panels:$('panelExtra').checked,
+      show_auto_comp:$('panelAutoComp').checked,
+      ...(w?{id:w.id,expected:w}:{}),...(password?{password}:{})
+    };
+    void mutate(()=>account(body),'deptSaved108');
   };
   for(const [listId,mod] of [['modWorkerList',true],['workerList',false]]){
     $(listId).addEventListener('click',async e=>{
@@ -167,7 +232,6 @@ function companyTemplateLabel(info){
     });
   }
   // These labels are installed after the main application dictionary.
-  dialog.querySelector('[name="password"]').previousElementSibling.dataset.i18n='password108';
   $('deptCancel').dataset.i18n='cancel108';
   dialog.querySelectorAll('[data-i18n-aria]').forEach(n=>n.setAttribute('aria-label',t(n.dataset.i18nAria)));
   for(const n of [...dialog.querySelectorAll('[data-i18n]'),...$('companyTemplatesBtn').querySelectorAll('[data-i18n]')])n.textContent=t(n.dataset.i18n);

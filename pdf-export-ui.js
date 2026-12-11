@@ -2,9 +2,84 @@
 (function () {
   'use strict';
   const messages = {
-    ru: { title:'Выгрузка в PDF', intro:'Выберите месяц и записи отдела или одного работника. Данные загружаются из базы при каждом формировании PDF.', month:'Месяц', type:'Тип записей', timer:'Записи таймера', all:'Все', manual:'Дополнительная работа', scope:'Кого включить', department:'Отдел', worker:'Конкретный работник', choose:'Выберите…', noDept:'Без отдела', targetDept:'Отдел по записи', targetWorker:'Работник', note:'Отдел определяется по записи, а не по текущему отделу работника. Для каждого работника таймер и дополнительные работы идут на отдельных листах с общей нумерацией внутри работника. Первая строка и Muu остаются пустыми.', build:'Сформировать PDF', loading:'Загружаю данные…', building:'Формирую PDF…', empty:'За выбранный месяц записей нет. Измените условия выгрузки.', failed:'Не удалось сформировать PDF.', close:'Закрыть', download:'Сохранить PDF', open:'Открыть PDF', print:'Печать', preview:'Предварительный просмотр PDF', help:'Если просмотр не отображается, нажмите «Открыть PDF». На телефоне сохранение и печать доступны через меню «Поделиться».', printHelp:'Если диалог печати не открылся, нажмите «Открыть PDF» и выберите печать в просмотрщике.', summary:'Работников: {workers} · Записей: {records} · Листов: {pages}', workerSummary:'{name} · Записей: {records} · Листов: {pages} · Время: {duration} · Количество: {pieces} шт.', legacy:'Внимание: {count} старых значений «Количество» содержат текст. Их TK оставлена пустой; исходные записи не изменены. Исправьте количество и сформируйте PDF заново.', selected:'Сначала выберите месяц и отдел или работника.', ready:'PDF готов. При изменении фильтров его нужно сформировать заново.', noAccess:'Выгрузка доступна только модератору с назначенной компанией.', assets:'Не удалось загрузить файлы PDF. Проверьте, что папки vendor и pdf-assets опубликованы вместе с приложением.', cancelled:'Сеанс изменился. Откройте выгрузку заново.', exportButton:'Выгрузка в PDF', uploadTemplate:'Загрузить бланк PDF', templateSource:'Использовать бланк', standardTemplate:'Стандартный', uploadedTemplate:'Загруженный', templateReady:'Бланк сохранён и автоматически подогнан под формат и правила ETimer.', templateStored:'Загруженный бланк сохранён. Сейчас используется стандартный.', templateInvalid:'Не удалось подготовить бланк: PDF должен содержать хотя бы один лист.', templateTooLarge:'Бланк не принят: размер PDF не должен превышать 5 МБ.', templateReadError:'Не удалось прочитать PDF-бланк. Выберите корректный PDF-файл.' },
-    en: { title:'Export to PDF', intro:'Choose a month and a department or worker. Records are fetched from the database each time you generate a PDF.', month:'Month', type:'Record type', timer:'Timer records', all:'All', manual:'Additional work', scope:'Include', department:'Department', worker:'One worker', choose:'Select…', noDept:'No department', targetDept:'Department on record', targetWorker:'Worker', note:'The department saved on the record is used, not the worker’s current department. For each worker, timer records and additional work use separate pages with continuous numbering within that worker. The first row and Muu stay empty.', build:'Generate PDF', loading:'Loading records…', building:'Generating PDF…', empty:'No records for this month and selection.', failed:'Could not generate PDF.', close:'Close', download:'Save PDF', open:'Open PDF', print:'Print', preview:'PDF preview', help:'If the preview is unavailable, use “Open PDF”. On a phone, use the Share menu to save or print.', printHelp:'If printing did not start, use “Open PDF” and print from the PDF viewer.', summary:'Workers: {workers} · Records: {records} · Pages: {pages}', workerSummary:'{name} · Records: {records} · Pages: {pages} · Work time: {duration} · Quantity: {pieces} pcs', legacy:'Warning: {count} old quantity values contain text. Their TK is empty; source records are unchanged. Correct the quantities and generate again.', selected:'Select a month and department or worker first.', ready:'PDF ready. Generate again after changing filters.', noAccess:'Only a moderator with a company can export records.', assets:'PDF assets could not be loaded. Publish the vendor and pdf-assets folders with the app.', cancelled:'Your session changed. Reopen the export dialog.', exportButton:'Export to PDF', uploadTemplate:'Upload PDF template', templateSource:'Use template', standardTemplate:'Standard', uploadedTemplate:'Uploaded', templateReady:'The template was saved and automatically fitted to ETimer’s format and rules.', templateStored:'The uploaded template is saved. The standard template is currently active.', templateInvalid:'Could not prepare the template: the PDF must contain at least one page.', templateTooLarge:'Template rejected: PDF must be no larger than 5 MB.', templateReadError:'Could not read the PDF template.' },
-    et: { title:'PDF-eksport', intro:'Vali kuu ja osakonna või ühe töötaja kirjed. PDF-i loomisel laaditakse andmed alati andmebaasist.', month:'Kuu', type:'Kirjete liik', timer:'Taimeri kirjed', all:'Kõik', manual:'Lisatöö', scope:'Keda kaasata', department:'Osakond', worker:'Üks töötaja', choose:'Vali…', noDept:'Osakonnata', targetDept:'Kirje osakond', targetWorker:'Töötaja', note:'Kasutatakse kirjele salvestatud osakonda, mitte töötaja praegust osakonda. Iga töötaja taimerikirjed ja lisatööd on eraldi lehtedel, töötajapõhise läbiva numeratsiooniga. Esimene rida ja Muu jäävad tühjaks.', build:'Loo PDF', loading:'Laadin andmeid…', building:'Loon PDF-i…', empty:'Valitud kuul ja tingimustel kirjeid pole.', failed:'PDF-i loomine ebaõnnestus.', close:'Sulge', download:'Salvesta PDF', open:'Ava PDF', print:'Prindi', preview:'PDF-i eelvaade', help:'Kui eelvaadet ei kuvata, vajuta „Ava PDF“. Telefonis saab salvestada ja printida jagamismenüüst.', printHelp:'Kui printimisdialoog ei avanenud, vajuta „Ava PDF“ ja prindi PDF-vaaturist.', summary:'Töötajaid: {workers} · Kirjeid: {records} · Lehti: {pages}', workerSummary:'{name} · Kirjeid: {records} · Lehti: {pages} · Tööaeg: {duration} · Kogus: {pieces} tk', legacy:'Hoiatus: {count} varasemat koguse väärtust sisaldavad teksti. Nende TK on tühi; algandmeid ei muudeta. Paranda kogused ja loo PDF uuesti.', selected:'Vali esmalt kuu ja osakond või töötaja.', ready:'PDF on valmis. Filtrite muutmisel loo uus PDF.', noAccess:'Eksport on lubatud ainult ettevõttega moderaatorile.', assets:'PDF-i faile ei õnnestunud laadida. Avalda rakendusega kaustad vendor ja pdf-assets.', cancelled:'Seanss muutus. Ava eksport uuesti.', exportButton:'PDF-eksport', uploadTemplate:'Laadi üles oma PDF-vorm', templateSource:'Kasuta vormi', standardTemplate:'Standardne', uploadedTemplate:'Üles laaditud', templateReady:'Vorm salvestati ja kohandati automaatselt ETimeri formaadi ning reeglitega.', templateStored:'Üles laaditud vorm on salvestatud. Praegu kasutatakse standardvormi.', templateInvalid:'Vormi ei saanud ette valmistada: PDF peab sisaldama vähemalt ühte lehte.', templateTooLarge:'Vorm lükati tagasi: PDF ei tohi olla suurem kui 5 MB.', templateReadError:'PDF-vormi ei õnnestunud lugeda.' }
+    ru: {
+      "title": "Выгрузка в PDF",
+      "month": "Месяц и год",
+      "department": "Отдел",
+      "choose": "Выберите…",
+      "noDept": "Без отдела",
+      "build": "Сформировать PDF",
+      "loading": "Загружаю данные…",
+      "building": "Формирую PDF…",
+      "empty": "За выбранный месяц записей нет. Измените условия выгрузки.",
+      "failed": "Не удалось сформировать PDF.",
+      "close": "Закрыть",
+      "download": "Сохранить PDF",
+      "open": "Открыть PDF",
+      "print": "Печать",
+      "preview": "Предварительный просмотр PDF",
+      "summary": "Работников: {workers} · Записей: {records} · Листов: {pages}",
+      "workerSummary": "{name} · Записей: {records} · Листов: {pages} · Время: {duration} · Количество: {pieces} шт.",
+      "legacy": "Внимание: {count} старых значений «Количество» содержат текст. Их TK оставлена пустой; исходные записи не изменены. Исправьте количество и сформируйте PDF заново.",
+      "selected": "Выберите месяц и отдел.",
+      "ready": "PDF готов",
+      "noAccess": "Нет доступа к этому отделу.",
+      "assets": "Не удалось загрузить файлы PDF. Проверьте, что папки vendor и pdf-assets опубликованы вместе с приложением.",
+      "cancelled": "Сеанс изменился. Откройте выгрузку заново.",
+      "exportButton": "Выгрузка в PDF"
+},
+    en: {
+      "title": "Export to PDF",
+      "month": "Month and year",
+      "department": "Department",
+      "choose": "Select…",
+      "noDept": "No department",
+      "build": "Generate PDF",
+      "loading": "Loading records…",
+      "building": "Generating PDF…",
+      "empty": "No records for this month and selection.",
+      "failed": "Could not generate PDF.",
+      "close": "Close",
+      "download": "Save PDF",
+      "open": "Open PDF",
+      "print": "Print",
+      "preview": "PDF preview",
+      "summary": "Workers: {workers} · Records: {records} · Pages: {pages}",
+      "workerSummary": "{name} · Records: {records} · Pages: {pages} · Work time: {duration} · Quantity: {pieces} pcs",
+      "legacy": "Warning: {count} old quantity values contain text. Their TK is empty; source records are unchanged. Correct the quantities and generate again.",
+      "selected": "Select a month and a department.",
+      "ready": "PDF ready",
+      "noAccess": "No access to this department.",
+      "assets": "PDF assets could not be loaded. Publish the vendor and pdf-assets folders with the app.",
+      "cancelled": "Your session changed. Reopen the export dialog.",
+      "exportButton": "Export to PDF"
+},
+    et: {
+      "title": "PDF-eksport",
+      "month": "Kuu ja aasta",
+      "department": "Osakond",
+      "choose": "Vali…",
+      "noDept": "Osakonnata",
+      "build": "Loo PDF",
+      "loading": "Laadin andmeid…",
+      "building": "Loon PDF-i…",
+      "empty": "Valitud kuul ja tingimustel kirjeid pole.",
+      "failed": "PDF-i loomine ebaõnnestus.",
+      "close": "Sulge",
+      "download": "Salvesta PDF",
+      "open": "Ava PDF",
+      "print": "Prindi",
+      "preview": "PDF-i eelvaade",
+      "summary": "Töötajaid: {workers} · Kirjeid: {records} · Lehti: {pages}",
+      "workerSummary": "{name} · Kirjeid: {records} · Lehti: {pages} · Tööaeg: {duration} · Kogus: {pieces} tk",
+      "legacy": "Hoiatus: {count} varasemat koguse väärtust sisaldavad teksti. Nende TK on tühi; algandmeid ei muudeta. Paranda kogused ja loo PDF uuesti.",
+      "selected": "Vali kuu ja osakond.",
+      "ready": "PDF on valmis",
+      "noAccess": "Puudub ligipääs sellele osakonnale.",
+      "assets": "PDF-i faile ei õnnestunud laadida. Avalda rakendusega kaustad vendor ja pdf-assets.",
+      "cancelled": "Seanss muutus. Ava eksport uuesti.",
+      "exportButton": "PDF-eksport"
+},
   };
   const tr = (key, values = {}) => (messages[typeof lang === 'string' ? lang : 'ru'] || messages.ru)[key].replace(/\{(\w+)\}/g, (_, k) => String(values[k] ?? ''));
   const el = id => document.getElementById(id);
@@ -12,17 +87,16 @@
   overlay.className = 'pdf-overlay'; overlay.id = 'pdfExportOverlay'; overlay.hidden = true;
   overlay.innerHTML = `<section class="pdf-dialog" role="dialog" aria-modal="true" aria-labelledby="pdfTitle" tabindex="-1">
     <header class="pdf-head"><h2 id="pdfTitle" data-pdf-text="title"></h2><button type="button" class="pdf-close" id="pdfClose">×</button></header>
-    <p class="pdf-note" data-pdf-text="intro"></p>
-    <p class="pdf-template-caption" id="workTemplateCaption" aria-live="polite"></p><form id="pdfForm"><div class="pdf-grid">
+    <form id="pdfForm"><div class="pdf-grid">
       <div class="pdf-field"><label id="pdfPeriodLabel" for="pdfPeriodButton" data-pdf-text="month"></label><div class="period-picker" id="pdfPeriod"></div></div>
-      <div class="pdf-field"><label for="pdfType" data-pdf-text="type"></label><select id="pdfType"><option value="all" data-pdf-text="all" selected></option><option value="timer" data-pdf-text="timer"></option><option value="manual" data-pdf-text="manual"></option></select></div>
-      <div class="pdf-field"><label for="pdfScope" data-pdf-text="scope"></label><select id="pdfScope"><option value="department" data-pdf-text="department"></option><option value="worker" data-pdf-text="worker"></option></select></div>
-      <div class="pdf-field"><label for="pdfTarget" id="pdfTargetLabel"></label><select id="pdfTarget" required></select></div>
-    </div><p class="pdf-note" data-pdf-text="note"></p><div class="pdf-actions"><button type="submit" class="pdf-primary" id="pdfBuild" data-pdf-text="build"></button></div></form>
+      <div class="pdf-field"><label for="pdfTarget" id="pdfTargetLabel" data-pdf-text="department"></label>
+        <div class="pdf-department"><svg class="ui-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="6" rx="1.5"/><rect x="2" y="15" width="8" height="6" rx="1.5"/><rect x="14" y="15" width="8" height="6" rx="1.5"/><path d="M12 9v3m-6 3v-3h12v3"/></svg><select id="pdfTarget" required></select></div>
+      </div>
+    </div><div class="pdf-actions"><button type="submit" class="pdf-primary" id="pdfBuild" data-pdf-text="build"></button></div></form>
     <div class="pdf-status" id="pdfStatus" role="status" aria-live="polite"></div>
     <div class="pdf-preview" id="pdfPreview" hidden><div class="pdf-summary" id="pdfSummary"></div><p class="pdf-warning" id="pdfWarning"></p>
       <div class="pdf-actions"><a id="pdfDownload" class="pdf-primary" data-pdf-text="download"></a><a id="pdfOpen" target="_blank" rel="noopener" data-pdf-text="open"></a><button id="pdfPrint" type="button" data-pdf-text="print"></button></div>
-      <p class="pdf-help" data-pdf-text="help"></p><iframe id="pdfFrame"></iframe>
+      <iframe id="pdfFrame"></iframe>
     </div></section>`;
   document.body.appendChild(overlay);
   let selectedMonth;
@@ -30,14 +104,9 @@
     mode:'month',minYear:1900,maxYear:9998,
     onSelect(month){selectedMonth=month;invalidate();status('');}
   });
-  let profiles = [], departments = [], generation = 0, busy = false, objectURL = null, previousFocus = null, abort = null;
+  let departments = [], generation = 0, busy = false, objectURL = null, previousFocus = null, abort = null;
   let assetsPromise = null;
   const exportButton = el('pdfExportBtn');
-  let activeForm=null;
-  function showFormName(info){
-    activeForm=info;
-    el('workTemplateCaption').textContent=info?t('tplCaption')+' · '+companyTemplateLabel(info):'';
-  }
   const syncMenuLabel = () => {
     el('pdfExportLabel').textContent = tr('exportButton');
   };
@@ -45,7 +114,7 @@
   new MutationObserver(() => {
     syncMenuLabel();
     if (!overlay.hidden) {
-      showFormName(activeForm);monthPicker.set(selectedMonth,lang);
+      monthPicker.set(selectedMonth,lang);
       overlay.querySelectorAll('[data-pdf-text]').forEach(node => { node.textContent = tr(node.dataset.pdfText); });
       el('pdfClose').setAttribute('aria-label', tr('close')); el('pdfFrame').title = tr('preview');
       const selected = el('pdfTarget').value;
@@ -68,7 +137,7 @@
   }
   function close() {
     generation++; abort?.abort(); abort = null;
-    monthPicker.close(); overlay.hidden = true; invalidate(); setBusy(false); profiles = []; departments = [];
+    monthPicker.close(); overlay.hidden = true; invalidate(); setBusy(false); departments = [];
     if (previousFocus?.isConnected) previousFocus.focus();
   }
   function context() {
@@ -79,34 +148,38 @@
     if (token !== generation || overlay.hidden || currentUser?.id !== ctx.user || currentProfile?.company_id !== ctx.company || currentProfile?.role !== ctx.role || !managesRecords()) throw new Error(tr('cancelled'));
   }
   function fillTargets() {
-    const scope = el('pdfScope').value;
-    el('pdfTargetLabel').textContent = tr(scope === 'worker' ? 'targetWorker' : 'targetDept');
-    el('pdfTarget').replaceChildren(new Option(tr('choose'), ''));
-    const list = scope === 'worker' ? profiles.filter(p => (p.archived_role || p.role) === 'worker') : departments;
-    for (const item of list) el('pdfTarget').add(new Option((item.name || '—') + (item.archived_at ? ` · ${({ru:'Архив',en:'Archived',et:'Arhiivis'})[typeof lang === 'string' ? lang : 'en'] || 'Archived'}` : ''), item.id));
-    if (scope === 'department' && !isDepartmentHead()) el('pdfTarget').add(new Option(tr('noDept'), '__none__'));
+    const target = el('pdfTarget');
+    target.replaceChildren(new Option(tr('choose'), ''));
+    for (const item of departments) target.add(new Option(item.name || '—', item.id));
+    if (!isDepartmentHead()) target.add(new Option(tr('noDept'), '__none__'));
+  }
+  async function availableDepartments(ctx, check) {
+    if (ctx.role === 'department_head') {
+      const assignments = await ETimerPDF.fetchAll(() => supabaseClient.from('department_head_assignments')
+        .select('department_id,departments!inner(id,name,active,company_id)')
+        .eq('head_id', ctx.user).eq('departments.company_id', ctx.company).eq('departments.active',true)
+        .order('department_id').abortSignal(abort.signal),check);
+      return assignments.map(row=>row.departments).sort((a,b)=>a.name.localeCompare(b.name,lang));
+    }
+    return ETimerPDF.fetchAll(() => supabaseClient.from('departments').select('id,name')
+      .eq('company_id',ctx.company).order('name').order('id').abortSignal(abort.signal),check);
   }
   async function open() {
     let ctx; try { ctx = context(); } catch (err) { alert(err.message); return; }
     previousFocus = document.activeElement; el('menuPanel').classList.remove('show');
-    showFormName(null);invalidate(); overlay.hidden = false;
+    invalidate(); overlay.hidden = false;
     overlay.querySelectorAll('[data-pdf-text]').forEach(node => { node.textContent = tr(node.dataset.pdfText); });
     el('pdfClose').setAttribute('aria-label', tr('close')); el('pdfFrame').title = tr('preview');
     const today = new Date();
     selectedMonth = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}`;
     monthPicker.set(selectedMonth,lang);
-    el('pdfType').value = 'all';
     el('pdfTarget').replaceChildren(new Option(tr('loading'), ''));
     const token = ++generation; abort?.abort(); abort = new AbortController();
     setBusy(true); status(tr('loading')); el('pdfClose').focus();
     try {
       const check = () => guard(token, ctx);
-      const [people, units, info] = await Promise.all([
-        ETimerPDF.fetchAll(() => (isDepartmentHead()?supabaseClient.rpc('department_head_workers'):supabaseClient.from('profiles').select('id,name,role,department_id,archived_at,archived_role').eq('company_id', ctx.company)).order('name').order('id').abortSignal(abort.signal), check),
-        ETimerPDF.fetchAll(() => supabaseClient.from('departments').select('id,name').eq('company_id', ctx.company).order('name').order('id').abortSignal(abort.signal), check),
-        readCompanyTemplate(ctx.company,'manual')
-      ]);
-      check();profiles=people;departments=units;showFormName(info);fillTargets();status('');
+      const units = await availableDepartments(ctx,check);
+      check();departments=units;fillTargets();status('');
     } catch (err) { if (token === generation) status(tr('failed') + ' ' + (err.message || ''), 'error'); }
     finally { if (token === generation) setBusy(false); }
   }
@@ -151,25 +224,25 @@
     event.preventDefault(); if (busy) return;
     invalidate();
     monthPicker.close();
-    const month = selectedMonth, type = el('pdfType').value, scope = el('pdfScope').value, target = el('pdfTarget').value;
-    if (!target) { status(tr('selected'), 'error'); return; }
-    let ctx, range; try {
-      ctx = context(); range = ETimerPDF.monthRange(month);
-      if (!['all', 'timer', 'manual'].includes(type) || !['worker', 'department'].includes(scope)) throw new Error(tr('selected'));
-    } catch (err) { status(tr('selected') + ' ' + err.message, 'error'); return; }
+    const month = selectedMonth, type = 'all', scope = 'department', target = el('pdfTarget').value;
+    if (!target || !(departments.some(d=>d.id===target) || (target==='__none__' && isModerator()))) {
+      status(tr('selected'), 'error'); return;
+    }
+    let ctx, range;
+    try { ctx = context(); range = ETimerPDF.monthRange(month); }
+    catch (err) { status(tr('selected'), 'error'); return; }
     const token = ++generation; abort?.abort(); abort = new AbortController();
     const check = () => guard(token, ctx);
     setBusy(true); status(tr('loading'));
     try {
-      const types = type === 'all' ? ['timer', 'manual'] : [type];
+      const types = ['timer', 'manual'];
       const signal = abort.signal;
       const batches = await Promise.all(types.map(async recordType => {
         const table = recordType === 'manual' ? 'manual_work_records' : 'work_records';
         const fields = 'id,user_id,company_id,department_id,work_date,start_time,end_time,' + (recordType === 'manual' ? 'work_type,quantity_or_notes' : 'store_name,duration_seconds,assembly_seconds');
         const rows = await ETimerPDF.fetchAll(() => {
           let q = supabaseClient.from(table).select(fields).eq('company_id', ctx.company).gte('work_date', range.start).lt('work_date', range.end);
-          if (scope === 'worker') q = q.eq('user_id', target);
-          else if (target === '__none__') q = q.is('department_id', null);
+          if (target === '__none__') q = q.is('department_id', null);
           else q = q.eq('department_id', target);
           return q.order('work_date').order('start_time').order('id').abortSignal(signal);
         }, check);
@@ -180,7 +253,7 @@
       // Refresh names/departments too; never reuse an outdated preview as current data.
       const [freshProfiles, freshDepartments] = await Promise.all([
         ETimerPDF.fetchAll(() => (isDepartmentHead()?supabaseClient.rpc('department_head_workers'):supabaseClient.from('profiles').select('id,name,role').eq('company_id', ctx.company)).order('id').abortSignal(abort.signal), check),
-        ETimerPDF.fetchAll(() => supabaseClient.from('departments').select('id,name').eq('company_id', ctx.company).order('id').abortSignal(abort.signal), check)
+        availableDepartments(ctx,check)
       ]);
       check();
       if (isDepartmentHead()) {
@@ -190,7 +263,7 @@
       status(tr('building'));
       const prepared = ETimerPDF.prepare({ records, profiles:freshProfiles, departments:freshDepartments, companyId:ctx.company, month, type, scope, target });
       const [assets, form]=await Promise.all([loadAssets(),readCompanyTemplate(ctx.company,'manual',true)]);
-      check();showFormName(form);
+      check();
       const result=await ETimerPDF.build(prepared,{...assets,templateBytes:form.bytes||assets.templateBytes});check();
       objectURL = URL.createObjectURL(new Blob([result.bytes], { type:'application/pdf' }));
       el('pdfDownload').href = objectURL; el('pdfDownload').download = `ETimer_${month}_${type}.pdf`;
@@ -205,12 +278,11 @@
   el('pdfClose').addEventListener('click', close);
   overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
   el('pdfForm').addEventListener('submit', generate);
-  el('pdfForm').addEventListener('change', e => { invalidate(); status(''); if (e.target.id === 'pdfScope') fillTargets(); });
+  el('pdfForm').addEventListener('change', () => { invalidate(); status(''); });
   el('pdfPrint').addEventListener('click', () => {
     if (!objectURL) return;
     try { context(); el('pdfFrame').contentWindow.focus(); el('pdfFrame').contentWindow.print(); }
     catch (_) { window.open(objectURL, '_blank', 'noopener'); }
-    status(tr('printHelp'));
   });
   overlay.addEventListener('keydown', e => {
     if (e.key === 'Escape') { e.preventDefault(); close(); }
