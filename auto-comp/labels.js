@@ -12,3 +12,22 @@ Object.assign(labels.et,{preview:'Aruande eelvaade',editDetails:'Muuda andmeid',
 Object.assign(labels.ru,{openPdf:'Открыть PDF',printing:'Подготовка исходного бланка…',viewerHint:'Если просмотр или печать недоступны на устройстве, откройте PDF отдельно.',previewFailed:'Не удалось подготовить печатный бланк. Можно скачать оригинал в Excel или повторить попытку.',retry:'Повторить'});
 Object.assign(labels.en,{openPdf:'Open PDF',printing:'Preparing the original form…',viewerHint:'If preview or printing is unavailable on your device, open the PDF separately.',previewFailed:'Could not prepare the print view. Download the original Excel report or try again.',retry:'Try again'});
 Object.assign(labels.et,{openPdf:'Ava PDF',printing:'Algse vormi ettevalmistamine…',viewerHint:'Kui eelvaade või printimine ei tööta sinu seadmes, ava PDF eraldi.',previewFailed:'Prindivaate loomine ebaõnnestus. Laadi alla algne Exceli aruanne või proovi uuesti.',retry:'Proovi uuesti'});
+
+Object.assign(labels.ru, {
+  routeStep:'Маршрут и пробег', route:'Маршрут', same:'Заполнить для всех',
+  toDays:'Выбрать дни поездок', toRoute:'Перейти к маршруту', backDays:'Вернуться к датам',
+  readings:'Показания одометра', meterPair:'Введите оба показания одометра. Конечное должно быть больше начального.',
+  preview:'Предпросмотр', days:'Дни поездок'
+});
+Object.assign(labels.en, {
+  routeStep:'Route and distance', route:'Route', same:'Use for all days',
+  toDays:'Choose trip dates', toRoute:'Continue to route', backDays:'Back to dates',
+  readings:'Odometer readings', meterPair:'Enter both readings. The end reading must be greater than the start.',
+  preview:'Preview'
+});
+Object.assign(labels.et, {
+  routeStep:'Marsruut ja vahemaa', route:'Marsruut', same:'Täida kõigi päevade jaoks',
+  toDays:'Vali sõidupäevad', toRoute:'Edasi marsruudi juurde', backDays:'Tagasi kuupäevade juurde',
+  readings:'Odomeetri näidud', meterPair:'Sisesta mõlemad näidud. Lõppnäit peab olema algnäidust suurem.',
+  preview:'Eelvaade', days:'Sõidupäevad'
+});
