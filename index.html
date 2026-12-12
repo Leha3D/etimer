@@ -242,24 +242,59 @@ button.action .action-icon{font-size:23px;line-height:1}
 
 
 /* Supabase authentication */
-.auth-screen{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:20px;background:#071522}
+.auth-screen{
+  position:fixed;inset:0;z-index:10000;display:none;flex-direction:column;
+  padding:clamp(16px,4vw,36px);overflow-y:auto;overscroll-behavior:contain;
+  background:radial-gradient(ellipse at 50% 12%,#253330 0%,#181e1e 43%,var(--bg) 82%);
+  color:var(--text);color-scheme:dark;
+  font:400 16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:normal;
+}
 .auth-screen.show{display:flex}
-.auth-card{width:min(430px,100%);background:#0d1c29;border:1px solid #1c3549;border-radius:22px;padding:28px;box-shadow:0 24px 70px rgba(0,0,0,.45)}
-.auth-brand img{display:block;margin:0 auto}
-.auth-subtitle{text-align:center;color:#9ab3cc;margin:8px 0 24px;font-size:14px}
-.auth-card label{display:block;color:#b8c8d6;font-size:13px;margin:14px 0 7px}
-.auth-card input{width:100%;box-sizing:border-box;background:#081522;color:#f2f5f7;border:1px solid #29465d;border-radius:12px;padding:13px 14px;font-size:16px;outline:none}
-.auth-card input:focus{border-color:#36d399}
-.auth-submit{width:100%;margin-top:20px;border:0;border-radius:12px;padding:13px 16px;background:#36d399;color:#06120d;font-size:16px;font-weight:800;cursor:pointer}
-.auth-submit:disabled{opacity:.6;cursor:wait}
-.auth-message{min-height:22px;margin-top:12px;text-align:center;font-size:13px;color:#9ab3cc}
-.auth-message.error{color:#ff8d8d}
-.auth-recovery-link{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;color:#73e1ae;font-size:14px;text-underline-offset:4px;border-radius:8px}
-.auth-recovery-link:hover{color:#a1f0cc}.auth-recovery-link:focus-visible{outline:2px solid #73e1ae;outline-offset:3px}
+.auth-card{
+  flex:none;width:min(410px,100%);margin:auto;padding:clamp(22px,5vw,36px);
+  border:1px solid var(--line);border-top-color:#50645e;border-radius:22px;
+  background:linear-gradient(155deg,#222c2b,#1a2122 72%);box-shadow:0 16px 48px #0004;
+}
+.auth-brand img{display:block;margin:0 auto 28px}
+.auth-field + .auth-field{margin-top:18px}
+.auth-field label{display:block;margin-bottom:7px;color:#d7e3de;font-size:14px;font-weight:600}
+.auth-input{position:relative;display:block}
+.auth-input svg{
+  position:absolute;left:15px;top:50%;transform:translateY(-50%);
+  width:18px;height:18px;color:var(--muted);pointer-events:none;
+}
+.auth-input:focus-within svg{color:var(--green)}
+.auth-input input{
+  width:100%;min-height:50px;padding:12px 14px 12px 44px;
+  border:1px solid #48615f;border-radius:12px;background:#151c1d;
+  color:var(--text);caret-color:var(--green);font:inherit;
+}
+.auth-input input::placeholder{color:#99aaa5;opacity:1}
+.auth-input input:focus{outline:2px solid var(--green);outline-offset:1px}
+.auth-input input:is(:-webkit-autofill,:autofill){
+  box-shadow:inset 0 0 0 1000px #151c1d;-webkit-text-fill-color:var(--text);
+}
+.auth-submit{
+  width:100%;min-height:48px;margin-top:24px;padding:11px 16px;border:0;border-radius:12px;
+  background:var(--green);color:#10201a;font:inherit;font-weight:650;cursor:pointer;
+}
+.auth-submit:hover:enabled{background:#89e8ba}
+.auth-submit:active:enabled{background:#61d6a0}
+.auth-submit:disabled{opacity:.65;cursor:wait}
+.auth-card :is(button,a):focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.auth-message,.auth-bootstrap{color:var(--muted);text-align:center;overflow-wrap:anywhere}
+.auth-message{font-size:14px}
+.auth-message:not(:empty){margin-top:10px}
+.auth-message.error,.auth-bootstrap.error{color:#ffadb1}
+.auth-recovery-link{
+  display:flex;align-items:center;justify-content:center;width:fit-content;max-width:100%;
+  min-height:44px;margin:8px auto -6px;border-radius:6px;color:#a6e4c8;
+  font-size:14px;text-decoration:underline;text-underline-offset:4px;
+}
+.auth-recovery-link:hover{color:#d1f6e3}
 .auth-card [hidden]{display:none!important}
-.auth-bootstrap{color:#bacbc7;text-align:center;line-height:1.5}
-.auth-bootstrap.error{color:#ffaaaa}
-.auth-bootstrap .logout-btn{border-color:#48615f;color:#d6e4df}
+.auth-bootstrap p{margin:0}
+.auth-bootstrap .logout-btn{min-height:44px;border-color:#48615f;color:#d6e4df}
 .auth-user{font-size:12px;color:#7891a8;margin-top:10px;text-align:center}
 .logout-btn{width:100%;margin-top:12px;border:1px solid #29465d;border-radius:10px;padding:10px;background:transparent;color:#d6e0e8;cursor:pointer}
 
@@ -329,7 +364,7 @@ body{font-family:"Space Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",san
 .worker-profile-field{background:#182122;border-color:#48615f}.worker-profile-tag.role{background:#253031;border-color:#4c625f;color:#d3e7df}.worker-profile-tag.department{background:#19382c;border-color:#438368;color:#8ef0be}
 .timer-display{font-weight:700;letter-spacing:-2px}.time-box,.today-date{font-weight:600}.start{background:linear-gradient(135deg,#82eab7,#48c58d)}.finish{background:linear-gradient(135deg,#79535a,#593d43)}.manual-save,.open-sheet{background:#73e1ae;color:#10201a}.manual-save{border:0}.sync,.total-value{color:#73e1ae}.history-head{background:#263332;color:#b9d0c8}.history-row{background:#182122;border-color:#314542}
 .total-card{background:linear-gradient(145deg,#202829,#182021);border-color:#3b5150}.total-icon{color:#73e1ae}
-.auth-card,.install-card,.admin-modal,.mod-modal,.errors-modal,.error-edit-modal,.manual-modal,.password-modal{background:#1b2324!important;border-color:#48615f!important}.auth-submit,.install-primary,.admin-save,.mod-save,.error-edit-save,.manual-modal-save,.password-save{background:#73e1ae!important;color:#10201a!important}.admin-form input,.admin-form select,.mod-form input,.mod-form select,.error-edit-form input,.error-edit-form select,.manual-modal input,.manual-modal textarea,.manual-modal select,.password-modal input{background:#151c1d!important;border-color:#48615f!important}.admin-form input:focus,.admin-form select:focus,.mod-form input:focus,.mod-form select:focus,.error-edit-form input:focus,.error-edit-form select:focus,.manual-modal input:focus,.manual-modal textarea:focus,.manual-modal select:focus,.password-modal input:focus{border-color:#73e1ae!important}
+.install-card,.admin-modal,.mod-modal,.errors-modal,.error-edit-modal,.manual-modal,.password-modal{background:#1b2324!important;border-color:#48615f!important}.install-primary,.admin-save,.mod-save,.error-edit-save,.manual-modal-save,.password-save{background:#73e1ae!important;color:#10201a!important}.admin-form input,.admin-form select,.mod-form input,.mod-form select,.error-edit-form input,.error-edit-form select,.manual-modal input,.manual-modal textarea,.manual-modal select,.password-modal input{background:#151c1d!important;border-color:#48615f!important}.admin-form input:focus,.admin-form select:focus,.mod-form input:focus,.mod-form select:focus,.error-edit-form input:focus,.error-edit-form select:focus,.manual-modal input:focus,.manual-modal textarea:focus,.manual-modal select:focus,.password-modal input:focus{border-color:#73e1ae!important}
 
 /* V67: operational layout — visual hierarchy only; all existing form fields and IDs stay unchanged. */
 .controls{padding:0;background:transparent;border:0;box-shadow:none}
@@ -593,23 +628,31 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
 <div id="authScreen" class="auth-screen show" lang="en">
   <div class="auth-card">
     <div class="auth-brand"><img src="icons/et-mark-113.png" width="72" height="72" alt="ETimer"></div>
-    <div id="authSubtitle" class="auth-subtitle" hidden>Sign in to your account</div>
 
     <div id="authBootstrap" class="auth-bootstrap">
       <p id="authBootstrapMessage" role="status" aria-live="polite" data-i18n-en="authRestoring">Restoring your session…</p>
       <button id="authRetry" class="auth-submit" type="button" data-i18n-en="authRetry" hidden>Try again</button>
       <button id="authSwitchAccount" class="logout-btn" type="button" data-i18n-en="authSwitchAccount" hidden>Sign out</button>
     </div>
-    <form id="authForm" hidden>
-      <label for="authEmail">Email</label>
-      <input id="authEmail" type="email" autocomplete="email" required placeholder="name@example.com">
-
-      <label for="authPassword">Password</label>
-      <input id="authPassword" type="password" autocomplete="current-password" required placeholder="••••••••">
+    <form id="authForm" aria-label="Sign in" hidden>
+      <div class="auth-field">
+        <label for="authEmail">Email</label>
+        <div class="auth-input">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+          <input id="authEmail" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" required placeholder="name@example.com">
+        </div>
+      </div>
+      <div class="auth-field">
+        <label for="authPassword">Password</label>
+        <div class="auth-input">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+          <input id="authPassword" type="password" autocomplete="current-password" required placeholder="••••••••">
+        </div>
+      </div>
 
       <button id="authSubmit" class="auth-submit" type="submit">Sign in</button>
       <a id="forgotPasswordLink" class="auth-recovery-link" href="password-reset.html">Forgot password?</a>
-      <div id="authMessage" class="auth-message"></div>
+      <div id="authMessage" class="auth-message" role="status" aria-live="polite"></div>
     </form>
   </div>
 </div>
@@ -2484,7 +2527,6 @@ function setAuthView(mode){
   const login=mode==="login",failed=mode==="error";
   $("authScreen").classList.add("show");
   $("authForm").hidden=!login;
-  $("authSubtitle").hidden=!login;
   $("authBootstrap").hidden=login;
   $("authBootstrap").classList.toggle("error",failed);
   $("authBootstrapMessage").textContent=englishText(failed?"authRestoreFailed":"authRestoring");
