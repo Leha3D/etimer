@@ -256,6 +256,7 @@ button.action .action-icon{font-size:23px;line-height:1}
   background:#1a2223;box-shadow:0 16px 48px #0004;
 }
 .auth-brand img{display:block;margin:0 auto 28px}
+.auth-brand img,.brand-refresh img{mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
 .auth-field + .auth-field{margin-top:18px}
 .auth-field label{display:block;margin-bottom:7px;color:#d7e3de;font-size:14px;font-weight:600}
 .auth-input{position:relative;display:block}
@@ -468,7 +469,7 @@ button.action .action-label{font-size:17px;font-weight:700;line-height:1}
 #menuBtn:hover{border-color:#73e1ae;background:#283433}
 #menuBtn:focus-visible{outline:3px solid #73e1ae55;outline-offset:3px}
 .brand-refresh{display:flex;align-items:center;justify-content:center;flex:0 0 64px;width:64px;height:52px;padding:0;border:1px solid transparent;border-radius:15px;background:#1a2223;box-shadow:0 6px 20px #0005;cursor:pointer;overflow:hidden}
-.brand-refresh img{display:block;flex:0 0 70px;width:70px;height:auto;max-width:none;pointer-events:none}
+.brand-refresh img{display:block;width:56px;height:auto;pointer-events:none}
 .brand-refresh:hover{border-color:#73e1ae;background:#283433}
 .brand-refresh:focus-visible{outline:3px solid #73e1ae55;outline-offset:3px}
 #menuPanel{position:fixed;top:calc(var(--menu-top) + 64px);left:var(--menu-left);z-index:901;width:260px;max-width:calc(100vw - 24px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));max-height:calc(100vh - var(--menu-top) - 76px - env(safe-area-inset-bottom,0px));max-height:calc(100dvh - var(--menu-top) - 76px - env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
@@ -553,8 +554,6 @@ body.department-head-mode #menuPanel .pdf-upload-action{display:none!important}
   .mobile-date-part:focus-within{border-radius:3px;outline:2px solid #73e1ae;outline-offset:2px}
 }
 
-#menuPanel #departmentMenuBtn{display:none}
-body.department-head-mode #menuPanel #departmentMenuBtn{display:inline-flex}
 body.worker-timer-off [data-worker-group="timer"],body.worker-extra-off [data-worker-group="extra"],
 body.worker-timer-off:not(.worker-finishing) [data-collapse-key="session"],
 body.worker-timer-off.worker-extra-off:not(.worker-finishing) .controls,
@@ -610,24 +609,68 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
 .period-picker :focus-visible{outline:2px solid #73e1ae;outline-offset:1px}
 </style>
 
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/et-mark-113.png">
+<link rel="manifest" href="manifest.webmanifest?v=115">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/etimer-115-tab.png">
 <meta name="theme-color" content="#111416">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ETimer">
-<link rel="apple-touch-icon" href="icons/et-mark-113.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/etimer-115-180.png">
 
 <link rel="stylesheet" href="department-tools.css?v=1092">
 <link rel="stylesheet" href="worker-timer.css?v=1103">
 <link rel="stylesheet" href="department-time.css?v=112">
+<style>
+/* Main navigation and account menu */
+.app-navigation .nav-manage,.app-utilities .install-action{
+  align-items:center;justify-content:center;flex:none;width:48px;height:48px;padding:0;
+  border:1px solid #48615f;border-radius:14px;background:#1a2223;color:#83dfb0;
+  box-shadow:0 6px 20px #0005;cursor:pointer
+}
+.app-navigation .nav-manage{display:none}
+.app-navigation .nav-manage.show,body.department-head-mode #departmentMenuBtn{display:inline-flex}
+.app-utilities{position:fixed;z-index:902;top:var(--menu-top);right:var(--menu-left);display:flex;align-items:center;gap:8px}
+.app-utilities .auto-launch{position:static}
+.app-utilities .install-action{display:inline-flex}
+.app-utilities .install-action[hidden]{display:none}
+.nav-manage svg,.install-action svg{width:23px;height:23px}
+.nav-manage:is(:hover,:focus-visible),.install-action:is(:hover,:focus-visible){border-color:#73e1ae;background:#25342e}
+:is(.nav-manage,.install-action):focus-visible,#menuPanel button:focus-visible{outline:2px solid #73e1ae;outline-offset:2px}
+#menuPanel{width:272px;padding:14px;border:1px solid #435851;border-radius:17px;background:#1a2223;color:#edf5f1;text-align:left}
+#menuPanel .menu-user{font:650 17px/1.3 system-ui,sans-serif;color:#f0f7f3;overflow-wrap:anywhere}
+#menuPanel .menu-profile-tags{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:6px 0}
+#menuPanel .menu-profile-tag{font-size:11px;line-height:1.2;padding:3px 8px;background:#22392f;border-color:#416551;color:#a1e5c1}
+#menuPanel .menu-profile-tag.department{padding:0;background:transparent;border:0;color:#ccdad4;font-size:13px;font-weight:500;overflow-wrap:anywhere;min-width:0}
+#menuPanel .mod-company-badge{margin:0;color:#a5b8af;font-size:12px;overflow-wrap:anywhere}
+#menuPanel .account-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid #35443e}
+#menuPanel .menu-actions{display:flex;gap:4px;padding:0;margin:0}
+#menuPanel .menu-action{width:36px;height:36px;padding:8px;margin:0;border-radius:10px}
+#menuPanel .menu-action svg{width:18px;height:18px}
+#menuPanel .lang-row{display:flex;align-items:center;gap:2px;padding:2px;border-radius:10px;background:#141c19;border:1px solid #3a4b43}
+#menuPanel .lang-btn{flex:none;padding:0;min-width:33px;height:30px;border:0;border-radius:7px;background:transparent;color:#c0d0c8;font-size:12px;line-height:1;font-weight:650}
+#menuPanel .lang-btn.active{background:#73e1ae;color:#10201a}
+@media(max-width:760px){
+  .app-navigation,.app-utilities{gap:6px}
+  .app-utilities{right:calc(12px + env(safe-area-inset-right,0px))}
+  #manualRecordContent .manual-grid,#manualWorkContent .manual-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px}
+  :is(#manualRecordContent,#manualWorkContent) .manual-grid>div{grid-column:1/-1}
+  :is(#manualRecordContent,#manualWorkContent) .manual-grid>.time-pair-field{grid-column:auto}
+  :is(#manualRecordContent,#manualWorkContent) input[type="time"]{padding-inline:6px;font-variant-numeric:tabular-nums}
+}
+@media(max-width:390px){
+  #menuBtn,.app-navigation .nav-manage,.app-utilities .install-action,.app-utilities .auto-launch{width:44px;height:44px;flex-basis:44px}
+  .app-navigation .brand-refresh{width:54px;height:44px;flex-basis:54px}
+  .app-navigation .brand-refresh img{width:50px}
+  #menuPanel{top:calc(var(--menu-top) + 52px)}
+}
+</style>
 </head>
 <body>
 
 <div id="authScreen" class="auth-screen show" lang="en">
   <div class="auth-card">
-    <div class="auth-brand"><img src="icons/et-mark-113.png" width="72" height="72" alt="ETimer"></div>
+    <div class="auth-brand"><img src="icons/etimer-115-brand.png" width="96" height="72" alt="ETimer"></div>
 
     <div id="authBootstrap" class="auth-bootstrap">
       <p id="authBootstrapMessage" role="status" aria-live="polite" data-i18n-en="authRestoring">Restoring your session…</p>
@@ -683,26 +726,30 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
     <div class="app-navigation">
       <button class="icon-btn menu" type="button" data-i18n-aria="menuLabel" aria-label="Меню" aria-controls="menuPanel" aria-expanded="false" id="menuBtn">☰</button>
       <button class="brand-refresh" type="button" id="logoRefreshBtn" data-i18n-aria="refreshPage" aria-label="ETimer — обновить записи">
-        <img src="etimer-mark.png" width="1463" height="1075" alt="" aria-hidden="true" draggable="false">
+        <img src="icons/etimer-115-brand.png" width="56" height="42" alt="" aria-hidden="true" draggable="false">
       </button>
+      <button class="nav-manage" id="modMenuBtn" type="button" data-i18n-aria="moderatorPanel" aria-label="Управление компанией"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V3h14v18M9 7h1m4 0h1M9 11h1m4 0h1M10 21v-6h4v6"/></svg></button>
+      <button class="nav-manage" id="departmentMenuBtn" type="button" aria-haspopup="dialog" aria-controls="departmentPanel" data-i18n-aria="deptManagement" aria-label="Управление отделом"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="5" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/></svg></button>
+      <button class="nav-manage" id="adminMenuBtn" type="button" data-i18n-aria="adminPanel" aria-label="Администрирование"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="#222c2d"/><circle cx="15" cy="17" r="3" fill="#222c2d"/></svg></button>
     </div>
-    <button id="autoCompBtn" class="auto-launch" type="button" hidden aria-haspopup="dialog" data-i18n-aria="autoComp" aria-label="Car compensation" title="Car compensation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10 2.1-5.1A2 2 0 0 1 8 3.8h8a2 2 0 0 1 1.9 1.1L20 10M4 10h16l1 2v5H3v-5l1-2Zm0 7v2.3m16-2.3v2.3M6 13.5h2m8 0h2"/></svg></button>
+    <div class="app-utilities">
+      <button class="install-action" id="installMenuBtn" type="button" data-i18n-aria="installApp" aria-label="Установить ETimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3M15 3v12m-4-4 4 4 4-4"/></svg></button>
+      <button id="autoCompBtn" class="auto-launch" type="button" hidden aria-haspopup="dialog" data-i18n-aria="autoComp" aria-label="Car compensation" title="Car compensation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10 2.1-5.1A2 2 0 0 1 8 3.8h8a2 2 0 0 1 1.9 1.1L20 10M4 10h16l1 2v5H3v-5l1-2Zm0 7v2.3m16-2.3v2.3M6 13.5h2m8 0h2"/></svg></button>
+    </div>
     <div class="menu-panel" id="menuPanel">
-      <div class="menu-actions">
-        <button class="menu-action menu-install" id="installMenuBtn" type="button" data-i18n-aria="installApp" aria-label="Установить ETimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3M15 3v12m-4-4 4 4 4-4"/></svg><span class="menu-tooltip" data-i18n="installApp">Установить ETimer</span></button>
-        <button class="menu-action password-menu-btn" id="changePasswordBtn" type="button" data-i18n-aria="changePassword" aria-label="Изменить пароль"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><span class="menu-tooltip" data-i18n="changePassword">Изменить пароль</span></button>
-        <button class="menu-action admin-menu-btn" id="adminMenuBtn" type="button" data-i18n-aria="adminPanel" aria-label="Администрирование"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="#222c2d"/><circle cx="15" cy="17" r="3" fill="#222c2d"/></svg><span class="menu-tooltip" data-i18n="adminPanel">Администрирование</span></button>
-        <button class="menu-action mod-menu-btn" id="modMenuBtn" type="button" data-i18n-aria="moderatorPanel" aria-label="Управление компанией"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V3h14v18M9 7h1m4 0h1M9 11h1m4 0h1M10 21v-6h4v6"/></svg><span class="menu-tooltip" data-i18n="moderatorPanel">Управление компанией</span></button>
-        <button class="menu-action" id="departmentMenuBtn" type="button" aria-haspopup="dialog" aria-controls="departmentPanel" data-i18n-aria="deptManagement" aria-label="Управление отделом"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="5" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/></svg><span class="menu-tooltip" data-i18n="deptManagement">Управление отделом</span></button>
-        <button class="menu-action logout-btn" id="logoutBtn" type="button" data-i18n-aria="signOutAction" aria-label="Выйти"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 7l5 5-5 5M9 12h11"/></svg><span class="menu-tooltip" data-i18n="signOutAction">Выйти</span></button>
-      </div>
-
-      <div class="menu-user" id="appUserName"></div><div class="menu-profile-tags" id="appUserTags"></div><div class="mod-company-badge" id="appUserCompany"></div>
-      <div class="menu-title" data-i18n="language">Язык</div>
-      <div class="lang-row">
-        <button class="lang-btn" data-lang="ru">RU</button>
-        <button class="lang-btn" data-lang="en">EN</button>
-        <button class="lang-btn" data-lang="et">EE</button>
+      <div class="menu-user" id="appUserName"></div>
+      <div class="menu-profile-tags" id="appUserTags"></div>
+      <div class="mod-company-badge" id="appUserCompany"></div>
+      <div class="account-controls">
+        <div class="lang-row" role="group" data-i18n-aria="language" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="ru" aria-label="Русский">RU</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-label="English">EN</button>
+          <button type="button" class="lang-btn" data-lang="et" aria-label="Eesti">EE</button>
+        </div>
+        <div class="menu-actions">
+          <button class="menu-action" id="changePasswordBtn" type="button" data-i18n-aria="changePassword" aria-label="Изменить пароль"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></button>
+          <button class="menu-action" id="logoutBtn" type="button" data-i18n-aria="signOutAction" aria-label="Выйти"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 7l5 5-5 5M9 12h11"/></svg></button>
+        </div>
       </div>
     </div>
   </header>
@@ -732,7 +779,7 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
     <div class="timer-main collapsible-panel is-collapsed" data-collapsible-panel data-collapse-key="session">
     <div class="session-heading worker-panel-heading">
       <div><h2 class="record-heading"><span class="heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span data-i18n="timerHeading">Таймер</span></h2></div>
-      <div class="timer-wall-clock"><span data-i18n="currentTime">Текущее время</span><time id="clock"></time></div>
+      <div class="timer-wall-clock"><span class="sr-only" data-i18n="currentTime">Текущее время</span><time id="clock"></time></div>
       <button class="collapse-toggle" type="button" data-collapse-toggle aria-controls="sessionContent" aria-expanded="false"><span class="collapse-icon" aria-hidden="true">+</span><span class="sr-only">Развернуть</span></button>
     </div>
     <div class="collapsible-content" id="sessionContent">
@@ -762,8 +809,8 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
             <select id="manualRecordStore" aria-describedby="manualStoreHint"></select>
             <span class="store-hint" id="manualStoreHint" data-i18n="chooseStore">Выберите магазин</span>
           </div></div>
-          <div><label for="manualRecordStart" data-i18n="manualStart">Начало</label><input id="manualRecordStart" type="time" step="1"></div>
-          <div><label for="manualRecordEnd" data-i18n="manualEnd">Окончание</label><input id="manualRecordEnd" type="time" step="1"></div>
+          <div class="time-pair-field"><label for="manualRecordStart" data-i18n="manualStart">Начало</label><input id="manualRecordStart" type="time" step="1"></div>
+          <div class="time-pair-field"><label for="manualRecordEnd" data-i18n="manualEnd">Окончание</label><input id="manualRecordEnd" type="time" step="1"></div>
           <div class="full"><button id="manualRecordSave" class="manual-save" type="button" data-i18n="timerManualSave">Сохранить запись</button></div>
         </div>
         </div>
@@ -778,8 +825,8 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
         <div class="manual-grid">
           <div><label for="manualWorkDate" data-i18n="manualWorkDate">Дата *</label><div class="manual-date-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18"/></svg><input id="manualWorkDate" type="date" required><div class="mobile-date-picker" data-date-input="manualWorkDate"><select class="mobile-date-day" aria-label="Day"></select><span class="mobile-date-dot">.</span><select class="mobile-date-month" aria-label="Month"></select><span class="mobile-date-dot">.</span><select class="mobile-date-year" aria-label="Year"></select></div></div></div>
           <div><label for="manualWorkType" data-i18n="manualWorkType">Тип работы *</label><div class="manual-date-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="15" rx="3"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 11q9 5 18 0m-9 1v3"/></svg><input id="manualWorkType" type="text" maxlength="200" data-i18n-placeholder="manualWorkTypePlaceholder" placeholder="Например: разгрузка" required></div></div>
-          <div><label for="manualWorkStart" data-i18n="manualStart">Начало</label><input id="manualWorkStart" type="time" step="1"></div>
-          <div><label for="manualWorkEnd" data-i18n="manualEnd">Окончание</label><input id="manualWorkEnd" type="time" step="1"></div>
+          <div class="time-pair-field"><label for="manualWorkStart" data-i18n="manualStart">Начало</label><input id="manualWorkStart" type="time" step="1"></div>
+          <div class="time-pair-field"><label for="manualWorkEnd" data-i18n="manualEnd">Окончание</label><input id="manualWorkEnd" type="time" step="1"></div>
           <div class="full"><label for="manualWorkQuantity" data-i18n="manualWorkQuantity">Количество</label><input id="manualWorkQuantity" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1000" data-i18n-placeholder="manualWorkQuantityPlaceholder" placeholder="Например: 24"></div>
           <div class="full"><button id="manualWorkSave" class="manual-save" type="button" data-i18n="manualWorkSave">Сохранить</button></div>
         </div>
@@ -790,9 +837,27 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
     </div>
   </section>
 
+  <section id="departmentTimeSection" class="card section">
+    <h2 class="section-title">
+      <button type="button" id="departmentTimeBtn" aria-expanded="false" aria-controls="departmentTimePanel">
+        <span class="heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v16h8M7 15v-4m4 1V7m4 1V4"/><circle cx="17" cy="16" r="5"/><path d="M17 13.5v2.8l1.8 1"/></svg></span><span data-i18n="departmentTimeTitle">Статистика</span>
+        <span class="stats-expand" aria-hidden="true"></span>
+      </button>
+    </h2>
+    <div id="departmentTimePanel" hidden>
+      <div class="stats-controls">
+        <span class="sr-only" id="departmentTimeMonthLabel" data-i18n="monthLabel">Месяц</span>
+        <div id="departmentTimeMonth" class="period-picker"></div>
+        <button type="button" id="departmentTimeRefresh" data-i18n-aria="refreshErrors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 0 1 15-5l3 3M21 3v5h-5M21 14a9 9 0 0 1-15 5l-3-3M3 21v-5h5"/></svg></button>
+      </div>
+      <p id="departmentTimeStatus" role="status"></p>
+      <div id="departmentTimeGroups"></div>
+    </div>
+  </section>
+
   <section class="card section" id="recentSection">
     <div class="section-head">
-      <h2 class="section-title record-heading"><span class="heading-icon" aria-hidden="true">☷</span><span data-i18n="recent">Последние записи</span> <span class="count">(<span id="recordsCount">0</span>)</span></h2>
+      <h2 class="section-title record-heading"><span class="heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h14M4 10h8M4 15h5"/><circle cx="16" cy="15" r="5"/><path d="M16 12.5V15l1.7 1"/></svg></span><span data-i18n="recent">Последние записи</span></h2>
       <div class="records-actions">
         <button class="records-btn pdf-section-btn recent-tool" aria-labelledby="pdfExportLabel" aria-haspopup="dialog" id="pdfExportBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M12 11v7m-3-3 3 3 3-3"/></svg><span class="recent-tool-label" id="pdfExportLabel">Выгрузка в PDF</span></button>
         <button class="records-btn" id="companyTemplatesBtn" type="button" aria-haspopup="dialog" data-i18n-aria="companyTemplates" aria-label="Бланки компании" title="Бланки компании"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M12 18v-7m-3 3 3-3 3 3"/></svg><span class="tpl-tooltip" aria-hidden="true" data-i18n="companyTemplates">Бланки компании</span></button>
@@ -842,23 +907,6 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
     <div id="history"></div>
   </section>
 
-  <section id="departmentTimeSection" class="card section">
-    <h2 class="section-title">
-      <button type="button" id="departmentTimeBtn" aria-expanded="false" aria-controls="departmentTimePanel">
-        <span class="heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v16h8M7 15v-4m4 1V7m4 1V4"/><circle cx="17" cy="16" r="5"/><path d="M17 13.5v2.8l1.8 1"/></svg></span><span data-i18n="departmentTimeTitle">Статистика</span>
-        <span class="stats-expand" aria-hidden="true"></span>
-      </button>
-    </h2>
-    <div id="departmentTimePanel" hidden>
-      <div class="stats-controls">
-        <span class="sr-only" id="departmentTimeMonthLabel" data-i18n="monthLabel">Месяц</span>
-        <div id="departmentTimeMonth" class="period-picker"></div>
-        <button type="button" id="departmentTimeRefresh" data-i18n-aria="refreshErrors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 0 1 15-5l3 3M21 3v5h-5M21 14a9 9 0 0 1-15 5l-3-3M3 21v-5h5"/></svg></button>
-      </div>
-      <p id="departmentTimeStatus" role="status"></p>
-      <div id="departmentTimeGroups"></div>
-    </div>
-  </section>
 
   <dialog id="headEntry" aria-labelledby="headEntryTitle" aria-describedby="headEntryWorker">
     <div class="admin-head"><h3 id="headEntryTitle"></h3><button type="button" id="headEntryClose" class="admin-close" data-i18n-aria="dismiss" aria-label="Закрыть">×</button></div>
@@ -1646,6 +1694,7 @@ function refreshMenuProfileTags(){
 }
 // Switch back on when the car-compensation form is ready.
 const recordLabels={
+  language:["Язык","Language","Keel"],
   departmentTimeTitle:["Статистика","Statistics","Statistika"],
   departmentTimeEmpty:["За этот месяц записей нет.","No entries this month.","Sellel kuul kirjeid pole."],
   departmentTimeUnknownWorker:["Имя недоступно","Name unavailable","Nimi pole saadaval"],
@@ -1701,7 +1750,12 @@ function applyLanguage(){
   document.querySelectorAll("[data-i18n]").forEach(el=>{el.innerHTML=t(el.dataset.i18n)});
   document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>el.placeholder=t(el.dataset.i18nPlaceholder));
   document.querySelectorAll("[data-i18n-aria]").forEach(el=>el.setAttribute("aria-label",t(el.dataset.i18nAria)));
-  document.querySelectorAll(".lang-btn").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
+  document.querySelectorAll(".lang-btn").forEach(b=>{
+    const active=b.dataset.lang===lang;
+    b.classList.toggle("active",active);
+    b.setAttribute("aria-pressed",String(active));
+  });
+  document.querySelectorAll(".nav-manage,.install-action,#menuPanel .menu-action").forEach(b=>{b.title=b.getAttribute("aria-label");});
   applyEnglishText();
   refreshTimerSync();
   refreshCollapseToggles();
@@ -1747,10 +1801,8 @@ function render(){
   // Workers see the latest saved records from Supabase, not the local timer cache.
   if(!selectedWorker){
     $("history").innerHTML=`<div class="empty">${t("chooseWorker")}</div>`;
-    $("recordsCount").textContent="0";
   } else if(!window._sheetRecentLoaded){
     $("history").innerHTML=`<div class="empty">${t("loadingRecords")}</div>`;
-    $("recordsCount").textContent="0";
   } else {
     // Keep the database-backed recent list untouched on regular timer renders.
   }
@@ -1840,7 +1892,6 @@ function historyRow(row,name){
 function renderWorkerHistory(){
   $("history").innerHTML=ownRecentRows.map(row=>historyRow(row,currentProfile.name)).join("") ||
     `<div class="empty">${escapeReportText(t("noRecords"))}</div>`;
-  $("recordsCount").textContent=String(ownRecentRows.length);
 }
 async function renderWorkerRecentFromSheet(isCurrent=recordsViewGuard()){
   if(currentProfile?.role!=="worker" || !isCurrent())return false;
@@ -2663,7 +2714,7 @@ function resetManualWorkAccountState(){
   moderatorWorkerEpoch++;moderatorMonthsToken++;moderatorMonthLoadToken++;moderatorMonthAbort?.abort();
   moderatorErrorsLoadToken++;moderatorRecentWorkersCache=[];moderatorRecentRecordsCache=[];moderatorErrorsCache=[];
   $("modRecentWorker").replaceChildren();$("errorsList").replaceChildren();$("history").replaceChildren();
-  $("recordsCount").textContent="0";$("modRecentMonthTotal").textContent="00:00:00";
+  $("modRecentMonthTotal").textContent="00:00:00";
   closeErrors();closeModeratorErrorEdit();closeModPanel();
   $("modWorkerList").replaceChildren();$("modWorkerPasswordInput").value="";
   $("adminOverlay").classList.remove("show");closeWorkerEdit();
@@ -3085,7 +3136,6 @@ function renderModeratorRecentList(){
   const message=!select.value?t("chooseWorker"):t("monthlyEmpty");
   $("history").innerHTML=rows.map(row=>historyRow(row,workerName)).join("") ||
     `<div class="empty">${escapeReportText(message)}</div>`;
-  $("recordsCount").textContent=String(rows.length);
   $("modRecentMonthTotal").textContent=fmt(rows.reduce((sum,row)=>sum+row.seconds,0));
   const status=$("modRecentStatus");
   if(status.classList.contains("ok"))status.textContent=tm("recordsLoaded",{count:rows.length});
@@ -3099,7 +3149,6 @@ function moderatorMonthBounds(month){
 
 function managerLoading(){
   moderatorRecentRecordsCache=[];
-  $("recordsCount").textContent="0";
   $("modRecentMonthTotal").textContent="—";
   $("modDateToggle").disabled=true;
   $("history").innerHTML=`<div class="empty">${escapeReportText(t("loadingRecords"))}</div>`;
@@ -3231,10 +3280,8 @@ async function initModeratorRecentView(){
   if(status){status.textContent="";status.className="mod-recent-status";}
   if(moderatorRecentWorkersCache.length){
     $("history").innerHTML=`<div class="empty">${escapeReportText(t("chooseWorker"))}</div>`;
-    $("recordsCount").textContent="0";
   }else{
     $("history").innerHTML=`<div class="empty">${escapeReportText(t("noWorkerRecords"))}</div>`;
-    $("recordsCount").textContent="0";
   }
 }
 
@@ -4833,7 +4880,6 @@ async function refreshVisibleRecords(onlyPanelChanges=false){
       $("modRecentStatus").className="mod-recent-status err";
       if(results.some(result=>result.status==="rejected")){
         $("history").innerHTML=`<div class="empty">${escapeReportText(t("recordsRefreshFailed"))}</div>`;
-        $("recordsCount").textContent="0";
       }
     }
     showRecordsRefreshStatus(failed?"recordsRefreshFailed":"recordsRefreshed",failed);
@@ -5039,6 +5085,7 @@ if ("serviceWorker" in navigator) {
     window.navigator.standalone===true ||
     document.referrer.includes("android-app://");
 
+  if(isStandalone && menuBtn)menuBtn.hidden=true;
   const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
   const isSafari=isIOS && /safari/i.test(navigator.userAgent) && !/crios|fxios|edgios|opios/i.test(navigator.userAgent);
 
