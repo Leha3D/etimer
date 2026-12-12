@@ -245,8 +245,7 @@ button.action .action-icon{font-size:23px;line-height:1}
 .auth-screen{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:20px;background:#071522}
 .auth-screen.show{display:flex}
 .auth-card{width:min(430px,100%);background:#0d1c29;border:1px solid #1c3549;border-radius:22px;padding:28px;box-shadow:0 24px 70px rgba(0,0,0,.45)}
-.auth-brand{text-align:center;font-size:30px;font-weight:800;letter-spacing:-1px}
-.auth-brand span{color:#36d399}
+.auth-brand img{display:block;margin:0 auto}
 .auth-subtitle{text-align:center;color:#9ab3cc;margin:8px 0 24px;font-size:14px}
 .auth-card label{display:block;color:#b8c8d6;font-size:13px;margin:14px 0 7px}
 .auth-card input{width:100%;box-sizing:border-box;background:#081522;color:#f2f5f7;border:1px solid #29465d;border-radius:12px;padding:13px 14px;font-size:16px;outline:none}
@@ -330,7 +329,7 @@ body{font-family:"Space Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",san
 .worker-profile-field{background:#182122;border-color:#48615f}.worker-profile-tag.role{background:#253031;border-color:#4c625f;color:#d3e7df}.worker-profile-tag.department{background:#19382c;border-color:#438368;color:#8ef0be}
 .timer-display{font-weight:700;letter-spacing:-2px}.time-box,.today-date{font-weight:600}.start{background:linear-gradient(135deg,#82eab7,#48c58d)}.finish{background:linear-gradient(135deg,#79535a,#593d43)}.manual-save,.open-sheet{background:#73e1ae;color:#10201a}.manual-save{border:0}.sync,.total-value{color:#73e1ae}.history-head{background:#263332;color:#b9d0c8}.history-row{background:#182122;border-color:#314542}
 .total-card{background:linear-gradient(145deg,#202829,#182021);border-color:#3b5150}.total-icon{color:#73e1ae}
-.auth-card,.install-card,.admin-modal,.mod-modal,.errors-modal,.error-edit-modal,.manual-modal,.password-modal{background:#1b2324!important;border-color:#48615f!important}.auth-brand span{color:#73e1ae}.auth-submit,.install-primary,.admin-save,.mod-save,.error-edit-save,.manual-modal-save,.password-save{background:#73e1ae!important;color:#10201a!important}.admin-form input,.admin-form select,.mod-form input,.mod-form select,.error-edit-form input,.error-edit-form select,.manual-modal input,.manual-modal textarea,.manual-modal select,.password-modal input{background:#151c1d!important;border-color:#48615f!important}.admin-form input:focus,.admin-form select:focus,.mod-form input:focus,.mod-form select:focus,.error-edit-form input:focus,.error-edit-form select:focus,.manual-modal input:focus,.manual-modal textarea:focus,.manual-modal select:focus,.password-modal input:focus{border-color:#73e1ae!important}
+.auth-card,.install-card,.admin-modal,.mod-modal,.errors-modal,.error-edit-modal,.manual-modal,.password-modal{background:#1b2324!important;border-color:#48615f!important}.auth-submit,.install-primary,.admin-save,.mod-save,.error-edit-save,.manual-modal-save,.password-save{background:#73e1ae!important;color:#10201a!important}.admin-form input,.admin-form select,.mod-form input,.mod-form select,.error-edit-form input,.error-edit-form select,.manual-modal input,.manual-modal textarea,.manual-modal select,.password-modal input{background:#151c1d!important;border-color:#48615f!important}.admin-form input:focus,.admin-form select:focus,.mod-form input:focus,.mod-form select:focus,.error-edit-form input:focus,.error-edit-form select:focus,.manual-modal input:focus,.manual-modal textarea:focus,.manual-modal select:focus,.password-modal input:focus{border-color:#73e1ae!important}
 
 /* V67: operational layout — visual hierarchy only; all existing form fields and IDs stay unchanged. */
 .controls{padding:0;background:transparent;border:0;box-shadow:none}
@@ -577,13 +576,13 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
 </style>
 
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/et-mark-113.png">
 <meta name="theme-color" content="#111416">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ETimer">
-<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="apple-touch-icon" href="icons/et-mark-113.png">
 
 <link rel="stylesheet" href="department-tools.css?v=1092">
 <link rel="stylesheet" href="worker-timer.css?v=1103">
@@ -593,7 +592,7 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
 
 <div id="authScreen" class="auth-screen show" lang="en">
   <div class="auth-card">
-    <div class="auth-brand">E<span>Timer</span></div>
+    <div class="auth-brand"><img src="icons/et-mark-113.png" width="72" height="72" alt="ETimer"></div>
     <div id="authSubtitle" class="auth-subtitle" hidden>Sign in to your account</div>
 
     <div id="authBootstrap" class="auth-bootstrap">
@@ -644,7 +643,7 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
         <img src="etimer-mark.png" width="1463" height="1075" alt="" aria-hidden="true" draggable="false">
       </button>
     </div>
-    <button id="autoCompBtn" class="auto-launch" type="button" hidden disabled aria-haspopup="dialog" data-i18n-aria="autoComp" aria-label="Car compensation" title="Car compensation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10 2.1-5.1A2 2 0 0 1 8 3.8h8a2 2 0 0 1 1.9 1.1L20 10M4 10h16l1 2v5H3v-5l1-2Zm0 7v2.3m16-2.3v2.3M6 13.5h2m8 0h2"/></svg></button>
+    <button id="autoCompBtn" class="auto-launch" type="button" hidden aria-haspopup="dialog" data-i18n-aria="autoComp" aria-label="Car compensation" title="Car compensation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10 2.1-5.1A2 2 0 0 1 8 3.8h8a2 2 0 0 1 1.9 1.1L20 10M4 10h16l1 2v5H3v-5l1-2Zm0 7v2.3m16-2.3v2.3M6 13.5h2m8 0h2"/></svg></button>
     <div class="menu-panel" id="menuPanel">
       <div class="menu-actions">
         <button class="menu-action menu-install" id="installMenuBtn" type="button" data-i18n-aria="installApp" aria-label="Установить ETimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3M15 3v12m-4-4 4 4 4-4"/></svg><span class="menu-tooltip" data-i18n="installApp">Установить ETimer</span></button>
@@ -1645,13 +1644,10 @@ function actionIcon(symbol,label,attrs,danger=false){
   const title=escapeReportText(t(label));
   return `<button type="button" class="team-action${danger?' danger':''}" ${attrs} aria-label="${title}" title="${title}">${uiSymbol(symbol)}</button>`;
 }
-const carCompensationPaused=true;
-$("autoCompBtn").disabled=carCompensationPaused;
 function applyLanguage(){
   document.documentElement.lang=lang;
   window.ETimerDepartmentTime?.localize();
   const carButton=$("autoCompBtn");
-  carButton.dataset.i18nAria=carCompensationPaused?"carCompPaused":"autoComp";
   carButton.title=t(carButton.dataset.i18nAria);
   $("cancelTimer").title=t("timerDiscard");
   $("reportBtn").title=t("reportError");
@@ -4816,25 +4812,25 @@ document.addEventListener("visibilitychange",()=>{
 let autoCompEpoch=0,autoCompFeature;
 window.ETimerResetAutoReport=()=>{
   autoCompEpoch++;autoCompFeature?.reset();
-  $("autoCompBtn").hidden=true;$("autoCompBtn").disabled=carCompensationPaused;
+  $("autoCompBtn").hidden=true;$("autoCompBtn").disabled=false;
 };
 $("autoCompBtn").onclick=async()=>{
   const btn=$("autoCompBtn"),epoch=autoCompEpoch,p=currentProfile;
   let formOpened=false;
   const sameSession=()=>epoch===autoCompEpoch && p && p===currentProfile && p.id===currentUser?.id && !p.archived_at && !$("authScreen").classList.contains("show");
   // Hiding the launcher cancels a pending open; an already-open report can be finished.
-  const active=()=>!carCompensationPaused && sameSession() && (formOpened || !btn.hidden);
+  const active=()=>sameSession() && (formOpened || !btn.hidden);
   if(!active() || btn.disabled)return;
   btn.disabled=true;$("menuPanel").classList.remove("show");$("menuBtn").setAttribute("aria-expanded","false");
   try{
-    const feature=await import("./auto-comp/ui.js?v=109");
+    const feature=await import("./auto-comp/ui.js?v=113");
     if(active()){
       autoCompFeature=feature;
-      await feature.open({readTemplate:()=>readCompanyTemplate(p.company_id,"car",true),templateLabel:companyTemplateLabel,lang,account:p.id,companyId:p.company_id,company:$("appUserCompany").textContent,name:p.name||"",active});
+      await feature.open({readTemplate:()=>p.company_id?readCompanyTemplate(p.company_id,"car",true):Promise.resolve({enabled:false,format:"pdf",bytes:null}),templateLabel:companyTemplateLabel,lang,account:p.id,companyId:p.company_id,company:$("appUserCompany").textContent,name:p.name||"",active});
       formOpened=true;
     }
   }catch{if(active())showRecordsRefreshStatus("autoCompLoad",true);}
-  finally{if(sameSession())btn.disabled=carCompensationPaused;}
+  finally{if(sameSession())btn.disabled=false;}
 };
 menuBtn.onclick=(e)=>{e.stopPropagation();menuPanel.classList.toggle("show")};
 new MutationObserver(()=>menuBtn.setAttribute("aria-expanded",String(menuPanel.classList.contains("show")))).observe(menuPanel,{attributes:true,attributeFilter:["class"]});
