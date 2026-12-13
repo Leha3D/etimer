@@ -622,6 +622,41 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
 <link rel="stylesheet" href="worker-timer.css?v=1103">
 <link rel="stylesheet" href="department-time.css?v=112">
 <style>
+.time-review{grid-column:1/-1;min-width:0;padding:10px 12px;border:1px solid #40574d;border-radius:10px;background:#1a2622;font-size:14px;line-height:1.45}
+.time-review[hidden],.time-review label[hidden],.time-review .time-overlap:empty{display:none}
+.time-review .time-summary{font-variant-numeric:tabular-nums;font-weight:650;color:#8ce4b5}
+.time-review .time-problem{color:#ffd39b}
+.time-review .time-overlap{margin-top:4px;color:#c1cec8}
+.time-review .time-overlap.time-problem{color:#ffd39b}
+.time-review label:not([hidden]){display:flex;align-items:center;gap:8px;margin:6px 0 0;color:#e0eae4;cursor:pointer;font-size:14px}
+.time-review label input[type="checkbox"]{appearance:auto;display:inline-block;flex:none;width:18px;height:18px;inline-size:18px!important;min-inline-size:18px!important;margin:0;padding:0;accent-color:#73e1ae}
+#departmentTimeSection .attention-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.attention-heading h2{flex:1;min-width:0;margin:0}
+body.department-head-mode .attention-heading h2{flex:0 1 auto}
+#attentionToggle,#attentionView button{border:1px solid #49635a;border-radius:10px;background:#202e29;color:#dbeae3;font:inherit;font-weight:600;cursor:pointer;padding:7px 12px}
+#attentionToggle{font-size:.85rem}
+#attentionToggle[aria-pressed=true],#attentionView .attention-review{background:#243e31;color:#9be9bd;border-color:#487457}
+#attentionToggle:focus-visible,#attentionView button:focus-visible{outline:2px solid #73e1ae;outline-offset:3px}
+#attentionToggle[hidden],#attentionView[hidden],#attentionRetry[hidden],#recentSection.attention-active :is(#moderatorRecentTools,.history-head,#history){display:none}
+body.department-head-mode #recentSection.attention-active #moderatorRecentTools{display:none!important}
+#attentionView .attention-toolbar,.attention-record-title,.attention-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.attention-toolbar{margin:8px 0 14px}.attention-toolbar strong{color:#cad9d2}
+#attentionRows h3{margin:20px 0 8px;font-size:1.04rem}
+.attention-group{margin:8px 0;padding:12px;background:#18211e;border:1px solid #3b5046;border-radius:12px}
+.attention-entries{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.attention-entries article{min-width:0;overflow-wrap:anywhere}
+.attention-actions{justify-content:flex-start;margin-top:8px;font-size:.86rem}
+.attention-duration{color:#78dfae;font-variant-numeric:tabular-nums}
+.attention-meta,#attentionFeedback{color:#b0c2b9;font-size:.88rem}
+.attention-reason{color:#ead09d;font-size:.88rem;margin:6px 0 0}
+#attentionFeedback:empty{display:none}
+@media(max-width:520px){#departmentTimeSection .attention-heading{gap:6px}#attentionToggle{padding:7px 9px;font-size:.8rem}#attentionView button{min-height:40px}}
+
+
+#lastExtraType:not([hidden]){display:inline-flex;align-items:center;gap:6px;max-width:100%;margin-top:5px;padding:3px 8px;min-height:28px;border:1px solid #405b4d;border-radius:8px;background:#1a2821;color:#a6e2bf;font:inherit;font-size:.81rem;cursor:pointer}
+#lastExtraType[hidden]{display:none}
+#lastExtraType .last-type-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#lastExtraType:focus-visible{outline:2px solid #73e1ae;outline-offset:2px}
 /* Main navigation and account menu */
 .app-navigation .nav-manage,.app-utilities .install-action{
   align-items:center;justify-content:center;flex:none;width:48px;height:48px;padding:0;
@@ -810,7 +845,12 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
             <span class="store-hint" id="manualStoreHint" data-i18n="chooseStore">Выберите магазин</span>
           </div></div>
           <div class="time-pair-field"><label for="manualRecordStart" data-i18n="manualStart">Начало</label><input id="manualRecordStart" type="time" step="1"></div>
-          <div class="time-pair-field"><label for="manualRecordEnd" data-i18n="manualEnd">Окончание</label><input id="manualRecordEnd" type="time" step="1"></div>
+          <div class="time-pair-field"><label for="manualRecordEnd" data-i18n="manualEnd">Окончание</label><input id="manualRecordEnd" aria-describedby="manualRecordSummary manualRecordOverlap" type="time" step="1"></div>
+        <div class="full time-review" id="manualRecordReview" hidden>
+          <div id="manualRecordSummary" class="time-summary" aria-live="polite"></div>
+          <label id="manualRecordNextLabel" hidden><input type="checkbox" id="manualRecordNext"><span data-i18n="timeNextDay">Окончание на следующий день</span></label>
+          <div id="manualRecordOverlap" class="time-overlap" role="status"></div>
+        </div>
           <div class="full"><button id="manualRecordSave" class="manual-save" type="button" data-i18n="timerManualSave">Сохранить запись</button></div>
         </div>
         </div>
@@ -824,9 +864,15 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
         <div class="collapsible-content" id="manualWorkContent">
         <div class="manual-grid">
           <div><label for="manualWorkDate" data-i18n="manualWorkDate">Дата *</label><div class="manual-date-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18"/></svg><input id="manualWorkDate" type="date" required><div class="mobile-date-picker" data-date-input="manualWorkDate"><select class="mobile-date-day" aria-label="Day"></select><span class="mobile-date-dot">.</span><select class="mobile-date-month" aria-label="Month"></select><span class="mobile-date-dot">.</span><select class="mobile-date-year" aria-label="Year"></select></div></div></div>
-          <div><label for="manualWorkType" data-i18n="manualWorkType">Тип работы *</label><div class="manual-date-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="15" rx="3"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 11q9 5 18 0m-9 1v3"/></svg><input id="manualWorkType" type="text" maxlength="200" data-i18n-placeholder="manualWorkTypePlaceholder" placeholder="Например: разгрузка" required></div></div>
+          <div><label for="manualWorkType" data-i18n="manualWorkType">Тип работы *</label><div class="manual-date-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="15" rx="3"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 11q9 5 18 0m-9 1v3"/></svg><input id="manualWorkType" type="text" maxlength="200" data-i18n-placeholder="manualWorkTypePlaceholder" placeholder="Например: разгрузка" required></div>
+            <button type="button" id="lastExtraType" hidden><span aria-hidden="true">↻</span><span class="last-type-name"></span></button></div>
           <div class="time-pair-field"><label for="manualWorkStart" data-i18n="manualStart">Начало</label><input id="manualWorkStart" type="time" step="1"></div>
-          <div class="time-pair-field"><label for="manualWorkEnd" data-i18n="manualEnd">Окончание</label><input id="manualWorkEnd" type="time" step="1"></div>
+          <div class="time-pair-field"><label for="manualWorkEnd" data-i18n="manualEnd">Окончание</label><input id="manualWorkEnd" aria-describedby="manualWorkSummary manualWorkOverlap" type="time" step="1"></div>
+        <div class="full time-review" id="manualWorkReview" hidden>
+          <div id="manualWorkSummary" class="time-summary" aria-live="polite"></div>
+          <label id="manualWorkNextLabel" hidden><input type="checkbox" id="manualWorkNext"><span data-i18n="timeNextDay">Окончание на следующий день</span></label>
+          <div id="manualWorkOverlap" class="time-overlap" role="status"></div>
+        </div>
           <div class="full"><label for="manualWorkQuantity" data-i18n="manualWorkQuantity">Количество</label><input id="manualWorkQuantity" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1000" data-i18n-placeholder="manualWorkQuantityPlaceholder" placeholder="Например: 24"></div>
           <div class="full"><button id="manualWorkSave" class="manual-save" type="button" data-i18n="manualWorkSave">Сохранить</button></div>
         </div>
@@ -838,12 +884,12 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
   </section>
 
   <section id="departmentTimeSection" class="card section">
-    <h2 class="section-title">
+    <div class="attention-heading"><h2 class="section-title">
       <button type="button" id="departmentTimeBtn" aria-expanded="false" aria-controls="departmentTimePanel">
         <span class="heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v16h8M7 15v-4m4 1V7m4 1V4"/><circle cx="17" cy="16" r="5"/><path d="M17 13.5v2.8l1.8 1"/></svg></span><span data-i18n="departmentTimeTitle">Статистика</span>
         <span class="stats-expand" aria-hidden="true"></span>
       </button>
-    </h2>
+    </h2><button type="button" id="attentionToggle" hidden aria-pressed="false" aria-controls="attentionView"></button></div>
     <div id="departmentTimePanel" hidden>
       <div class="stats-controls">
         <span class="sr-only" id="departmentTimeMonthLabel" data-i18n="monthLabel">Месяц</span>
@@ -905,6 +951,11 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
     </div>
     <div class="history-head"><div data-i18n="workerActivity">Работник / Занятие</div><div style="text-align:center" data-i18n="dateTime">Дата и время</div><div style="text-align:right" data-i18n="duration">Время</div></div>
     <div id="history"></div>
+    <div id="attentionView" hidden>
+      <div class="attention-toolbar"><strong id="attentionPeriod"></strong><button type="button" id="attentionReset"></button></div>
+      <p role="status" id="attentionFeedback"></p><button type="button" id="attentionRetry" hidden></button>
+      <div id="attentionRows"></div>
+    </div>
   </section>
 
 
@@ -923,7 +974,12 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
         <label id="headStoreField" class="full"><span data-i18n="storeLabel">Магазин</span><select id="headEntryStore"></select></label>
         <label id="headTypeField" class="full"><span data-i18n="manualWorkType">Тип работы *</span><input id="headEntryType" maxlength="200"></label>
         <label><span data-i18n="manualStart">Начало</span><input id="headEntryStart" type="time" step="1"></label>
-        <label><span data-i18n="manualEnd">Окончание</span><input id="headEntryEnd" type="time" step="1"></label>
+        <label><span data-i18n="manualEnd">Окончание</span><input id="headEntryEnd" aria-describedby="headEntrySummary headEntryOverlap" type="time" step="1"></label>
+        <div class="full time-review" id="headEntryReview" hidden>
+          <div id="headEntrySummary" class="time-summary" aria-live="polite"></div>
+          <label id="headEntryNextLabel" hidden><input type="checkbox" id="headEntryNext"><span data-i18n="timeNextDay">Окончание на следующий день</span></label>
+          <div id="headEntryOverlap" class="time-overlap" role="status"></div>
+        </div>
         <label id="headQuantityField" class="full"><span data-i18n="manualWorkQuantity">Количество</span><input id="headEntryQuantity" inputmode="numeric" pattern="[0-9]*" maxlength="1000"></label>
       </fieldset>
       <div id="headEntryStatus" class="mod-status" role="status" aria-live="polite"></div>
@@ -949,7 +1005,12 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
       <div class="manual-modal-grid">
         <div><label data-i18n="workerLabel">Работник</label><input id="manualEditWorker" readonly></div><div><label data-i18n="departmentField">Отдел</label><input id="manualEditDepartment" readonly></div>
         <div><label data-i18n="dateLabel">Дата</label><input id="manualEditDate" type="date"></div><div><label data-i18n="manualWorkType">Тип работы *</label><input id="manualEditType" maxlength="200"></div>
-        <div><label data-i18n="manualStart">Начало</label><input id="manualEditStart" type="time" step="1"></div><div><label data-i18n="manualEnd">Окончание</label><input id="manualEditEnd" type="time" step="1"></div>
+        <div><label data-i18n="manualStart">Начало</label><input id="manualEditStart" type="time" step="1"></div><div><label data-i18n="manualEnd">Окончание</label><input id="manualEditEnd" aria-describedby="manualEditSummary manualEditOverlap" type="time" step="1"></div>
+        <div class="full time-review" id="manualEditReview" hidden>
+          <div id="manualEditSummary" class="time-summary" aria-live="polite"></div>
+          <label id="manualEditNextLabel" hidden><input type="checkbox" id="manualEditNext"><span data-i18n="timeNextDay">Окончание на следующий день</span></label>
+          <div id="manualEditOverlap" class="time-overlap" role="status"></div>
+        </div>
         <div class="full"><label for="manualEditQuantity" data-i18n="manualWorkQuantity">Количество</label><input id="manualEditQuantity" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1000" data-i18n-placeholder="manualWorkQuantityPlaceholder" placeholder="Например: 24"><p id="manualEditLegacyQuantity" class="manual-modal-note" hidden data-i18n="manualQuantityLegacy">В старой записи есть текст. Замените его числом или очистите поле перед сохранением.</p></div>
       </div>
       <div class="manual-modal-actions"><button id="manualEditCancel" class="manual-modal-cancel" type="button" data-i18n="close">Отмена</button><button id="manualEditSave" class="manual-modal-save" type="button" data-i18n="save">Сохранить</button></div>
@@ -1404,8 +1465,13 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
           </div>
           <div>
             <label data-i18n="manualEnd">Конец</label>
-            <input id="errorEditEnd" type="time" step="1">
+            <input id="errorEditEnd" aria-describedby="errorEditSummary errorEditOverlap" type="time" step="1">
           </div>
+        <div class="full time-review" id="errorEditReview" hidden>
+          <div id="errorEditSummary" class="time-summary" aria-live="polite"></div>
+          <label id="errorEditNextLabel" hidden><input type="checkbox" id="errorEditNext"><span data-i18n="timeNextDay">Окончание на следующий день</span></label>
+          <div id="errorEditOverlap" class="time-overlap" role="status"></div>
+        </div>
           <div class="full">
             <div id="errorEditStatus" class="error-edit-status"></div>
           </div>
@@ -1670,6 +1736,7 @@ document.querySelectorAll("[data-collapse-toggle]").forEach(toggle=>toggle.addEv
   panel.classList.toggle("is-collapsed");
   saveCollapsedPanels();
   refreshCollapseToggles();
+  if(panel.dataset.collapseKey==="manual-work")void lastExtraType.load();
 }));
 restoreCollapsedPanels();
 refreshCollapseToggles();
@@ -1694,6 +1761,23 @@ function refreshMenuProfileTags(){
 }
 // Switch back on when the car-compensation form is ready.
 const recordLabels={
+  lastExtraTypeLabel:["Последний: {type}","Last: {type}","Viimane: {type}"],
+  attentionTitle:["Требует внимания","Needs attention","Vajab tähelepanu"],
+  attentionReset:["Сбросить","Reset","Lähtesta"],
+  attentionNone:["За этот месяц записей для проверки нет.","No entries to review this month.","Sel kuul pole kontrollimist vajavaid kirjeid."],
+  attentionReviewed:["Проверено","Reviewed","Kontrollitud"],
+  attentionContext:["Для сравнения","For comparison","Võrdluseks"],
+  attentionIntersection:["Пересечение","Overlap","Kattuvus"],
+  attentionBaseline:["Обычно {time} в этом магазине. Предыдущих записей: {n}.","Usually {time} at this store, based on {n} previous entries.","Tavaliselt selles kaupluses {time} ({n} varasema kirje põhjal)."],
+  attentionChanged:["Запись изменилась. Проверьте обновлённый список.","The entry changed. Check the updated list.","Kirje muutus. Vaata uuendatud loendit."],
+  timeEqual:["Начало и окончание совпадают. Измените время.","Start and end are the same. Change the time.","Algus ja lõpp kattuvad. Muuda kellaaega."],
+  timeNextDay:["Окончание на следующий день","Ends the next day","Lõpp järgmisel päeval"],
+  timeRepeated:["При повторе часа используется время после перевода стрелок назад.","The repeated time is taken after the clocks go back.","Korduva kellaaja puhul kasutatakse aega pärast kellakeeramist."],
+  timeAsSaved:["Ранее сохранённая длительность","Previously saved duration","Varem salvestatud kestus"],
+  timeOverlap:["Время пересекается с другой записью. Можно сохранить.","Overlaps another entry. You can still save.","Aeg kattub teise kirjega. Salvestamine on lubatud."],
+  timeOverlapContinue:["Время пересекается с другой записью. Сохранить?","This overlaps another entry. Save anyway?","Aeg kattub teise kirjega. Kas salvestada?"],
+  timeCheckUnavailable:["Не удалось проверить пересечения. Можно сохранить.","Could not check for overlaps. You can still save.","Kattuvust ei õnnestunud kontrollida. Salvestamine on lubatud."],
+  timeChecking:["Проверяем пересечения…","Checking for overlaps…","Kontrollime kattuvust…"],
   language:["Язык","Language","Keel"],
   departmentTimeTitle:["Статистика","Statistics","Statistika"],
   departmentTimeEmpty:["За этот месяц записей нет.","No entries this month.","Sellel kuul kirjeid pole."],
@@ -1739,6 +1823,8 @@ function actionIcon(symbol,label,attrs,danger=false){
 function applyLanguage(){
   document.documentElement.lang=lang;
   window.ETimerDepartmentTime?.localize();
+  window.ETimerAttention?.localize();
+  lastExtraType.render();
   const carButton=$("autoCompBtn");
   carButton.title=t(carButton.dataset.i18nAria);
   $("cancelTimer").title=t("timerDiscard");
@@ -1756,6 +1842,7 @@ function applyLanguage(){
     b.setAttribute("aria-pressed",String(active));
   });
   document.querySelectorAll(".nav-manage,.install-action,#menuPanel .menu-action").forEach(b=>{b.title=b.getAttribute("aria-label");});
+  Object.values(entryReviews).forEach(review=>review.render());
   applyEnglishText();
   refreshTimerSync();
   refreshCollapseToggles();
@@ -1960,17 +2047,19 @@ async function sendTimerRecord(payload,isCurrent){
 }
 
 async function syncRecordToSupabase(r){
-  if(!currentUser || !currentProfile?.id || currentProfile.role !== "worker") return {ok:false,skipped:true};
+  const profile=currentProfile,userId=currentUser?.id;
+  const isCurrent=()=>currentProfile===profile && currentUser?.id===userId;
+  if(!userId || profile?.id!==userId || profile.role!=="worker") return {ok:false,skipped:true};
 
   const times=workRecordTimes(r);
   const {work_date:workDate,start_time:startTime,end_time:endTime}=times;
-  const departmentId=currentProfile.department_id || null;
+  const departmentId=profile.department_id || null;
 
   let storeId=null;
   if(r.store){
     const {data,error}=await supabaseClient.from("stores")
       .select("id")
-      .eq("company_id",currentProfile.company_id)
+      .eq("company_id",profile.company_id)
       .eq("name",String(r.store).trim())
       .eq("active",true)
       .maybeSingle();
@@ -1979,11 +2068,12 @@ async function syncRecordToSupabase(r){
   }
 
   // Avoid a duplicate when the Google request timed out but the row was actually saved.
-  let existingQuery=supabaseClient.from("work_records").select("id").eq("user_id",currentUser.id).eq("company_id",currentProfile.company_id).eq("work_date",workDate).eq("start_time",startTime).eq("end_time",endTime).limit(1);
+  let existingQuery=supabaseClient.from("work_records").select("id").eq("user_id",userId).eq("company_id",profile.company_id).eq("work_date",workDate).eq("start_time",startTime).eq("end_time",endTime).limit(1);
   if(storeId) existingQuery=existingQuery.eq("store_id",storeId);
   else existingQuery=existingQuery.is("store_id",null);
   const {data:existing,error:existingError}=await existingQuery;
   if(existingError) throw existingError;
+  if(!isCurrent())return {ok:false,skipped:true};
   if(existing && existing.length) {
     if(currentProfile?.role === "worker") renderWorkerRecentFromSheet().catch(()=>{});
     refreshWorkerTimeTotals().catch(()=>{});
@@ -1991,18 +2081,51 @@ async function syncRecordToSupabase(r){
   }
 
   const {data,error}=await supabaseClient.from("work_records").insert({
-    user_id:currentUser.id,
-    company_id:currentProfile.company_id,
+    user_id:userId,
+    company_id:profile.company_id,
     department_id:departmentId,
     store_id:storeId,
     store_name:r.store ? String(r.store).trim() : null,
     ...times
   }).select("id").single();
   if(error) throw error;
+  if(!isCurrent())return {ok:true,id:data?.id};
   if(currentProfile?.role === "worker") renderWorkerRecentFromSheet().catch(()=>{});
   refreshWorkerTimeTotals().catch(()=>{});
   return {ok:true,id:data?.id || null};
 }
+
+const lastExtraType=(()=>{
+  const button=$("lastExtraType"),input=$("manualWorkType");
+  let owner=null,value="",version=0;
+  const allowed=p=>p?.role==="worker" && !!p.id && p.id===currentUser?.id && !!p.company_id && !p.archived_at && p.show_extra_panels!==false;
+  function render(){
+    button.hidden=!(owner===currentProfile && allowed(owner) && value);
+    const label=button.hidden?"":tm("lastExtraTypeLabel",{type:value});
+    button.querySelector(".last-type-name").textContent=label;
+    button.title=label;
+  }
+  function remember(profile,type){
+    ++version;owner=profile;value=String(type??"").trim();render();
+  }
+  async function load(){
+    const profile=currentProfile;
+    if(!allowed(profile) || $("manualWorkContent").closest("[data-collapsible-panel]").classList.contains("is-collapsed"))return;
+    if(owner!==profile)remember(profile,"");
+    const request=++version;
+    try{
+      const {data,error}=await supabaseClient.from("manual_work_records").select("work_type")
+        .eq("company_id",profile.company_id).eq("user_id",profile.id)
+        .order("created_at",{ascending:false,nullsFirst:false}).order("id",{ascending:false}).limit(1).maybeSingle();
+      if(!error && request===version && currentProfile===profile && allowed(profile))remember(profile,data?.work_type);
+    }catch{ /* Keep the last confirmed value when the lookup is unavailable. */ }
+  }
+  button.onclick=()=>{
+    if(button.hidden || owner!==currentProfile || !allowed(owner))return;
+    input.value=value;input.dispatchEvent(new Event("input",{bubbles:true}));input.focus();
+  };
+  return {load,remember,render,reset:()=>remember(null,"")};
+})();
 
 const manualStatusTimers=new Map();
 function setManualStatus(id, message, kind=""){
@@ -2031,14 +2154,9 @@ $("manualRecordSave").onclick=async()=>{
     setManualStatus("manualRecordStatus",t("manualRecordRequired"),"err");
     return;
   }
-  const startAt=manualDateTime(date,start), endAt=manualDateTime(date,end);
-  if(Number.isNaN(startAt.getTime())||Number.isNaN(endAt.getTime())){
-    setManualStatus("manualRecordStatus",t("manualRecordTimeInvalid"),"err");
-    return;
-  }
-  if(endAt<=startAt) endAt.setDate(endAt.getDate()+1);
-  const duration=Math.round((endAt-startAt)/1000);
-  if(duration<1){setManualStatus("manualRecordStatus",t("manualRecordTimeInvalid"),"err");return;}
+  const range=await entryReviews.manualRecord.accept();
+  if(!range || !isCurrent() || button.disabled)return;
+  const {startAt,endAt,seconds:duration}=range;
   button.disabled=true;setManualStatus("manualRecordStatus",t("manualSaving"));
   try{
     const result=await syncRecordToSupabase({
@@ -2048,6 +2166,7 @@ $("manualRecordSave").onclick=async()=>{
     if(!isCurrent())return;
     if(!result.ok) throw new Error(t("manualSaveFailed"));
     $("manualRecordStart").value="";$("manualRecordEnd").value="";
+    entryReviews.manualRecord.clear();entryReviews.manualWork.invalidate();
     resetSavedEntryDate("manualRecordDate",date);
     workerTimer.closeSavedManual();
     setManualStatus("manualRecordStatus",result.duplicate?t("manualRecordDuplicate"):t("manualRecordSaved"),"ok");
@@ -2096,6 +2215,7 @@ $("manualWorkSave").onclick=async()=>{
     setManualStatus("manualWorkStatus",t("manualWorkTimePair"),"err");
     return;
   }
+  if(!await entryReviews.manualWork.accept() || !isCurrent() || button.disabled)return;
   button.disabled=true;setManualStatus("manualWorkStatus",t("manualSaving"));
   try{
     const {error}=await supabaseClient.from("manual_work_records").insert({
@@ -2105,7 +2225,9 @@ $("manualWorkSave").onclick=async()=>{
     });
     if(!isCurrent())return;
     if(error) throw error;
+    lastExtraType.remember(profile,work_type);
     $("manualWorkType").value="";$("manualWorkStart").value="";$("manualWorkEnd").value="";$("manualWorkQuantity").value="";
+    entryReviews.manualWork.clear();entryReviews.manualRecord.invalidate();
     resetSavedEntryDate("manualWorkDate",work_date);
     setManualStatus("manualWorkStatus",t("manualWorkSaved"),"ok");
     void renderWorkerRecentFromSheet();
@@ -2422,6 +2544,7 @@ async function loadMyProfile(user,isCurrent=()=>currentUser?.id===user.id,{resto
   restoreUserLanguage(user.id,restoreLegacyLanguage);
   restoreCollapsedPanels();
   refreshCollapseToggles();
+  void lastExtraType.load();
   updateRecordActions();
   const userName=data.name || "Пользователь";
   const role=data.role || "worker";
@@ -2573,6 +2696,7 @@ $("passwordOverlay").addEventListener("click",event=>{
 let authLoadVersion=0,authLoadBusy=false,authListenerInstalled=false;
 function setAuthView(mode){
   window.ETimerDepartmentTime?.reset();
+  window.ETimerAttention?.reset();
   window.ETimerResetAutoReport?.();
   workerTimer.hideAccount(mode);
   const login=mode==="login",failed=mode==="error";
@@ -2695,7 +2819,10 @@ function recordDurationSeconds(r){
 }
 let manualReportTarget=null,manualEditTarget=null,manualEditErrorId=null,manualEditOpenVersion=0;
 function resetManualWorkAccountState(){
+  lastExtraType.reset();
+  Object.values(entryReviews).forEach(review=>review.clear());
   window.ETimerDepartmentTime?.reset();
+  window.ETimerAttention?.reset();
   if($("headEntry").open)$("headEntry").close();
   closeMonthlyRecords();ownRecentRows=null;ownRecentVersion++;
   window._sheetRecentLoaded=false;
@@ -2756,7 +2883,7 @@ async function sendManualReport(){
     if(error)throw error;$("manualReportStatus").className="manual-modal-status ok";$("manualReportStatus").textContent=t("reportSent");setTimeout(()=>{if(isCurrent())closeManualReport();},700);
   }catch(err){if(isCurrent()){$("manualReportStatus").className="manual-modal-status err";$("manualReportStatus").textContent="❌ "+String(err?.message||err);button.disabled=false;}}
 }
-function closeManualEdit(){ ++manualEditOpenVersion;$("manualEditOverlay").classList.remove("show");manualEditTarget=null;manualEditErrorId=null; }
+function closeManualEdit(){ entryReviews.manualEdit.clear();++manualEditOpenVersion;$("manualEditOverlay").classList.remove("show");manualEditTarget=null;manualEditErrorId=null; }
 async function openManualEdit(id,workerName="",errorId=null){
   if(!managesRecords())return;
   const profile=currentProfile,accountId=currentUser?.id,version=++manualEditOpenVersion;
@@ -2770,6 +2897,7 @@ async function openManualEdit(id,workerName="",errorId=null){
   $("manualEditSave").disabled=false;
   $("manualEditQuantity").setCustomValidity("");
   $("manualEditLegacyQuantity").hidden=isValidManualQuantity($("manualEditQuantity").value);
+  entryReviews.manualEdit.clear();entryReviews.manualEdit.render();
   $("manualEditDepartment").value=department;$("manualEditOverlay").classList.add("show");
 }
 async function saveManualEdit(){
@@ -2778,7 +2906,9 @@ async function saveManualEdit(){
   const row=manualEditTarget,date=$("manualEditDate").value,type=$("manualEditType").value.trim(),start=normalizeTimeForDb($("manualEditStart").value)||null,end=normalizeTimeForDb($("manualEditEnd").value)||null,notes=$("manualEditQuantity").value.trim()||null;
   if(!row||!date||!type||Boolean(start)!==Boolean(end)){ $("manualEditStatus").className="manual-modal-status err";$("manualEditStatus").textContent="❌ "+t("manualEditRequired");return; }
   if(!isValidManualQuantity($("manualEditQuantity").value)){ $("manualEditStatus").className="manual-modal-status err";$("manualEditStatus").textContent=t("manualQuantityInvalid");return; }
-  const button=$("manualEditSave");button.disabled=true;
+  const button=$("manualEditSave");
+  if(!await entryReviews.manualEdit.accept() || manualEditTarget!==row || currentUser?.id!==userId || button.disabled)return;
+  button.disabled=true;
   try{
     const {data,error}=isDepartmentHead()?await changeHeadRecord("manual",row.id,"edit",{date,type,start,end,quantity:notes},errorId):await supabaseClient.rpc("moderator_update_manual_work_record",{p_manual_work_record_id:row.id,p_work_date:date,p_work_type:type,p_start_time:start,p_end_time:end,p_quantity_or_notes:notes});
     if(error)throw error;if(data?.ok===false)throw new Error(data.error);
@@ -2952,6 +3082,7 @@ function filteredManagerEntries(){
   return moderatorRecentRecordsCache.filter(row=>row.kind===kind && (row.department_id??null)===department.id);
 }
 function openStatisticsEntries(worker,department,kind,month){
+  window.ETimerAttention?.close();
   if(!managesRecords() || !worker.id)return;
   const select=$("modRecentWorker");
   clearStatisticsFilter();
@@ -3165,6 +3296,7 @@ async function loadModeratorSelectedMonth(isCurrent=recordsViewGuard()){
   if(!isCurrent() || !managesRecords())return false;
   const workerId=$("modRecentWorker").value,month=$("modRecentMonth").value;
   if(!workerId || !month)return false;
+  if($("departmentTimePanel").hidden && !$("recentSection").classList.contains("attention-active"))void window.ETimerAttention?.load(month);
   const token=++moderatorMonthLoadToken;
   moderatorMonthAbort?.abort();
   const controller=new AbortController();
@@ -3256,6 +3388,7 @@ async function deleteModeratorWorkRecordById(id){
 }
 
 async function initModeratorRecentView(){
+  void window.ETimerAttention?.load();
   if(!managesRecords()) return;
   clearStatisticsFilter();
   moderatorWorkerEpoch++;moderatorMonthLoadToken++;moderatorMonthAbort?.abort();
@@ -3475,7 +3608,7 @@ async function findWorkRecordForError(item){
   if(!currentProfile?.company_id) throw new Error(t("companyMissing"));
   if(item.work_record_id){
     const {data,error}=await supabaseClient.from('work_records')
-      .select('id,user_id,company_id,department_id,store_id,store_name,work_date,start_time,end_time,duration_seconds,assembly_seconds,sheets_synced,sheets_sheet,sheets_row')
+      .select('id,user_id,company_id,department_id,store_id,store_name,work_date,start_time,end_time,duration_seconds,assembly_seconds,attention_revision,sheets_synced,sheets_sheet,sheets_row')
       .eq('id',item.work_record_id)
       .eq('company_id',currentProfile.company_id)
       .maybeSingle();
@@ -3512,7 +3645,7 @@ async function findWorkRecordForError(item){
   return {...data[0],worker_profile:workerProfile};
 }
 
-async function loadEditableStores(selectedName){
+async function loadEditableStores(selectedName,editing){
   const select=$("errorEditStore");
   select.innerHTML=`<option value="">${escapeReportText(t("noStore"))}</option>`;
   if(!currentProfile?.company_id) return;
@@ -3522,11 +3655,13 @@ async function loadEditableStores(selectedName){
     .eq('active',true)
     .order('name');
   if(error) throw error;
+  if(moderatorErrorEditing!==editing)return;
   (data||[]).forEach(s=>{
     const o=document.createElement('option');
     o.value=s.name; o.textContent=s.name;
     select.appendChild(o);
   });
+  if(selectedName && !Array.from(select.options).some(option=>option.value===selectedName))select.add(new Option(selectedName,selectedName));
   select.value=selectedName||'';
 }
 
@@ -3543,6 +3678,7 @@ async function getDepartmentNameForErrorRecord(record,item){
 }
 
 function closeModeratorErrorEdit(){
+  entryReviews.errorEdit.clear();
   $("errorEditOverlay").classList.remove('show');
   $("errorEditOverlay").setAttribute('aria-hidden','true');
   moderatorErrorEditing=null;
@@ -3564,13 +3700,17 @@ async function openModeratorErrorEdit(row,direct=null){
   try{
     const record=await findWorkRecordForError(item);
     if(moderatorErrorEditing!==item)return;
-    moderatorErrorEditing={item,record};
+    const editing={item,record};moderatorErrorEditing=editing;
     $("errorEditWorker").value=item.worker||'';
-    $("errorEditDepartment").value=await getDepartmentNameForErrorRecord(record,item);
+    const department=await getDepartmentNameForErrorRecord(record,item);
+    if(moderatorErrorEditing!==editing)return;
+    $("errorEditDepartment").value=department;
     $("errorEditDate").value=record.work_date||errorDateToISO(item.date);
     $("errorEditStart").value=dbTimeToInput(record.start_time);
     $("errorEditEnd").value=dbTimeToInput(record.end_time);
-    await loadEditableStores(record.store_name||item.store||'');
+    entryReviews.errorEdit.clear();entryReviews.errorEdit.render();
+    await loadEditableStores(record.store_name||item.store||'',editing);
+    if(moderatorErrorEditing!==editing)return;
     $("errorEditSub").textContent=[localizedErrorReason(item.reason),item.comment].filter(Boolean).join(' · ');
     $("errorEditStatus").textContent='';
     $("errorEditSave").disabled=false;
@@ -3596,13 +3736,15 @@ async function saveModeratorErrorEdit(){
     $("errorEditStatus").textContent='❌ '+t("recordEditRequired");
     return;
   }
-  if(end<=start){
+  if(!isDepartmentHead() && end<=start){
     $("errorEditStatus").className='error-edit-status err';
     $("errorEditStatus").textContent='❌ '+t("recordEndAfterStart");
     return;
   }
 
-  const duration=(()=>{
+  const checked=isDepartmentHead()?await entryReviews.errorEdit.accept():null;
+  if(isDepartmentHead() && (!checked || moderatorErrorEditing!==editing || $("errorEditSave").disabled))return;
+  const duration=checked?.seconds??(()=>{
     const a=start.split(':').map(Number),b=end.split(':').map(Number);
     return (b[0]*3600+b[1]*60+b[2])-(a[0]*3600+a[1]*60+a[2]);
   })();
@@ -3614,7 +3756,7 @@ async function saveModeratorErrorEdit(){
 
   try{
     const {data:confirmation,error}=isDepartmentHead()
-      ? await changeHeadRecord("timer",rec.id,"edit",{date,start,end,store},editing.item.id||null)
+      ? await changeHeadRecord("timer",rec.id,"edit",{date,start,end,store,overnight:!!checked?.overnight,zone:Intl.DateTimeFormat().resolvedOptions().timeZone,revision:rec.attention_revision},editing.item.id||null)
       : await supabaseClient.from('work_records').update({
       work_date:date,
       start_time:start,
@@ -4456,7 +4598,9 @@ async function changeOwnEntry(draft,action,values={}){
   if(data!==row.id)throw Error("unconfirmed_entry");
 }
 async function refreshAfterOwnEntry(draft,message){
+  if(draft.view() && draft.kind==="manual")void lastExtraType.load();
   if(!draft.view())return;
+  entryReviews.manualWork.invalidate();entryReviews.manualRecord.invalidate();
   const tasks=[renderWorkerRecentFromSheet(draft.view),refreshWorkerTimeTotals(draft.view)];
   if($("monthlyOverlay").classList.contains("show"))tasks.push(reloadMonthlyRecords());
   const results=await Promise.allSettled(tasks);
@@ -4534,6 +4678,7 @@ async function openEntryForm(draft, switching=false){
   $("headEntryClose").disabled=$("headEntryCancel").disabled=false;
   $("headEntrySave").disabled=timer;
   $("headEntryStore").replaceChildren(new Option(t("chooseStore"),""));
+  entryReviews.headEntry.clear();entryReviews.headEntry.render();
   if(!switching)dialog.showModal();
   if(!timer)return;
   try{
@@ -4570,6 +4715,7 @@ $("headEntryForm").onsubmit=async event=>{
   if(!timer && !type){status.textContent=t("manualWorkRequired");return;}
   if(!timer && Boolean(start)!==Boolean(end)){status.textContent=t("manualWorkTimePair");return;}
   if(!timer && !isValidManualQuantity(quantity)){status.textContent=t("manualQuantityInvalid");return;}
+  if(!await entryReviews.headEntry.accept() || draft!==headEntryDraft || !draft.view() || !dialog.open || draft.saving)return;
   draft.saving=true;button.disabled=true;$("headEntryFields").disabled=true;$("headKinds").inert=true;
   $("headEntryClose").disabled=$("headEntryCancel").disabled=true;
   status.className="mod-status";status.textContent=t("manualSaving");
@@ -4616,7 +4762,7 @@ $("headKinds").onclick=e=>{
 };
 $("headEntryClose").onclick=$("headEntryCancel").onclick=()=>{if(!headEntryDraft?.saving)$("headEntry").close();};
 $("headEntry").addEventListener("cancel",e=>{if(headEntryDraft?.saving)e.preventDefault();});
-$("headEntry").addEventListener("close",()=>{if(!$("headEntry").open)headEntryDraft=null;});
+$("headEntry").addEventListener("close",()=>{if(!$("headEntry").open){headEntryDraft=null;entryReviews.headEntry.clear();}});
 function setModTab(tab){
   $("modWorkersSection").classList.toggle("show",tab==="workers");
   $("modStoresSection").classList.toggle("show",tab==="stores");
@@ -4844,7 +4990,7 @@ async function refreshVisibleRecords(onlyPanelChanges=false){
   const profile=currentProfile;
   if(profile.role!=="worker" && !managesRecords(profile)) return;
   if(managesRecords(profile) && !$("modRecentWorker").value){
-    if(!$("departmentTimePanel").hidden){await window.ETimerDepartmentTime?.refresh();return;}
+    if(isDepartmentHead() || !$("departmentTimePanel").hidden){await window.ETimerDepartmentTime?.refresh();return;}
     showRecordsRefreshStatus("chooseWorker");
     return;
   }
@@ -4867,6 +5013,7 @@ async function refreshVisibleRecords(onlyPanelChanges=false){
       }
       Object.assign(profile,data);
       applyWorkerPanels();render();
+      if(!onlyPanelChanges || recordPanelsChanged)void lastExtraType.load();
       if(onlyPanelChanges && !recordPanelsChanged)return;
     }
     const results=await Promise.allSettled(profile.role==="worker" ? [
@@ -4926,6 +5073,160 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&menuPanel.classList
 document.addEventListener("click",()=>menuPanel.classList.remove("show"));
 menuPanel.addEventListener("click",e=>e.stopPropagation());
 document.querySelectorAll(".lang-btn").forEach(btn=>btn.onclick=()=>{selectUserLanguage(btn.dataset.lang);menuPanel.classList.remove("show")});
+// Use civil days for overlap checks. Timer records also store elapsed seconds.
+const daySeconds=86400;
+function manualTimeRange(date,start,end,kind){
+  if(!date || !start || !end)return null;
+  const a=parseTimeToSeconds(start),b=parseTimeToSeconds(end);
+  if(a===b)return {error:"timeEqual"};
+  const day=Date.parse(date+"T00:00:00Z")/1000;
+  if(!Number.isFinite(day)||a==null||b==null)return {error:"manualRecordTimeInvalid"};
+  const overnight=b<a;
+  const endDay=overnight?isoDay(day+daySeconds):date;
+  const from=day+a,to=day+b+(overnight?daySeconds:0);
+  if(kind==="manual")return {from,to,overnight,seconds:to-from};
+
+  let repeated=false;
+  function localInstant(d,clock,seconds){
+    const instant=manualDateTime(d,clock);
+    if(localDateISO(instant)!==d || instant.getHours()*3600+instant.getMinutes()*60+instant.getSeconds()!==seconds)return null;
+    // PostgreSQL uses the later occurrence when the autumn clock change repeats an hour.
+    const tomorrow=new Date(instant);tomorrow.setDate(tomorrow.getDate()+1);
+    const shift=tomorrow.getTimezoneOffset()-instant.getTimezoneOffset();
+    if(shift>0){
+      const later=new Date(instant.getTime()+shift*60000);
+      if(localDateISO(later)===d && later.getHours()===instant.getHours() && later.getMinutes()===instant.getMinutes()){
+        repeated=true;return later;
+      }
+    }
+    return instant;
+  }
+  const startAt=localInstant(date,start,a),endAt=localInstant(endDay,end,b);
+  if(!startAt || !endAt || endAt<=startAt)return {error:"manualRecordTimeInvalid"};
+  return {from,to,startAt,endAt,overnight,repeated,seconds:(endAt-startAt)/1000};
+}
+function isoDay(seconds){return new Date(seconds*1000).toISOString().slice(0,10);}
+function overlappingEntry(rows,range,original,kind){
+  return rows.some(row=>{
+    if(original && row.kind===kind && row.id===original.id)return false;
+    const a=parseTimeToSeconds(dbTimeToInput(row.start_time)),b=parseTimeToSeconds(dbTimeToInput(row.end_time));
+    if(a==null || b==null)return false;
+    const from=Date.parse(row.work_date+"T00:00:00Z")/1000+a;
+    const saved=row.duration_seconds??row.assembly_seconds;
+    const days=row.kind==="timer" && saved!=null
+      ?Math.max(b<a?1:0,Math.round((Number(saved)-(b-a))/daySeconds))
+      :(b<a?1:0);
+    const to=from+(b-a)+days*daySeconds;
+    return to>from && from<range.to && to>range.from;
+  });
+}
+async function readTimeNeighbours(company,worker,date,signal){
+  const day=Date.parse(date+"T00:00:00Z")/1000;
+  const days=[isoDay(day-daySeconds),date,isoDay(day+daySeconds)];
+  function read(kind,older=false){
+    const timer=kind==="timer",fields="id,work_date,start_time,end_time"+(timer?",duration_seconds,assembly_seconds":"");
+    return allAccountRows(()=>{
+      let q=supabaseClient.from(timer?"work_records":"manual_work_records").select(fields)
+        .eq("company_id",company).eq("user_id",worker);
+      // A timer left running for several days can start outside the three-day window.
+      q=older?q.lt("work_date",days[0]).or("duration_seconds.gte.86400,assembly_seconds.gte.86400"):q.in("work_date",days);
+      return q.order("id").abortSignal(signal);
+    }).then(rows=>rows.map(row=>({...row,kind})));
+  }
+  const parts=await Promise.all([read("manual"),read("timer"),read("timer",true)]);
+  return parts.flat();
+}
+
+function createTimeReview(prefix,context){
+  const field=suffix=>$(prefix+suffix);
+  const review=field("Review"),summary=field("Summary"),note=field("Overlap"),next=field("Next");
+  let signature="",cache=null,submitting=false;
+
+  function clear(){
+    cache?.controller.abort();cache=null;signature="";
+    next.checked=false;review.hidden=true;note.textContent="";summary.textContent="";
+    field("End").removeAttribute("aria-invalid");
+  }
+  function render(){
+    const scope=context(),date=field("Date").value,start=field("Start").value,end=field("End").value;
+    if(!scope?.worker || !currentUser || currentProfile?.id!==currentUser.id || !date || !start || !end){clear();return null;}
+    const {worker,kind,original}=scope,profile=currentProfile;
+    const key=[profile.id,profile.company_id,worker,kind,original?.id,date,start,end].join("|");
+    const unchanged=original?.work_date===date && dbTimeToInput(original.start_time)===dbTimeToInput(start) && dbTimeToInput(original.end_time)===dbTimeToInput(end);
+    if(signature!==key){
+      signature=key;
+      next.checked=unchanged;
+    }
+    const range=manualTimeRange(date,start,end,kind);
+    review.hidden=false;
+    field("NextLabel").hidden=!range.overnight;
+    field("End").setAttribute("aria-invalid",String(!!range.error));
+    if(range.error){
+      summary.textContent=t(range.error);summary.classList.add("time-problem");note.textContent="";
+      return {range};
+    }
+    if(kind==="timer" && unchanged && (original.duration_seconds??original.assembly_seconds)!=null){
+      const saved=original.duration_seconds??original.assembly_seconds;
+      range.legacy=saved!==range.seconds;range.seconds=saved;
+    }
+    summary.classList.remove("time-problem");
+    summary.textContent=t("monthlyDuration")+" · "+formatSecondsDuration(range.seconds);
+    if(range.legacy || range.repeated)summary.textContent+=" · "+t(range.legacy?"timeAsSaved":"timeRepeated");
+    const cacheKey=[profile.company_id,worker,date].join("|");
+    if(cache?.key!==cacheKey || cache.profile!==profile || Date.now()>cache.expires){
+      cache?.controller.abort();
+      const entry={key:cacheKey,profile,controller:new AbortController(),expires:Infinity,pending:true};
+      cache=entry;
+      const timeout=setTimeout(()=>entry.controller.abort(),4000);
+      entry.promise=readTimeNeighbours(profile.company_id,worker,date,entry.controller.signal)
+        .then(rows=>{entry.rows=rows;}).catch(()=>{entry.failed=true;}).finally(()=>{
+          clearTimeout(timeout);entry.pending=false;entry.expires=Date.now()+(entry.failed?5000:30000);
+          if(cache===entry)render();
+        });
+    }
+    const overlap=!!cache.rows && overlappingEntry(cache.rows,range,original,kind);
+    note.textContent=cache.pending?t("timeChecking"):cache.failed?t("timeCheckUnavailable"):overlap?t("timeOverlap"):"";
+    note.classList.toggle("time-problem",overlap||!!cache.failed);
+    return {range,overlap};
+  }
+
+  async function accept(){
+    if(submitting)return null;
+    let state=render();
+    if(!state)return !field("Start").value && !field("End").value?{empty:true}:null;
+    if(state.range.error){field("End").focus();return null;}
+    if(state.range.overnight && !next.checked){next.focus();return null;}
+    if(cache.pending){
+      const request=cache,submitted=signature;
+      submitting=true;
+      try{await request.promise;}finally{submitting=false;}
+      if(request!==cache || submitted!==signature)return null;
+      state=render();
+      if(!state || state.range.error || state.range.overnight && !next.checked)return null;
+      // A fast click can precede the warning. Give the worker a choice before writing.
+      if(state.overlap && !window.confirm(t("timeOverlapContinue")))return null;
+    }
+    return state.range;
+  }
+  for(const name of ["Date","Start","End"]){
+    for(const event of ["input","change"])field(name).addEventListener(event,render);
+  }
+  next.addEventListener("change",render);
+  function invalidate(){
+    if(cache){cache.expires=0;render();}
+  }
+  return {render,accept,clear,invalidate};
+}
+const workerTimeScope=kind=>currentProfile?.role==="worker"?{worker:currentProfile.id,kind}:null;
+const entryReviews={
+  manualRecord:createTimeReview("manualRecord",()=>workerTimeScope("timer")),
+  manualWork:createTimeReview("manualWork",()=>workerTimeScope("manual")),
+  headEntry:createTimeReview("headEntry",()=>headEntryDraft?.view() && {worker:headEntryDraft.worker.id,kind:headEntryDraft.kind,original:headEntryDraft.original}),
+  errorEdit:createTimeReview("errorEdit",()=>isDepartmentHead() && moderatorErrorEditing?.record && {worker:moderatorErrorEditing.record.user_id,kind:"timer",original:moderatorErrorEditing.record}),
+  manualEdit:createTimeReview("manualEdit",()=>manualEditTarget && {worker:manualEditTarget.user_id,kind:"manual",original:manualEditTarget})
+};
+
+
 applyLanguage();
 initAuth();
 
@@ -5137,6 +5438,7 @@ if ("serviceWorker" in navigator) {
 <script src="pdf-export.js?v=108"></script>
 <script src="pdf-assets-inline.js?v=80"></script>
 <script src="pdf-export-ui.js?v=112"></script>
-<script src="department-time.js?v=112"></script>
+<script src="timer-attention.js?v=117"></script>
+<script src="department-time.js?v=117"></script>
 </body>
 </html>

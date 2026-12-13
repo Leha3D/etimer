@@ -178,6 +178,7 @@
     request?.abort();
     const profile = currentProfile, period = month;
     if (panel.hidden || !permitted(profile)) { reset(); return false; }
+    void window.ETimerAttention?.load(period);
     const controller = new AbortController();
     request = controller;
     const role = profile.role, company = profile.company_id;
@@ -222,13 +223,17 @@
 
   toggle.onclick = () => {
     if (!permitted(currentProfile) || !panel.hidden) { reset(); return; }
-    month = ($('modRecentWorker').value && $('modRecentMonth').value) || localDateISO().slice(0, 7);
+    month = window.ETimerAttention?.period() || ($('modRecentWorker').value && $('modRecentMonth').value) || localDateISO().slice(0, 7);
     picker.set(month, lang);
     panel.hidden = false;
     toggle.setAttribute('aria-expanded', 'true');
     load();
   };
-  refreshButton.onclick = load;
-  window.ETimerDepartmentTime = {reset, localize, refresh: () => panel.hidden || load()};
+  function refresh(){
+    void window.ETimerAttention?.load(panel.hidden?null:month,true);
+    return panel.hidden || load();
+  }
+  refreshButton.onclick = refresh;
+  window.ETimerDepartmentTime = {reset, localize, refresh};
   localize();
 })();
