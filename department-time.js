@@ -1,8 +1,10 @@
-/* Monthly department totals for the Recent entries management toolbar. */
+/* Statistics and recent entries share a panel and keep independent filters. */
 (() => {
   'use strict';
   const panel = $('departmentTimePanel');
-  const toggle = $('departmentTimeBtn');
+  const tabs = [$('statisticsTab'), $('recentTab')];
+  const container = $('managerBlock');
+  const recent = $('recentSection');
   const status = $('departmentTimeStatus');
   const groups = $('departmentTimeGroups');
   const refreshButton = $('departmentTimeRefresh');
@@ -35,31 +37,32 @@
   const workerName = worker => worker.name || t('departmentTimeUnknownWorker');
   const departmentName = dept => dept.id == null ? t('noDepartment') : dept.name || t('departmentTimeUnknownDept');
 
-  function copyButton(people, feedback) {
+  function copyButton(label, success, getText, state) {
     const button = element('button', null, 'stats-copy');
     button.type = 'button';
-    button.title = t('copyHours');
+    button.title = t(label);
     button.setAttribute('aria-label', button.title);
     button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="stats-copy-sheets"><path d="M15 6V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h2"/><rect x="8.5" y="7" width="11" height="14" rx="1.5"/></g><path class="stats-copy-check" d="m4.5 12 5 5L20 6.5"/></svg>';
-    let attempt = 0, resetTimer;
+    const feedback = state.feedback;
     button.onclick = async () => {
       if (!permitted(currentProfile) || panel.hidden) return;
-      const currentAttempt = ++attempt;
-      clearTimeout(resetTimer);
-      button.classList.remove('is-copied');
-      const text = people.map(worker => workerName(worker).replace(/[\n\r\t]+/g, ' ') + '\t' + workerTotal(worker)).join('\n');
+      const currentAttempt = ++state.attempt;
+      clearTimeout(state.resetTimer);
+      state.button?.classList.remove('is-copied');
+      state.button = button;
+      const text = getText();
       feedback.replaceChildren();
       try {
         await navigator.clipboard.writeText(text);
-        if (currentAttempt !== attempt || !button.isConnected) return;
+        if (currentAttempt !== state.attempt || !button.isConnected) return;
         button.classList.add('is-copied');
-        feedback.textContent = t('copiedHours');
-        resetTimer = setTimeout(() => {
+        feedback.textContent = t(success);
+        state.resetTimer = setTimeout(() => {
           button.classList.remove('is-copied');
           feedback.replaceChildren();
         }, 1000);
       } catch {
-        if (currentAttempt !== attempt || !button.isConnected) return;
+        if (currentAttempt !== state.attempt || !button.isConnected) return;
         const field = element('textarea');
         field.readOnly = true;
         field.value = text;
@@ -69,6 +72,33 @@
       }
     };
     return button;
+  }
+
+  // Keep the two ranges in the same worker order, including empty cells.
+  function clipboardRows(people, dept, range) {
+    const cell = value => String(value).replace(/[\n\r\t]+/g, ' ');
+    const rows = [];
+    if (range === 'department') {
+      rows.push([departmentName(dept), month],
+        [t('workerLabel'), t('recordsTotal'), t('timerHeading'), t('manualWorkTitle'), t('entryPieces')]);
+    }
+    for (const worker of people) {
+      const row = [];
+      if (range !== 'sources') row.push(workerName(worker), workerTotal(worker));
+      if (range !== 'names') {
+        row.push(worker.sources.has('timer') ? fmt(worker.timer) : '',
+          worker.manual ? fmt(worker.manual) : '',
+          worker.sources.has('manual') ? worker.pieces : '');
+      }
+      rows.push(row);
+    }
+    return rows.map(row => row.map(cell).join('\t')).join('\n');
+  }
+
+  function pair(...cells) {
+    const group = element('div', null, 'stats-pair');
+    group.append(...cells);
+    return group;
   }
 
   function sourceTime(worker, dept, kind) {
@@ -106,18 +136,25 @@
       const feedback = element('div', '', 'stats-feedback');
       feedback.setAttribute('role', 'status');
       feedback.setAttribute('aria-atomic', 'true');
-      title.append(element('h3', departmentName(dept)), feedback);
+      const state = {feedback, attempt: 0};
+      const copy = (range, label, success) =>
+        copyButton(label, success, () => clipboardRows(people, dept, range), state);
+      title.append(element('h3', departmentName(dept)), feedback,
+        copy('department', 'copyDepartment', 'copiedDepartment'));
       const table = element('div', null, 'stats-table');
       const columns = element('div', null, 'stats-columns');
-      columns.append(element('span', t('workerLabel')), element('span', t('recordsTotal')),
-        copyButton(people, feedback),
-        element('span', t('timerHeading'), 'stats-source-heading'), element('span', t('manualWorkTitle'), 'stats-source-heading'));
+      columns.append(
+        pair(element('span', t('workerLabel')), element('span', t('recordsTotal')),
+          copy('names', 'copyHours', 'copiedHours')),
+        pair(element('span', t('timerHeading')), element('span', t('extraTabLabel')),
+          copy('sources', 'copySources', 'copiedSources')));
       table.append(columns);
       for (const worker of people) {
         const row = element('div', null, 'stats-worker');
-        row.append(element('span', workerName(worker), 'stats-worker-name'),
-          element('strong', workerTotal(worker), 'stats-worker-total'),
-          sourceTime(worker, dept, 'timer'), sourceTime(worker, dept, 'manual'));
+        row.append(
+          pair(element('span', workerName(worker), 'stats-worker-name'),
+            element('strong', workerTotal(worker), 'stats-worker-total')),
+          pair(sourceTime(worker, dept, 'timer'), sourceTime(worker, dept, 'manual')));
         table.append(row);
       }
       section.append(title, table);
@@ -189,11 +226,11 @@
     return result;
   }
 
-  async function load() {
+  async function load(force = false) {
     request?.abort();
     const profile = currentProfile, period = month;
     if (panel.hidden || !permitted(profile)) { reset(); return false; }
-    void window.ETimerAttention?.load(period);
+    void window.ETimerAttention?.load(period, force);
     const controller = new AbortController();
     request = controller;
     const role = profile.role, company = profile.company_id;
@@ -225,7 +262,9 @@
     statusKey = '';
     picker.close();
     panel.hidden = true;
-    toggle.setAttribute('aria-expanded', 'false');
+    delete container.dataset.view;
+    recent.removeAttribute('role');
+    recent.removeAttribute('aria-labelledby');
     render();
   }
 
@@ -236,19 +275,41 @@
     render();
   }
 
-  toggle.onclick = () => {
-    if (!permitted(currentProfile) || !panel.hidden) { reset(); return; }
-    month = window.ETimerAttention?.period() || ($('modRecentWorker').value && $('modRecentMonth').value) || localDateISO().slice(0, 7);
+  function show(tab) {
+    if (!permitted(currentProfile)) return;
+    picker.close();
+    closeModeratorCalendar();
+    for (const item of tabs) {
+      item.setAttribute('aria-selected', String(item === tab));
+      item.tabIndex = item === tab ? 0 : -1;
+    }
+    container.dataset.view = tab === tabs[0] ? 'stats' : 'recent';
+  }
+  for (const tab of tabs) {
+    tab.onclick = () => show(tab);
+    tab.onkeydown = event => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      const next = event.key === 'Home' ? tabs[0] : event.key === 'End' ? tabs[1] : tabs.find(item => item !== tab);
+      show(next);
+      next.focus();
+    };
+  }
+  function mount() {
+    if (!permitted(currentProfile) || !panel.hidden) return;
+    month = localDateISO().slice(0, 7);
     picker.set(month, lang);
     panel.hidden = false;
-    toggle.setAttribute('aria-expanded', 'true');
-    load();
-  };
-  function refresh(){
-    void window.ETimerAttention?.load(panel.hidden?null:month,true);
-    return panel.hidden || load();
+    recent.setAttribute('role', 'tabpanel');
+    recent.setAttribute('aria-labelledby', tabs[1].id);
+    show(tabs[0]);
+    void load();
+  }
+  function refresh() {
+    return panel.hidden || load(true);
   }
   refreshButton.onclick = refresh;
-  window.ETimerDepartmentTime = {reset, localize, refresh};
+  window.ETimerDepartmentTime = {reset, localize, refresh, mount, showRecent: () => show(tabs[1])};
   localize();
+  mount();
 })();

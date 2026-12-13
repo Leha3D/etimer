@@ -1,11 +1,11 @@
-/* Department heads review saved timer entries for the Statistics month. */
+/* Managers review saved timer entries in their scope for the Statistics month. */
 (() => {
   'use strict';
-  const badge=$('attentionToggle'), recent=$('recentSection'), view=$('attentionView');
+  const badge=$('attentionToggle'), stats=$('departmentTimeSection'), view=$('attentionView');
   const list=$('attentionRows'), feedback=$('attentionFeedback'), resetButton=$('attentionReset');
   let owner, period='', rows=null, request, failed=false, active=false, notice='';
   const pending=new Set();
-  const permitted=()=>isDepartmentHead() && currentUser?.id===currentProfile?.id && !!currentProfile?.company_id && !currentProfile.archived_at;
+  const permitted=()=>managesRecords() && currentUser?.id===currentProfile?.id && !!currentProfile?.company_id && !currentProfile.archived_at;
   const text=(tag,value,cls)=>{const n=document.createElement(tag);n.textContent=value;if(cls)n.className=cls;return n;};
 
   function time(seconds){
@@ -85,7 +85,7 @@
     badge.title=label+' · '+(failed?t('loadFailed'):t('attentionTitle'));
     if(!active)return;
     $('attentionPeriod').textContent=t('attentionTitle')+' · '+label;
-    resetButton.textContent=t('attentionReset');
+    resetButton.title=t('attentionReset');
     feedback.textContent=notice?t(notice):failed?t('loadFailed'):!rows?t('loadingRecords'):!rows.length?t('attentionNone'):'';
     $('attentionRetry').hidden=!failed;
     $('attentionRetry').textContent=t('refreshErrors');
@@ -98,7 +98,7 @@
     for(const person of [...people.values()].sort((a,b)=>a.name.localeCompare(b.name,lang)))list.append(workerGroups(person));
   }
   function close(focus=false){
-    active=false;recent.classList.remove('attention-active');view.hidden=true;list.replaceChildren();
+    active=false;stats.classList.remove('attention-active');view.hidden=true;list.replaceChildren();
     badge.setAttribute('aria-pressed','false');
     if(focus && !badge.hidden)badge.focus({preventScroll:true});
   }
@@ -143,13 +143,12 @@
   badge.onclick=()=>{
     if(!permitted())return;
     if(active){close(true);return;}
-    closeModeratorCalendar();active=true;notice='';recent.classList.add('attention-active');view.hidden=false;
+    active=true;notice='';stats.classList.add('attention-active');view.hidden=false;
     render();if(failed || !period)void load(period,true);
-    recent.scrollIntoView({block:'start'});resetButton.focus({preventScroll:true});
+    resetButton.focus({preventScroll:true});
   };
   resetButton.onclick=()=>close(true);
   $('attentionRetry').onclick=()=>load(period,true);
   window.ETimerAttention={load,reset,close,localize:render,period:()=>period};
-  if(permitted())void load();
 })();
 

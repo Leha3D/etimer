@@ -404,7 +404,6 @@ button.action .action-label{font-size:17px;font-weight:700;line-height:1}
 .records-btn:hover{border-color:#73e1ae;background:#283433;color:#f2faf6}.records-btn:focus-visible{outline:3px solid #73e1ae55;outline-offset:2px}
 
 /* Worker report: Graphite & Mint, including input and status states. */
-#reportBtn[hidden]{display:none!important}
 .section-head{flex-wrap:wrap}.records-actions{min-width:0;max-width:100%}
 #reportModal{background:#080d0ee6;backdrop-filter:blur(8px)}
 #reportModal .modal{max-height:calc(100dvh - 40px);overflow-y:auto;background:#1b2324;border-color:#48615f;color:#f3f7f5}
@@ -620,7 +619,7 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
 
 <link rel="stylesheet" href="department-tools.css?v=1092">
 <link rel="stylesheet" href="worker-timer.css?v=1103">
-<link rel="stylesheet" href="department-time.css?v=1181">
+<link rel="stylesheet" href="department-time.css?v=119">
 <style>
 .time-review{grid-column:1/-1;min-width:0;padding:10px 12px;border:1px solid #40574d;border-radius:10px;background:#1a2622;font-size:14px;line-height:1.45}
 .time-review[hidden],.time-review label[hidden],.time-review .time-overlap:empty{display:none}
@@ -630,14 +629,11 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
 .time-review .time-overlap.time-problem{color:#ffd39b}
 .time-review label:not([hidden]){display:flex;align-items:center;gap:8px;margin:6px 0 0;color:#e0eae4;cursor:pointer;font-size:14px}
 .time-review label input[type="checkbox"]{appearance:auto;display:inline-block;flex:none;width:18px;height:18px;inline-size:18px!important;min-inline-size:18px!important;margin:0;padding:0;accent-color:#73e1ae}
-#departmentTimeSection .attention-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.attention-heading h2{min-width:0;margin:0}
 #attentionToggle,#attentionView button{border:1px solid #49635a;border-radius:10px;background:#202e29;color:#dbeae3;font:inherit;font-weight:600;cursor:pointer;padding:7px 12px}
 #attentionToggle{font-size:.85rem}
 #attentionToggle[aria-pressed=true],#attentionView .attention-review{background:#243e31;color:#9be9bd;border-color:#487457}
 #attentionToggle:focus-visible,#attentionView button:focus-visible{outline:2px solid #73e1ae;outline-offset:3px}
-#attentionToggle[hidden],#attentionView[hidden],#attentionRetry[hidden],#recentSection.attention-active :is(#moderatorRecentTools,.history-head,#history){display:none}
-body.department-head-mode #recentSection.attention-active #moderatorRecentTools{display:none!important}
+#attentionToggle[hidden],#attentionView[hidden],#attentionRetry[hidden],#departmentTimeSection.attention-active :is(#departmentTimeGroups,#departmentTimeStatus){display:none}
 #attentionView .attention-toolbar,.attention-record-title,.attention-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .attention-toolbar{margin:8px 0 14px}.attention-toolbar strong{color:#cad9d2}
 #attentionRows h3{margin:20px 0 8px;font-size:1.04rem}
@@ -649,24 +645,43 @@ body.department-head-mode #recentSection.attention-active #moderatorRecentTools{
 .attention-meta,#attentionFeedback{color:#b0c2b9;font-size:.88rem}
 .attention-reason{color:#ead09d;font-size:.88rem;margin:6px 0 0}
 #attentionFeedback:empty{display:none}
-@media(max-width:520px){#departmentTimeSection .attention-heading{gap:6px}#attentionToggle{padding:7px 9px;font-size:.8rem}#attentionView button{min-height:40px}}
+@media(max-width:520px){#attentionToggle{padding:7px 9px;font-size:.8rem}#attentionView button{min-height:40px}}
 
 
-#workFormTabs, #tabElapsed[hidden] { display: none; }
+#managerTabs, #workFormTabs, #tabElapsed[hidden] { display: none; }
+body.moderator-mode #managerTabs, #workerControls.has-tabs #workFormTabs:not([hidden]) {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px;
+  margin: 0 0 10px; padding: 4px; background: #17201f; border: 1px solid #40544e; border-radius: 14px;
+}
+:is(#workFormTabs,#managerTabs) button {
+  display: flex; flex-wrap: wrap; align-content: center; align-items: center; justify-content: center;
+  gap: 1px 6px; min-width: 0; min-height: 48px; padding: 4px 6px;
+  font: inherit; font-size: .92rem; font-weight: 650; color: #c5d6cd;
+  background: transparent; border: 0; border-radius: 10px; cursor: pointer;
+}
+:is(#workFormTabs,#managerTabs) button[aria-selected="true"] { color: #12241d; background: #73e1ae; }
+:is(#workFormTabs,#managerTabs) button:focus-visible { outline: 2px solid #a6f2d0; outline-offset: 2px; }
+:is(#workFormTabs,#managerTabs) svg { flex: none; width: 17px; height: 17px; }
+#managerTabs button { flex-wrap: nowrap; gap: 7px; }
+#managerTabs button span { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 430px) {
+  #managerTabs button { font-size: .82rem; gap: 4px; padding-inline: 3px; }
+  #recentSection .record-heading { font-size: clamp(1.24rem, 6.1vw, 1.5rem); }
+}
 @media (max-width: 760px) {
-  #workFormTabs:not([hidden]) {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px;
-    margin: 0 0 10px; padding: 4px; background: #17201f; border: 1px solid #40544e; border-radius: 14px;
+  #workerControls.has-tabs {
+    padding: 11px; background: #1b2425; border: 1px solid #405653;
+    border-radius: 18px; box-shadow: 0 8px 26px #0003;
   }
-  #workFormTabs button {
-    display: flex; flex-wrap: wrap; align-content: center; align-items: center; justify-content: center;
-    gap: 1px 6px; min-width: 0; min-height: 48px; padding: 4px 6px;
-    font: inherit; font-size: .92rem; font-weight: 650; color: #c5d6cd;
-    background: transparent; border: 0; border-radius: 10px; cursor: pointer;
+  #workerControls.has-tabs[data-work-form] .timer-layout .collapsible-panel {
+    border: 0; background: transparent; box-shadow: none; padding: 6px !important;
   }
-  #workFormTabs button[aria-selected="true"] { color: #12241d; background: #73e1ae; }
-  #workFormTabs button:focus-visible { outline: 2px solid #a6f2d0; outline-offset: 2px; }
-  #workFormTabs svg { flex: none; width: 17px; height: 17px; }
+  #workerControls.has-tabs .session-heading > :first-child,
+  #workerControls.has-tabs .timer-addition .worker-panel-heading { display: none; }
+  #workerControls.has-tabs .session-heading { min-height: 0; margin: 0; }
+  #workerControls.has-tabs .timer-wall-clock { margin: 0 auto; }
+  #workerControls.has-tabs #clock { color: #b7c9c2; font-size: .9rem; }
+  #workerControls.has-tabs #manualWorkContent { padding-top: 2px; }
   #tabElapsed {
     display: flex; flex-basis: 100%; align-items: center; justify-content: center; gap: 5px;
     color: #84e7b6; font-size: .75rem; line-height: 1.1; font-variant-numeric: tabular-nums;
@@ -684,8 +699,26 @@ body.department-head-mode #recentSection.attention-active #moderatorRecentTools{
 #lastExtraType[hidden]{display:none}
 #lastExtraType .last-type-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 #lastExtraType:focus-visible{outline:2px solid #73e1ae;outline-offset:2px}
+#finishStoreDialog {
+  width: min(440px,calc(100% - 24px)); max-height: 88dvh; overflow: auto;
+  padding: clamp(16px,4vw,25px); color: #edf6f1; color-scheme: dark;
+  background: #1c2523; border: 1px solid #486058; border-radius: 18px;
+}
+#finishStoreDialog::backdrop { background: #080e0cba; }
+#finishStoreTitle { margin: 0 0 12px; }
+#finishStoreNote { color: #c1d3c9; line-height: 1.4; }
+#finishStoreSelect {
+  width: 100%; height: 46px; background: #17201d; border: 1px solid #496157;
+  color: inherit; border-radius: 10px; padding: 0 10px; font: inherit;
+}
+#finishStoreStatus:empty { display: none; }
+#finishStoreDialog .recovery-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+#finishStoreConfirm:disabled { opacity: .48; }
 /* Main navigation and account menu */
-.app-navigation .nav-manage,.app-utilities .install-action{
+#installMenuBtn[hidden] { display: none !important; }
+.app-navigation :is(#companyTemplatesBtn,#pdfExportBtn) { position: relative; margin: 0; padding: 0; }
+@media (max-width: 345px) { .top .app-navigation { gap: 4px; } }
+.app-navigation .nav-manage{
   align-items:center;justify-content:center;flex:none;width:48px;height:48px;padding:0;
   border:1px solid #48615f;border-radius:14px;background:#1a2223;color:#83dfb0;
   box-shadow:0 6px 20px #0005;cursor:pointer
@@ -694,11 +727,9 @@ body.department-head-mode #recentSection.attention-active #moderatorRecentTools{
 .app-navigation .nav-manage.show,body.department-head-mode #departmentMenuBtn{display:inline-flex}
 .app-utilities{position:fixed;z-index:902;top:var(--menu-top);right:var(--menu-left);display:flex;align-items:center;gap:8px}
 .app-utilities .auto-launch{position:static}
-.app-utilities .install-action{display:inline-flex}
-.app-utilities .install-action[hidden]{display:none}
-.nav-manage svg,.install-action svg{width:23px;height:23px}
-.nav-manage:is(:hover,:focus-visible),.install-action:is(:hover,:focus-visible){border-color:#73e1ae;background:#25342e}
-:is(.nav-manage,.install-action):focus-visible,#menuPanel button:focus-visible{outline:2px solid #73e1ae;outline-offset:2px}
+.nav-manage svg{width:23px;height:23px}
+.nav-manage:is(:hover,:focus-visible){border-color:#73e1ae;background:#25342e}
+.nav-manage:focus-visible,#menuPanel button:focus-visible{outline:2px solid #73e1ae;outline-offset:2px}
 #menuPanel{width:272px;padding:14px;border:1px solid #435851;border-radius:17px;background:#1a2223;color:#edf5f1;text-align:left}
 #menuPanel .menu-user{font:650 17px/1.3 system-ui,sans-serif;color:#f0f7f3;overflow-wrap:anywhere}
 #menuPanel .menu-profile-tags{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:6px 0}
@@ -721,7 +752,7 @@ body.department-head-mode #recentSection.attention-active #moderatorRecentTools{
   :is(#manualRecordContent,#manualWorkContent) input[type="time"]{padding-inline:6px;font-variant-numeric:tabular-nums}
 }
 @media(max-width:390px){
-  #menuBtn,.app-navigation .nav-manage,.app-utilities .install-action,.app-utilities .auto-launch{width:44px;height:44px;flex-basis:44px}
+  #menuBtn,.app-navigation .nav-manage,.app-utilities .auto-launch{width:44px;height:44px;flex-basis:44px}
   .app-navigation .brand-refresh{width:54px;height:44px;flex-basis:54px}
   .app-navigation .brand-refresh img{width:50px}
   #menuPanel{top:calc(var(--menu-top) + 52px)}
@@ -787,15 +818,16 @@ body.department-head-mode #recentSection.attention-active #moderatorRecentTools{
   <header class="top">
     <div class="app-navigation">
       <button class="icon-btn menu" type="button" data-i18n-aria="menuLabel" aria-label="Меню" aria-controls="menuPanel" aria-expanded="false" id="menuBtn">☰</button>
-      <button class="brand-refresh" type="button" id="logoRefreshBtn" data-i18n-aria="refreshPage" aria-label="ETimer — обновить записи">
+      <button class="brand-refresh" type="button" id="logoRefreshBtn" data-i18n-aria="refreshPage" aria-label="ETimer — обновить страницу">
         <img src="icons/etimer-115-brand.png" width="56" height="42" alt="" aria-hidden="true" draggable="false">
       </button>
       <button class="nav-manage" id="modMenuBtn" type="button" data-i18n-aria="moderatorPanel" aria-label="Управление компанией"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V3h14v18M9 7h1m4 0h1M9 11h1m4 0h1M10 21v-6h4v6"/></svg></button>
       <button class="nav-manage" id="departmentMenuBtn" type="button" aria-haspopup="dialog" aria-controls="departmentPanel" data-i18n-aria="deptManagement" aria-label="Управление отделом"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="5" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/></svg></button>
       <button class="nav-manage" id="adminMenuBtn" type="button" data-i18n-aria="adminPanel" aria-label="Администрирование"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="#222c2d"/><circle cx="15" cy="17" r="3" fill="#222c2d"/></svg></button>
+      <button class="nav-manage" id="companyTemplatesBtn" type="button" aria-haspopup="dialog" data-i18n-aria="companyTemplates" aria-label="Бланки компании" title="Бланки компании"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M12 18v-7m-3 3 3-3 3 3"/></svg><span class="tpl-tooltip" aria-hidden="true" data-i18n="companyTemplates">Бланки компании</span></button>
+      <button class="nav-manage pdf-section-btn recent-tool" aria-labelledby="pdfExportLabel" aria-haspopup="dialog" id="pdfExportBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M12 11v7m-3-3 3 3 3-3"/></svg><span class="recent-tool-label" id="pdfExportLabel">Выгрузка в PDF</span></button>
     </div>
     <div class="app-utilities">
-      <button class="install-action" id="installMenuBtn" type="button" data-i18n-aria="installApp" aria-label="Установить ETimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3M15 3v12m-4-4 4 4 4-4"/></svg></button>
       <button id="autoCompBtn" class="auto-launch" type="button" hidden aria-haspopup="dialog" data-i18n-aria="autoComp" aria-label="Car compensation" title="Car compensation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10 2.1-5.1A2 2 0 0 1 8 3.8h8a2 2 0 0 1 1.9 1.1L20 10M4 10h16l1 2v5H3v-5l1-2Zm0 7v2.3m16-2.3v2.3M6 13.5h2m8 0h2"/></svg></button>
     </div>
     <div class="menu-panel" id="menuPanel">
@@ -809,6 +841,7 @@ body.department-head-mode #recentSection.attention-active #moderatorRecentTools{
           <button type="button" class="lang-btn" data-lang="et" aria-label="Eesti">EE</button>
         </div>
         <div class="menu-actions">
+          <button class="menu-action" id="installMenuBtn" type="button" data-i18n-aria="installApp" aria-label="Установить ETimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3M15 3v12m-4-4 4 4 4-4"/></svg></button>
           <button class="menu-action" id="changePasswordBtn" type="button" data-i18n-aria="changePassword" aria-label="Изменить пароль"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></button>
           <button class="menu-action" id="logoutBtn" type="button" data-i18n-aria="signOutAction" aria-label="Выйти"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 7l5 5-5 5M9 12h11"/></svg></button>
         </div>
@@ -822,6 +855,16 @@ body.department-head-mode #recentSection.attention-active #moderatorRecentTools{
     <div class="recovery-actions">
       <button type="button" class="timer-primary" id="keepTimer" data-i18n="timerContinue" autofocus>Продолжить отсчёт</button>
       <button type="button" class="timer-danger" id="confirmDiscardTimer" data-i18n="timerDiscard">Отменить таймер</button>
+    </div>
+  </dialog>
+  <dialog id="finishStoreDialog" aria-labelledby="finishStoreTitle">
+    <h3 id="finishStoreTitle" data-i18n="chooseStore">Выберите магазин</h3>
+    <p id="finishStoreNote" data-i18n="finishStoreNote"></p>
+    <select id="finishStoreSelect" aria-labelledby="finishStoreTitle"></select>
+    <p id="finishStoreStatus" role="status"></p>
+    <div class="recovery-actions">
+      <button type="button" class="timer-secondary" id="finishStoreBack" data-i18n="finishStoreBack">Назад</button>
+      <button type="button" class="timer-primary" id="finishStoreConfirm" data-i18n="finish" disabled>Закончить</button>
     </div>
   </dialog>
   <dialog id="timerRecovery" aria-labelledby="timerRecoveryTitle">
@@ -918,20 +961,32 @@ body.department-head-mode #recentSection.attention-active #moderatorRecentTools{
     </div>
   </section>
 
-  <section id="departmentTimeSection" class="card section">
-    <div class="stats-header"><div class="attention-heading"><h2 class="section-title record-heading" id="departmentStatsTitle">
-        <span class="heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v16h8M7 15v-4m4 1V7m4 1V4"/><circle cx="17" cy="16" r="5"/><path d="M17 13.5v2.8l1.8 1"/></svg></span><span data-i18n="departmentTimeTitle">Статистика</span>
-    </h2><button type="button" id="attentionToggle" hidden aria-pressed="false" aria-controls="attentionView"></button></div>
-      <button type="button" class="stats-expand" id="departmentTimeBtn" aria-expanded="false" aria-controls="departmentTimePanel" aria-labelledby="departmentStatsTitle"></button>
+  <div id="managerBlock" class="card section">
+    <div id="managerTabs" role="tablist" data-i18n-aria="managerViews">
+      <button type="button" id="statisticsTab" role="tab" aria-controls="departmentTimeSection" aria-selected="true">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M3 4v16h8M7 15v-4m4 1V7m4 1V4"/><circle cx="17" cy="16" r="5"/><path d="M17 13.5v2.8l1.8 1"/></svg>
+        <span data-i18n="departmentTimeTitle">Статистика</span>
+      </button>
+      <button type="button" id="recentTab" role="tab" aria-controls="recentSection" aria-selected="false" tabindex="-1">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h14M4 10h8M4 15h5"/><circle cx="16" cy="15" r="5"/><path d="M16 12.5V15l1.7 1"/></svg>
+        <span data-i18n="recent">Последние записи</span>
+      </button>
     </div>
+  <section id="departmentTimeSection" role="tabpanel" aria-labelledby="statisticsTab">
     <div id="departmentTimePanel" hidden>
       <div class="stats-controls">
         <span class="sr-only" id="departmentTimeMonthLabel" data-i18n="monthLabel">Месяц</span>
         <div id="departmentTimeMonth" class="period-picker"></div>
         <button type="button" id="departmentTimeRefresh" data-i18n-aria="refreshErrors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 0 1 15-5l3 3M21 3v5h-5M21 14a9 9 0 0 1-15 5l-3-3M3 21v-5h5"/></svg></button>
+        <button type="button" id="attentionToggle" hidden aria-pressed="false" aria-controls="attentionView"></button>
       </div>
       <p id="departmentTimeStatus" role="status"></p>
       <div id="departmentTimeGroups"></div>
+      <div id="attentionView" hidden>
+        <div class="attention-toolbar"><strong id="attentionPeriod"></strong><button type="button" id="attentionReset" data-i18n-aria="attentionReset">×</button></div>
+        <p role="status" id="attentionFeedback"></p><button type="button" id="attentionRetry" hidden></button>
+        <div id="attentionRows"></div>
+      </div>
     </div>
   </section>
 
@@ -939,10 +994,7 @@ body.department-head-mode #recentSection.attention-active #moderatorRecentTools{
     <div class="section-head">
       <h2 class="section-title record-heading"><span class="heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h14M4 10h8M4 15h5"/><circle cx="16" cy="15" r="5"/><path d="M16 12.5V15l1.7 1"/></svg></span><span data-i18n="recent">Последние записи</span></h2>
       <div class="records-actions">
-        <button class="records-btn pdf-section-btn recent-tool" aria-labelledby="pdfExportLabel" aria-haspopup="dialog" id="pdfExportBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M12 11v7m-3-3 3 3 3-3"/></svg><span class="recent-tool-label" id="pdfExportLabel">Выгрузка в PDF</span></button>
-        <button class="records-btn" id="companyTemplatesBtn" type="button" aria-haspopup="dialog" data-i18n-aria="companyTemplates" aria-label="Бланки компании" title="Бланки компании"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M12 18v-7m-3 3 3-3 3 3"/></svg><span class="tpl-tooltip" aria-hidden="true" data-i18n="companyTemplates">Бланки компании</span></button>
         <button class="records-btn" id="monthlyRecordsBtn" type="button"><span data-i18n="myRecords">Мои записи</span></button>
-        <button class="record-icon" id="reportBtn" type="button" hidden data-i18n-aria="reportError" aria-label="Ошибка в записи?" title="Ошибка в записи?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3zM12 9v4m0 3v.2"/></svg></button>
         <dl id="workerTimeTotals" hidden>
           <dt data-i18n="workerToday">Сегодня</dt><dd id="today">—</dd>
           <dt data-i18n="workerThisMonth">За месяц</dt><dd id="workerMonthTotal">—</dd>
@@ -983,14 +1035,10 @@ body.department-head-mode #recentSection.attention-active #moderatorRecentTools{
       <button type="button" id="statisticsFilter" hidden><span></span><span aria-hidden="true">×</span></button>
       <div id="modRecentStatus" class="mod-recent-status" aria-live="polite"></div>
     </div>
-    <div class="history-head"><div data-i18n="workerActivity">Работник / Занятие</div><div style="text-align:center" data-i18n="dateTime">Дата и время</div><div style="text-align:right" data-i18n="duration">Время</div></div>
+    <div class="history-head"><div id="historyActivity">Работник / Занятие</div><div style="text-align:center" data-i18n="dateTime">Дата и время</div><div style="text-align:right" data-i18n="duration">Время</div></div>
     <div id="history"></div>
-    <div id="attentionView" hidden>
-      <div class="attention-toolbar"><strong id="attentionPeriod"></strong><button type="button" id="attentionReset"></button></div>
-      <p role="status" id="attentionFeedback"></p><button type="button" id="attentionRetry" hidden></button>
-      <div id="attentionRows"></div>
-    </div>
   </section>
+  </div>
 
 
   <dialog id="headEntry" aria-labelledby="headEntryTitle" aria-describedby="headEntryWorker">
@@ -1519,7 +1567,7 @@ body.department-head-mode #recentSection.attention-active #moderatorRecentTools{
   </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="worker-timer.js?v=118"></script>
+<script src="worker-timer.js?v=119"></script>
 <script>
 
 
@@ -1597,7 +1645,7 @@ Object.assign(translations.et,{
 });
 // Display names only: retain manual_work_records, sheet names and existing form IDs.
 Object.assign(translations.ru,{
-  menuLabel:"Меню",refreshPage:"ETimer — обновить записи",manualWorkTitle:"Дополнительная работа",manualWorkSave:"Сохранить",
+  menuLabel:"Меню",refreshPage:"ETimer — обновить страницу",manualWorkTitle:"Дополнительная работа",manualWorkSave:"Сохранить",
   authRestoring:"Восстанавливаем вход…",authRestoreFailed:"Не удалось загрузить данные аккаунта. Проверьте интернет и повторите попытку. Автоматический выход не выполнялся.",authRetry:"Повторить загрузку",authSwitchAccount:"Выйти из аккаунта",
   manualWorkNote:"Отдельная работа: сохраняется в список дополнительных работ.",recordsRefreshing:"Обновляем записи…",recordsRefreshed:"Записи обновлены",recordsRefreshFailed:"Не удалось обновить все записи. Попробуйте ещё раз.",
   manualWorkSaved:"✓ Дополнительная работа сохранена.",manualWorkSaveFailed:"Не удалось сохранить дополнительную работу.",
@@ -1605,7 +1653,7 @@ Object.assign(translations.ru,{
   editManualTitle:"Изменить дополнительную работу",confirmDeleteManual:"Удалить запись дополнительной работы?"
 });
 Object.assign(translations.en,{
-  menuLabel:"Menu",refreshPage:"ETimer — refresh records",manualWorkTitle:"Additional work",manualWorkSave:"Save",
+  menuLabel:"Menu",refreshPage:"ETimer — reload page",manualWorkTitle:"Additional work",manualWorkSave:"Save",
   authRestoring:"Restoring your session…",authRestoreFailed:"Could not load account data. Check your connection and try again. You have not been signed out automatically.",authRetry:"Try again",authSwitchAccount:"Sign out",
   manualWorkNote:"Separate work: saved to the additional work list.",recordsRefreshing:"Refreshing records…",recordsRefreshed:"Records refreshed",recordsRefreshFailed:"Could not refresh all records. Please try again.",
   manualWorkSaved:"✓ Additional work saved.",manualWorkSaveFailed:"Could not save additional work.",
@@ -1613,7 +1661,7 @@ Object.assign(translations.en,{
   editManualTitle:"Edit additional work",confirmDeleteManual:"Delete the additional work record?"
 });
 Object.assign(translations.et,{
-  menuLabel:"Menüü",refreshPage:"ETimer — värskenda kirjeid",manualWorkTitle:"Lisatöö",manualWorkSave:"Salvesta",
+  menuLabel:"Menüü",refreshPage:"ETimer — laadi leht uuesti",manualWorkTitle:"Lisatöö",manualWorkSave:"Salvesta",
   authRestoring:"Seansi taastamine…",authRestoreFailed:"Konto andmeid ei õnnestunud laadida. Kontrolli internetiühendust ja proovi uuesti. Automaatset väljalogimist ei toimunud.",authRetry:"Proovi uuesti",authSwitchAccount:"Logi välja",
   manualWorkNote:"Eraldi töö: salvestatakse lisatööde loendisse.",recordsRefreshing:"Kirjete värskendamine…",recordsRefreshed:"Kirjed värskendatud",recordsRefreshFailed:"Kõiki kirjeid ei õnnestunud värskendada. Proovi uuesti.",
   manualWorkSaved:"✓ Lisatöö salvestatud.",manualWorkSaveFailed:"Lisatööd ei õnnestunud salvestada.",
@@ -1699,6 +1747,7 @@ const workerForms = (() => {
       delete controls.dataset.workForm;
     }
     tabs.hidden = !(canTime && canAdd);
+    controls.classList.toggle("has-tabs", !tabs.hidden);
     for (const [i, tab] of [timer, extra].entries()) {
       const active = tab.dataset.form === selected;
       tab.setAttribute("aria-selected", String(active));
@@ -1755,7 +1804,7 @@ const workerForms = (() => {
   };
 })();
 
-const workerTimer=createWorkerTimer({onDisplay:workerForms.timerDisplay,element:$, translate:t, format:fmt, status:setTimerSync,
+const workerTimer=createWorkerTimer({loadStores:loadWorkerStores,onDisplay:workerForms.timerDisplay,element:$, translate:t, format:fmt, status:setTimerSync,
   owner:()=>currentUser?.id===currentProfile?.id && currentProfile?.role==="worker" ? currentProfile : null,
   send:sendTimerRecord,
   refresh:()=>{renderWorkerRecentFromSheet().catch(()=>{});refreshWorkerTimeTotals().catch(()=>{});}
@@ -1881,7 +1930,7 @@ const recordLabels={
   extraTabLabel:["Доп. работа","Extra work","Lisatöö"],
   workFormsLabel:["Рабочая форма","Work form","Töövorm"],
   lastExtraTypeLabel:["Последний: {type}","Last: {type}","Viimane: {type}"],
-  attentionTitle:["Требует внимания","Needs attention","Vajab tähelepanu"],
+  attentionTitle:["Требуют внимания","Needs attention","Vajab tähelepanu"],
   attentionReset:["Сбросить","Reset","Lähtesta"],
   attentionNone:["За этот месяц записей для проверки нет.","No entries to review this month.","Sel kuul pole kontrollimist vajavaid kirjeid."],
   attentionReviewed:["Проверено","Reviewed","Kontrollitud"],
@@ -1902,6 +1951,11 @@ const recordLabels={
   departmentTimeEmpty:["За этот месяц записей нет.","No entries this month.","Sellel kuul kirjeid pole."],
   departmentTimeUnknownWorker:["Имя недоступно","Name unavailable","Nimi pole saadaval"],
   departmentTimeUnknownDept:["Название отдела недоступно","Department name unavailable","Osakonna nimi pole saadaval"],
+  managerViews:["Разделы отчётности","Reporting views","Aruandevaated"],
+  copySources:["Копировать время таймера и доп. работы и количество","Copy timer time, extra work time and quantity","Kopeeri taimeri ja lisatöö aeg ning kogus"],
+  copiedSources:["Время и количество скопированы","Times and quantities copied","Ajad ja kogused kopeeritud"],
+  copyDepartment:["Копировать все данные отдела","Copy all department data","Kopeeri kõik osakonna andmed"],
+  copiedDepartment:["Данные отдела скопированы","Department data copied","Osakonna andmed kopeeritud"],
   copyHours:["Копировать имена и общее время","Copy names and total time","Kopeeri nimed ja koguaeg"],
   copiedHours:["Имена и время скопированы","Names and times copied","Nimed ja ajad kopeeritud"],
   copyManually:["Выделите текст и скопируйте его.","Select the text and copy it.","Vali tekst ja kopeeri see."],
@@ -1947,7 +2001,7 @@ function applyLanguage(){
   const carButton=$("autoCompBtn");
   carButton.title=t(carButton.dataset.i18nAria);
   $("cancelTimer").title=t("timerDiscard");
-  $("reportBtn").title=t("reportError");
+  $("historyActivity").textContent=t(managesRecords()?"workerActivity":"entryActivity");
   document.querySelectorAll("[data-own-edit],[data-own-delete]").forEach(b=>{
     b.title=t(b.hasAttribute("data-own-edit")?"editAction":"deleteAction");
     b.setAttribute("aria-label",b.title);
@@ -1960,7 +2014,7 @@ function applyLanguage(){
     b.classList.toggle("active",active);
     b.setAttribute("aria-pressed",String(active));
   });
-  document.querySelectorAll(".nav-manage,.install-action,#menuPanel .menu-action").forEach(b=>{b.title=b.getAttribute("aria-label");});
+  document.querySelectorAll(".nav-manage[aria-label],#logoRefreshBtn,#menuPanel .menu-action").forEach(b=>{b.title=b.getAttribute("aria-label");});
   Object.values(entryReviews).forEach(review=>review.render());
   applyEnglishText();
   refreshTimerSync();
@@ -1992,13 +2046,7 @@ function applyWorkerPanels(){
   workerForms.sync(false);
   if(worker && monthlyRows && $("monthlyOverlay").classList.contains("show"))renderMonthlyRecords();
 }
-function updateRecordActions(){
-  // Availability depends on the signed-in role, never on a finished timer or loaded history.
-  $("reportBtn").hidden = !(currentUser?.id && currentProfile?.role === "worker");
-}
-
 function render(){
-  updateRecordActions();
   workerTimer.render();
 
   const selectedWorker=$("worker").value.trim();
@@ -2086,10 +2134,10 @@ function historyRow(row,name){
       ? recordIcon("edit","data-manual-edit-id",row.id)+recordIcon("delete","data-manual-delete-id",row.id)
       : (isDepartmentHead()?recordIcon("edit","data-head-edit-id",row.id):"")+recordIcon("delete","data-mod-record-delete-id",row.id);
     actions=`<div class="record-row-actions">${tools}</div>`;
-  }
+  }else actions=ownEntryActions(row.kind,row);
   return `<div class="history-row" data-kind="${row.kind}">
     <div class="history-main">
-      <div class="history-title">${escapeReportText(name)}</div>
+      ${managesRecords()?`<div class="history-title">${escapeReportText(name)}</div>`:""}
       <div class="history-sub">${entryDescription(row)}</div>
     </div>
     <div class="history-date">${escapeReportText(formatISODateForDisplay(row.work_date))}${time?"<br>"+time:""}</div>
@@ -2517,11 +2565,6 @@ function showReport() {
   loadErrorRecords();
 }
 
-$("reportBtn").onclick = function(e){
-  e.preventDefault();
-  e.stopPropagation();
-  showReport();
-};
 $("reportClose").onclick = () => $("reportModal").classList.remove("show");
 
 async function findSupabaseWorkRecordForReport(item, workerName){
@@ -2666,7 +2709,7 @@ async function loadMyProfile(user,isCurrent=()=>currentUser?.id===user.id,{resto
   restoreCollapsedPanels();
   refreshCollapseToggles();
   void lastExtraType.load();
-  updateRecordActions();
+
   const userName=data.name || "Пользователь";
   const role=data.role || "worker";
 
@@ -2722,6 +2765,7 @@ async function loadMyProfile(user,isCurrent=()=>currentUser?.id===user.id,{resto
   $("authScreen").classList.remove("show");
   updateAutoCompButton(data);
   applyLanguage();
+  window.ETimerDepartmentTime?.mount();
   await workerTimer.attach(restoreLegacyLanguage);
   return true;
 }
@@ -2737,7 +2781,7 @@ async function signOut(){
   await supabaseClient.auth.signOut();
   currentUser=null; currentProfile=null;
   resetManualWorkAccountState();
-  updateRecordActions();
+
   $("reportModal").classList.remove("show");
   window._sheetRecentLoaded=false;
   $("adminMenuBtn").classList.remove("show");
@@ -2836,7 +2880,7 @@ function showAccountLoadFailure(){
   // Keep the SDK's saved session. A failed data read is not an explicit logout.
   currentProfile=null;
   resetManualWorkAccountState();
-  updateRecordActions();
+
   $("reportModal").classList.remove("show");
   setAuthView("error");
 }
@@ -2884,7 +2928,7 @@ async function restoreAccountSession(){
     const session=data?.session;
     if(!session?.user){
       currentUser=null;currentProfile=null;
-      updateRecordActions();
+
       setAuthView("login");
       return;
     }
@@ -2909,7 +2953,7 @@ async function initAuth(){
         document.body.classList.remove("moderator-mode","department-head-mode");
         currentUser=null; currentProfile=null;
         resetManualWorkAccountState();
-        updateRecordActions();
+
         $("reportModal").classList.remove("show");
         setAuthView("login");
       }
@@ -3081,7 +3125,7 @@ function renderMonthlyRecords(){
       <td>${escapeReportText(formatISODateForDisplay(row.work_date))}</td>
       <td>${time||"—"}</td>
       <td>${entryDescription(row)}</td>
-      <td>${entryTime(row)}${ownEntryActions(row.kind,row,row.kind==="manual")}</td>
+      <td>${entryTime(row)}${ownEntryActions(row.kind,row)}</td>
     </tr>`;
   }).join("");
   const label=$("monthlyTotalLabel");
@@ -3204,8 +3248,8 @@ function filteredManagerEntries(){
   return moderatorRecentRecordsCache.filter(row=>row.kind===kind && (row.department_id??null)===department.id);
 }
 function openStatisticsEntries(worker,department,kind,month){
-  window.ETimerAttention?.close();
   if(!managesRecords() || !worker.id)return;
+  window.ETimerDepartmentTime?.showRecent();
   const select=$("modRecentWorker");
   clearStatisticsFilter();
   if(!moderatorRecentWorkersCache.some(item=>item.id===worker.id)){
@@ -3220,7 +3264,7 @@ function openStatisticsEntries(worker,department,kind,month){
   statisticsFilter={kind,department:{id:department.id,name:department.name}};
   renderStatisticsFilter();
   selectManagerWorker(month);
-  $("recentSection").scrollIntoView({block:"start"});
+  $("managerBlock").scrollIntoView({block:"start"});
   $("statisticsFilter").focus({preventScroll:true});
 }
 $("statisticsFilter").onclick=()=>{
@@ -3418,7 +3462,6 @@ async function loadModeratorSelectedMonth(isCurrent=recordsViewGuard()){
   if(!isCurrent() || !managesRecords())return false;
   const workerId=$("modRecentWorker").value,month=$("modRecentMonth").value;
   if(!workerId || !month)return false;
-  if($("departmentTimePanel").hidden && !$("recentSection").classList.contains("attention-active"))void window.ETimerAttention?.load(month);
   const token=++moderatorMonthLoadToken;
   moderatorMonthAbort?.abort();
   const controller=new AbortController();
@@ -3510,7 +3553,6 @@ async function deleteModeratorWorkRecordById(id){
 }
 
 async function initModeratorRecentView(){
-  void window.ETimerAttention?.load();
   if(!managesRecords()) return;
   clearStatisticsFilter();
   moderatorWorkerEpoch++;moderatorMonthLoadToken++;moderatorMonthAbort?.abort();
@@ -3743,7 +3785,7 @@ async function findWorkRecordForError(item){
   const end=normalizeTimeForDb(item.end);
   const store=String(item.store||'').trim();
   if(isDepartmentHead()){
-    let query=supabaseClient.from('work_records').select('id,user_id,company_id,department_id,store_id,store_name,work_date,start_time,end_time')
+    let query=supabaseClient.from('work_records').select('id,user_id,company_id,department_id,store_id,store_name,work_date,start_time,end_time,duration_seconds,assembly_seconds,attention_revision')
       .eq('company_id',currentProfile.company_id).eq('user_id',item.user_id).eq('department_id',item.department_id)
       .eq('work_date',workDate).eq('start_time',start).eq('end_time',end);
     query=store?query.eq('store_name',store):query.is('store_name',null);
@@ -3758,7 +3800,7 @@ async function findWorkRecordForError(item){
   if(!profiles?.length) throw new Error(t("workerMissing"));
   if(profiles.length>1) throw new Error(t("duplicateWorker"));
   const workerProfile=profiles[0];
-  let q=supabaseClient.from('work_records').select('id,user_id,company_id,department_id,store_id,store_name,work_date,start_time,end_time,duration_seconds,assembly_seconds,sheets_synced,sheets_sheet,sheets_row').eq('company_id',currentProfile.company_id).eq('user_id',workerProfile.id).eq('work_date',workDate).eq('start_time',start).eq('end_time',end).limit(10);
+  let q=supabaseClient.from('work_records').select('id,user_id,company_id,department_id,store_id,store_name,work_date,start_time,end_time,duration_seconds,assembly_seconds,attention_revision,sheets_synced,sheets_sheet,sheets_row').eq('company_id',currentProfile.company_id).eq('user_id',workerProfile.id).eq('work_date',workDate).eq('start_time',start).eq('end_time',end).limit(10);
   if(store) q=q.eq('store_name',store); else q=q.is('store_name',null);
   const {data,error}=await q;
   if(error) throw error;
@@ -3772,7 +3814,7 @@ async function loadEditableStores(selectedName,editing){
   select.innerHTML=`<option value="">${escapeReportText(t("noStore"))}</option>`;
   if(!currentProfile?.company_id) return;
   const {data,error}=await supabaseClient.from('stores')
-    .select('name')
+    .select('id,name')
     .eq('company_id',currentProfile.company_id)
     .eq('active',true)
     .order('name');
@@ -3780,7 +3822,7 @@ async function loadEditableStores(selectedName,editing){
   if(moderatorErrorEditing!==editing)return;
   (data||[]).forEach(s=>{
     const o=document.createElement('option');
-    o.value=s.name; o.textContent=s.name;
+    o.dataset.storeId=s.id; o.value=s.name; o.textContent=s.name;
     select.appendChild(o);
   });
   if(selectedName && !Array.from(select.options).some(option=>option.value===selectedName))select.add(new Option(selectedName,selectedName));
@@ -3858,18 +3900,10 @@ async function saveModeratorErrorEdit(){
     $("errorEditStatus").textContent='❌ '+t("recordEditRequired");
     return;
   }
-  if(!isDepartmentHead() && end<=start){
-    $("errorEditStatus").className='error-edit-status err';
-    $("errorEditStatus").textContent='❌ '+t("recordEndAfterStart");
-    return;
-  }
-
-  const checked=isDepartmentHead()?await entryReviews.errorEdit.accept():null;
-  if(isDepartmentHead() && (!checked || moderatorErrorEditing!==editing || $("errorEditSave").disabled))return;
-  const duration=checked?.seconds??(()=>{
-    const a=start.split(':').map(Number),b=end.split(':').map(Number);
-    return (b[0]*3600+b[1]*60+b[2])-(a[0]*3600+a[1]*60+a[2]);
-  })();
+  const storeId=$("errorEditStore").selectedOptions[0]?.dataset.storeId || null;
+  const checked=await entryReviews.errorEdit.accept();
+  if(!checked || moderatorErrorEditing!==editing || $("errorEditSave").disabled || $("errorEditStore").value.trim()!==store)return;
+  const duration=checked.seconds;
 
   const button=$("errorEditSave");
   button.disabled=true;
@@ -3884,13 +3918,14 @@ async function saveModeratorErrorEdit(){
       start_time:start,
       end_time:end,
       store_name:store||null,
+      ...(store !== (rec.store_name||"") ? {store_id:storeId} : {}),
       duration_seconds:duration,
       assembly_seconds:duration,
       sheets_synced:false,
       sheets_synced_at:null,
       sheets_sync_attempts:0,
       sheets_sync_error:null
-    }).eq('id',rec.id).eq('company_id',companyId).select('id').single();
+    }).eq('id',rec.id).eq('company_id',companyId).eq('attention_revision',rec.attention_revision).select('id').single();
     if(error) throw error;
     if(currentUser?.id!==userId||currentProfile?.company_id!==companyId)return;
     if(editing.item.id && !await resolveModeratorError(editing.item.id,companyId,userId,isDepartmentHead()?confirmation:null))return;
@@ -4699,9 +4734,9 @@ function canChangeOwn(kind,row){
     row.user_id===p.id && row.company_id===p.company_id &&
     (kind==="timer"?p.show_timer_panels!==false:p.show_extra_panels!==false);
 }
-function ownEntryActions(kind,row,report=false){
+function ownEntryActions(kind,row){
   if(!canChangeOwn(kind,row))return "";
-  return `<div class="own-entry-actions">${recordIcon("edit","data-own-edit",row.id)}${recordIcon("delete","data-own-delete",row.id)}${report?recordIcon("report","data-manual-error-id",row.id):""}</div>`;
+  return `<div class="own-entry-actions">${recordIcon("edit","data-own-edit",row.id)}${recordIcon("delete","data-own-delete",row.id)}</div>`;
 }
 function ownErrorKey(err){
   if(err.code==="42501")return "ownUnavailable";
@@ -4731,27 +4766,28 @@ async function refreshAfterOwnEntry(draft,message){
     showRecordsRefreshStatus(failed?"ownRefresh":message,failed);
   }
 }
-$("monthlyBody").addEventListener("click",async event=>{
-    const report=event.target.closest("[data-manual-error-id]");
-    if(report){openManualReport(report.dataset.manualErrorId);return;}
-    const button=event.target.closest("[data-own-edit],[data-own-delete]");
-    if(!button || button.disabled)return;
-    const kind=button.closest("tr").dataset.kind;
-    const id=button.dataset.ownEdit||button.dataset.ownDelete;
-    const row=monthlyRows?.find(entry=>entry.kind===kind && entry.id===id);
-    if(!canChangeOwn(kind,row))return;
-    const draft={kind,id:row.id,worker:currentProfile,original:row,view:recordsViewGuard(),saving:false};
-    if(button.hasAttribute("data-own-edit")){await openEntryForm(draft);return;}
-    const summary=[formatISODateForDisplay(row.work_date),[row.start_time,row.end_time].filter(Boolean).join("–"),row.store_name||row.work_type].filter(Boolean).join(" · ");
-    if(!confirm(t(kind==="manual"?"confirmDeleteManual":"confirmDeleteRecord")+"\n\n"+summary))return;
-    button.disabled=true;
-    try{
-      await changeOwnEntry(draft,"delete");
-      await refreshAfterOwnEntry(draft,"recordDeleted");
-    }catch(err){
-      if(draft.view())alert(t(ownErrorKey(err)));
-    }finally{button.disabled=false;}
-});
+async function handleOwnEntry(event){
+  const button=event.target.closest("[data-own-edit],[data-own-delete]");
+  if(!button || button.disabled)return;
+  const kind=button.closest("[data-kind]").dataset.kind;
+  const id=button.dataset.ownEdit||button.dataset.ownDelete;
+  const rows=event.currentTarget===$("history")?ownRecentRows:monthlyRows;
+  const row=rows?.find(entry=>entry.kind===kind && entry.id===id);
+  if(!canChangeOwn(kind,row))return;
+  const draft={kind,id:row.id,worker:currentProfile,original:row,view:recordsViewGuard(),saving:false};
+  if(button.hasAttribute("data-own-edit")){await openEntryForm(draft);return;}
+  const summary=[formatISODateForDisplay(row.work_date),[row.start_time,row.end_time].filter(Boolean).join("–"),row.store_name||row.work_type].filter(Boolean).join(" · ");
+  if(!confirm(t(kind==="manual"?"confirmDeleteManual":"confirmDeleteRecord")+"\n\n"+summary))return;
+  button.disabled=true;
+  try{
+    await changeOwnEntry(draft,"delete");
+    await refreshAfterOwnEntry(draft,"recordDeleted");
+  }catch(err){
+    if(draft.view())alert(t(ownErrorKey(err)));
+  }finally{button.disabled=false;}
+}
+$("history").addEventListener("click",handleOwnEntry);
+$("monthlyBody").addEventListener("click",handleOwnEntry);
 
 function selectedHeadEntryWorker(){
   if(!isDepartmentHead())return null;
@@ -5116,10 +5152,8 @@ async function refreshVisibleRecords(onlyPanelChanges=false){
     showRecordsRefreshStatus("chooseWorker");
     return;
   }
-  const isCurrent=recordsViewGuard(),button=$("logoRefreshBtn");
+  const isCurrent=recordsViewGuard();
   recordsRefreshBusy=true;
-  button.disabled=true;
-  button.setAttribute("aria-busy","true");
   if(!onlyPanelChanges){$("menuPanel").classList.remove("show");showRecordsRefreshStatus("recordsRefreshing");}
   try{
     if(profile.role==="worker"){
@@ -5135,6 +5169,7 @@ async function refreshVisibleRecords(onlyPanelChanges=false){
       }
       Object.assign(profile,data);
       applyWorkerPanels();render();
+      if(recordPanelsChanged && ownRecentRows)renderWorkerHistory();
       if(!onlyPanelChanges || recordPanelsChanged)void lastExtraType.load();
       if(onlyPanelChanges && !recordPanelsChanged)return;
     }
@@ -5156,13 +5191,13 @@ async function refreshVisibleRecords(onlyPanelChanges=false){
     if(isCurrent()) showRecordsRefreshStatus("recordsRefreshFailed",true);
   }finally{
     recordsRefreshBusy=false;
-    button.disabled=false;
-    button.setAttribute("aria-busy","false");
     if(!isCurrent()) showRecordsRefreshStatus("");
   }
 }
 const menuBtn=$("menuBtn"),menuPanel=$("menuPanel");
-$("logoRefreshBtn").onclick=()=>refreshVisibleRecords();
+$("logoRefreshBtn").onclick=()=>{
+  if(workerTimer.allowReload())window.location.reload();
+};
 document.addEventListener("visibilitychange",()=>{
   if(!document.hidden && currentProfile?.role==="worker" && !$("authScreen").classList.contains("show"))refreshVisibleRecords(true);
 });
@@ -5344,7 +5379,7 @@ const entryReviews={
   manualRecord:createTimeReview("manualRecord",()=>workerTimeScope("timer")),
   manualWork:createTimeReview("manualWork",()=>workerTimeScope("manual")),
   headEntry:createTimeReview("headEntry",()=>headEntryDraft?.view() && {worker:headEntryDraft.worker.id,kind:headEntryDraft.kind,original:headEntryDraft.original}),
-  errorEdit:createTimeReview("errorEdit",()=>isDepartmentHead() && moderatorErrorEditing?.record && {worker:moderatorErrorEditing.record.user_id,kind:"timer",original:moderatorErrorEditing.record}),
+  errorEdit:createTimeReview("errorEdit",()=>managesRecords() && moderatorErrorEditing?.record && {worker:moderatorErrorEditing.record.user_id,kind:"timer",original:moderatorErrorEditing.record}),
   manualEdit:createTimeReview("manualEdit",()=>manualEditTarget && {worker:manualEditTarget.user_id,kind:"manual",original:manualEditTarget})
 };
 
@@ -5542,7 +5577,7 @@ if ("serviceWorker" in navigator) {
 
   [closeBtn,laterBtn].forEach(b=>b?.addEventListener("click",closeInstallGuide));
   overlay.addEventListener("click",e=>{if(e.target===overlay)closeInstallGuide()});
-  menuBtn?.addEventListener("click",e=>{e.stopPropagation();openInstallGuide()});
+  menuBtn?.addEventListener("click",e=>{e.stopPropagation();$("menuPanel").classList.remove("show");$("menuBtn").setAttribute("aria-expanded","false");openInstallGuide()});
 
   // On first visit, offer installation. We do not show it when already installed.
   if(!isStandalone && !localStorage.getItem("etimer_install_seen")){
@@ -5560,7 +5595,7 @@ if ("serviceWorker" in navigator) {
 <script src="pdf-export.js?v=108"></script>
 <script src="pdf-assets-inline.js?v=80"></script>
 <script src="pdf-export-ui.js?v=112"></script>
-<script src="timer-attention.js?v=117"></script>
-<script src="department-time.js?v=1181"></script>
+<script src="timer-attention.js?v=119"></script>
+<script src="department-time.js?v=119"></script>
 </body>
 </html>

@@ -1,6 +1,11 @@
 /* Worker timer, V110. Account/company drafts and completed, unacknowledged entries
    share an IndexedDB transaction, so terminating a page cannot split a finish. */
 const timerWords110={
+  finishStoreNote:["Отсчёт идёт до нажатия «Закончить».","The timer runs until you confirm Finish.","Taimer käib, kuni vajutad „Lõpeta“."],
+  finishStoreEmpty:["В компании нет доступных магазинов.","No company stores are available.","Ettevõttel pole saadaolevaid kauplusi."],
+  finishStoreBack:["Назад","Back","Tagasi"],
+  storeChanged:["Магазин изменился в другом окне. Проверьте выбор.","The store changed in another window. Check the selection.","Kauplust muudeti teises aknas. Kontrolli valikut."],
+  timerReloadWarning:["Таймер запущен. После обновления выберите «Продолжить отсчёт» или укажите время окончания. Обновить страницу?","A timer is running. After refreshing, continue the timer or specify its end time. Reload the page?","Taimer käib. Pärast värskendamist jätka ajavõttu või määra lõpuaeg. Kas laadida leht uuesti?"],
   timerDiscard:["Отменить таймер","Discard timer","Tühista taimer"],
   timerDiscardQuestion:["Отменить таймер?","Discard this timer?","Kas tühistada taimer?"],
   timerDiscardMessage:["Время этой сессии не будет сохранено.","The time from this session won’t be saved.","Selle seansi aega ei salvestata."],
@@ -21,12 +26,13 @@ const timerWords110={
   timerStorage:["Не удалось сохранить таймер на устройстве. Проверьте свободное место и повторите.","Could not save the timer on this device. Check the available space and try again.","Taimerit ei saanud seadmesse salvestada. Kontrolli vaba ruumi ja proovi uuesti."]
 };
 
-function createWorkerTimer({element:$,translate:t,format,status,owner,send,refresh,onDisplay}){
+function createWorkerTimer({element:$,translate:t,format,status,owner,send,refresh,onDisplay,loadStores}){
   let dbPromise,context=null,lastFigures="";
   const oldKey="eugesta_active_session_v1",signal="etimer.timer.change.v110";
   const oldWorker=localStorage.getItem("eugesta_worker");
   const store=$("store"),dialog=$("timerRecovery"),endInput=$("recoveryEnd");
   const discard=$("discardTimerDialog");
+  const chooser=$("finishStoreDialog"),choice=$("finishStoreSelect"),confirmStore=$("finishStoreConfirm");
   const fields=$("manualRecordContent"),manualToggle=$("timerManualToggle");
   const channel=typeof BroadcastChannel==="function"?new BroadcastChannel(signal):null;
   const masks=["abcdef","bc","abdeg","abcdg","bcfg","acdfg","acdefg","abc","abcdefg","abcdfg"];
@@ -108,13 +114,16 @@ function createWorkerTimer({element:$,translate:t,format,status,owner,send,refre
     if(draft.store && !Array.from(store.options).some(o=>o.value===draft.store)){
       const opt=new Option(draft.store,draft.store);opt.dataset.timerSnapshot="1";store.add(opt);
     }
-    store.value=draft.store;
+    const option=Array.from(store.options).find(o=>o.dataset.storeId===draft.storeId && o.value===draft.store);
+    if(option)store.selectedIndex=option.index;
+    else store.value=draft.store||"";
   }
   function render(){
     const ctx=context,ready=current(ctx)&&ctx.ready,enabled=owner()?.show_timer_panels!==false;
     const draft=ready&&ctx.state.active,active=!!draft&&ctx.runId===draft.id,review=!!draft&&!active;
     const busy=!ready||ctx.busy;
     if(discard.open && discard.dataset.timerId!==draft?.id)discard.close();
+    if(chooser.open && (chooser.dataset.timerId!==draft?.id || draft?.store))chooser.close();
     document.body.classList.toggle("worker-finishing",!!draft);
     $("display").classList.toggle("timer-running",active);
     $("start").hidden=!!draft;$("start").disabled=busy||!enabled;
@@ -123,8 +132,9 @@ function createWorkerTimer({element:$,translate:t,format,status,owner,send,refre
     $("reviewTimer").hidden=!review;$("reviewTimer").disabled=busy;
     $("recoveryContinue").disabled=busy||!enabled;
     $("recoveryFinish").disabled=busy;
-    store.disabled=busy||!!draft||!enabled;
-    showStore(draft);draw();
+    store.disabled=busy||review||(!enabled&&!active);
+    if(!busy)showStore(draft);
+    draw();
   }
   function localDateTime(ms){
     const d=new Date(ms),two=n=>String(n).padStart(2,"0");
@@ -175,6 +185,47 @@ function createWorkerTimer({element:$,translate:t,format,status,owner,send,refre
     if(open && !$("manualRecordStore").value)$("manualRecordStore").value=store.value;
   }
   manualToggle.onclick=()=>manualOpen(fields.hidden);
+  function selectedStore(select){
+    const option=select.selectedOptions[0];
+    return {store:option?.value||"",storeId:option?.dataset.storeId||null};
+  }
+  async function askStore(ctx,id,kind){
+    if(chooser.open)return;
+    chooser.dataset.timerId=id;
+    chooser.dataset.kind=kind;
+    choice.replaceChildren();
+    confirmStore.disabled=true;
+    $("finishStoreNote").hidden=kind!=="finish";
+    const info=$("finishStoreStatus");
+    info.textContent="";
+    chooser.showModal();
+    const valid=()=>current(ctx) && ctx.state.active?.id===id && chooser.open && chooser.dataset.timerId===id;
+    if(!store.options.length){
+      info.textContent=t("loading");
+      try{await loadStores(valid,true);}
+      catch{if(valid())info.textContent=t("loadFailed");return;}
+      if(!valid())return;
+    }
+    const placeholder=new Option(t("chooseStore"),"",true,true);
+    placeholder.disabled=true;placeholder.hidden=true;
+    choice.replaceChildren(placeholder);
+    for(const option of store.options)if(option.value)choice.add(option.cloneNode(true));
+    choice.selectedIndex=0;
+    info.textContent=choice.options.length>1?"":t("finishStoreEmpty");
+    choice.focus();
+  }
+  choice.onchange=()=>{confirmStore.disabled=!choice.value;};
+  confirmStore.onclick=()=>{
+    const ctx=context;
+    if(!chooser.open || !current(ctx) || ctx.state.active?.id!==chooser.dataset.timerId || !choice.value)return;
+    const shop=selectedStore(choice),kind=chooser.dataset.kind;
+    chooser.close();
+    void action(kind,shop);
+  };
+  $("finishStoreBack").onclick=()=>chooser.close();
+  store.onchange=()=>{
+    if(current(context) && context.runId && store.value)void action("store",selectedStore(store));
+  };
   function hideAccount(mode){
     if(mode==="loading"&&current(context))return;
     if(dialog.open)dialog.close();
@@ -202,33 +253,39 @@ function createWorkerTimer({element:$,translate:t,format,status,owner,send,refre
       void flush(ctx);
     }catch{if(current(ctx)){ctx.ready=true;render();status("timerStorage","err");}}
   }
-  async function action(kind){
+  async function action(kind,shop=null){
     const ctx=context;if(!current(ctx)||ctx.busy||!ctx.ready)return;
     const at=Date.now(),profile=owner(),d=ctx.state.active;
     let newDraft,ending=at;
     if(kind==="start"){
       if(d||profile.show_timer_panels===false)return;
-      if(!store.value){status("timerStoreRequired","err");store.focus();return;}
       newDraft=makeDraft(profile,at,store.value,store.selectedOptions[0]?.dataset.storeId,profile.department_id);
     }else{
       if(!d)return;
+      if((kind==="finish" || kind==="store") && ctx.runId!==d.id)return;
       if(kind==="resume"&&profile.show_timer_panels===false)return;
       if(kind==="recover"){
         ending=endInput.value===ctx.proposedValue?ctx.proposedEnd:new Date(endInput.value).getTime();
         if(!endInput.value||!Number.isFinite(ending)||ending<=d.start||ending>at){
           $("recoveryError").textContent=t("timerBadEnd");endInput.focus();return;
         }
-      }else if(kind==="finish"&&ending-d.start<500){status("timerShort","err");return;}
+      }
+      if((kind==="finish" || kind==="recover") && !d.store && !shop?.store){
+        return askStore(ctx,d.id,kind);
+      }
+      if(kind==="finish"&&ending-d.start<500){status("timerShort","err");return;}
     }
     ctx.busy=true;render();let committed=false;
     try{
       const state=await accountState(ctx,s=>{
         if(!current(ctx)||s.active?.id!==d?.id)return false;
+        if(d && (s.active.store!==d.store || s.active.storeId!==d.storeId))return false;
         committed=true;
         if(kind==="start"){s.active=newDraft;return true;}
+        if(kind==="store"){Object.assign(s.active,shop);return true;}
         if(kind==="resume"){s.active.last=Math.max(d.last,at);return true;}
         if(kind!=="cancel")s.pending.push({id:d.id,user_id:ctx.user,company_id:ctx.company,
-          department_id:d.departmentId,store_id:d.storeId,store_name:d.store,
+          department_id:d.departmentId,store_id:(shop||d).storeId,store_name:(shop||d).store,
           ...workRecordTimes({start:d.start,end:ending,duration:Math.max(1,Math.round((ending-d.start)/1000))})});
         s.active=null;return true;
       });
@@ -239,8 +296,12 @@ function createWorkerTimer({element:$,translate:t,format,status,owner,send,refre
       if(!current(ctx))return;
       if(committed){
         ctx.runId=state.active?.id||null;ctx.away=document.hidden;
+        if(!state.active)store.selectedIndex=-1;
         if(dialog.open)dialog.close();
         status(kind==="cancel"?"cancelled":state.active?"":"timerSaving",kind==="cancel"?"":state.active?"":"wait");
+      }else if(d && state.active?.id===d.id){
+        status("storeChanged","err");
+        if(dialog.open)$("recoveryError").textContent=t("storeChanged");
       }
       accept(ctx,state);
       if(committed&&!state.active&&kind!=="cancel")void flush(ctx);
@@ -304,7 +365,15 @@ function createWorkerTimer({element:$,translate:t,format,status,owner,send,refre
   document.addEventListener("visibilitychange",()=>document.hidden?hide():visible());
   window.addEventListener("pagehide",hide);window.addEventListener("pageshow",visible);
   window.addEventListener("online",()=>{if(context)void flush(context);});
-  return {attach,hideAccount,render,closeSavedManual(){
+  return {attach,hideAccount,render,allowReload(){
+    const ctx=context;
+    if(!current(ctx))return true;
+    if(ctx.busy)return false;
+    if(!ctx.state.active)return true;
+    if(!window.confirm(t("timerReloadWarning")))return false;
+    checkpoint(ctx,Date.now());
+    return true;
+  },closeSavedManual(){
     const focused=fields.contains(document.activeElement);
     manualOpen(false);$("manualRecordStore").value="";
     if(focused)manualToggle.focus({preventScroll:true});
