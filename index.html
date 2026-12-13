@@ -620,7 +620,7 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
 
 <link rel="stylesheet" href="department-tools.css?v=1092">
 <link rel="stylesheet" href="worker-timer.css?v=1103">
-<link rel="stylesheet" href="department-time.css?v=112">
+<link rel="stylesheet" href="department-time.css?v=118">
 <style>
 .time-review{grid-column:1/-1;min-width:0;padding:10px 12px;border:1px solid #40574d;border-radius:10px;background:#1a2622;font-size:14px;line-height:1.45}
 .time-review[hidden],.time-review label[hidden],.time-review .time-overlap:empty{display:none}
@@ -631,8 +631,7 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
 .time-review label:not([hidden]){display:flex;align-items:center;gap:8px;margin:6px 0 0;color:#e0eae4;cursor:pointer;font-size:14px}
 .time-review label input[type="checkbox"]{appearance:auto;display:inline-block;flex:none;width:18px;height:18px;inline-size:18px!important;min-inline-size:18px!important;margin:0;padding:0;accent-color:#73e1ae}
 #departmentTimeSection .attention-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.attention-heading h2{flex:1;min-width:0;margin:0}
-body.department-head-mode .attention-heading h2{flex:0 1 auto}
+.attention-heading h2{min-width:0;margin:0}
 #attentionToggle,#attentionView button{border:1px solid #49635a;border-radius:10px;background:#202e29;color:#dbeae3;font:inherit;font-weight:600;cursor:pointer;padding:7px 12px}
 #attentionToggle{font-size:.85rem}
 #attentionToggle[aria-pressed=true],#attentionView .attention-review{background:#243e31;color:#9be9bd;border-color:#487457}
@@ -652,6 +651,34 @@ body.department-head-mode #recentSection.attention-active #moderatorRecentTools{
 #attentionFeedback:empty{display:none}
 @media(max-width:520px){#departmentTimeSection .attention-heading{gap:6px}#attentionToggle{padding:7px 9px;font-size:.8rem}#attentionView button{min-height:40px}}
 
+
+#workFormTabs, #tabElapsed[hidden] { display: none; }
+@media (max-width: 760px) {
+  #workFormTabs:not([hidden]) {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px;
+    margin: 0 0 10px; padding: 4px; background: #17201f; border: 1px solid #40544e; border-radius: 14px;
+  }
+  #workFormTabs button {
+    display: flex; flex-wrap: wrap; align-content: center; align-items: center; justify-content: center;
+    gap: 1px 6px; min-width: 0; min-height: 48px; padding: 4px 6px;
+    font: inherit; font-size: .92rem; font-weight: 650; color: #c5d6cd;
+    background: transparent; border: 0; border-radius: 10px; cursor: pointer;
+  }
+  #workFormTabs button[aria-selected="true"] { color: #12241d; background: #73e1ae; }
+  #workFormTabs button:focus-visible { outline: 2px solid #a6f2d0; outline-offset: 2px; }
+  #workFormTabs svg { flex: none; width: 17px; height: 17px; }
+  #tabElapsed {
+    display: flex; flex-basis: 100%; align-items: center; justify-content: center; gap: 5px;
+    color: #84e7b6; font-size: .75rem; line-height: 1.1; font-variant-numeric: tabular-nums;
+  }
+  #tabElapsed::before { content: ""; width: 6px; height: 6px; background: currentColor; border-radius: 50%; }
+  #workerControls[data-work-form] .timer-layout { grid-template-columns: minmax(0,1fr); }
+  #workerControls[data-work-form="timer"] .timer-additions,
+  #workerControls[data-work-form="extra"] .timer-main,
+  #workerControls[data-work-form] .worker-panel-heading .collapse-toggle { display: none; }
+  #workerControls[data-work-form] .is-collapsed > .collapsible-content { display: block; }
+  #workerControls[data-work-form] .timer-layout .collapsible-panel { padding: 16px !important; }
+}
 
 #lastExtraType:not([hidden]){display:inline-flex;align-items:center;gap:6px;max-width:100%;margin-top:5px;padding:3px 8px;min-height:28px;border:1px solid #405b4d;border-radius:8px;background:#1a2821;color:#a6e2bf;font:inherit;font-size:.81rem;cursor:pointer}
 #lastExtraType[hidden]{display:none}
@@ -809,9 +836,17 @@ body.department-head-mode #recentSection.attention-active #moderatorRecentTools{
     </div>
   </dialog>
   <div id="recordsRefreshStatus" class="records-refresh-status" role="status" aria-live="polite" aria-atomic="true"></div>
-  <section class="card controls">
+  <section class="card controls" id="workerControls">
+    <div id="workFormTabs" role="tablist" data-i18n-aria="workFormsLabel" aria-label="Рабочая форма" hidden>
+      <button id="timerTab" data-form="timer" type="button" role="tab" aria-selected="true" aria-controls="workerTimerPanel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="timerHeading">Таймер</span><span id="tabElapsed" aria-live="off" hidden></span>
+      </button>
+      <button id="extraTab" data-form="extra" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="workerExtraPanel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h6"/></svg><span data-i18n="extraTabLabel">Доп. работа</span>
+      </button>
+    </div>
     <div class="timer-layout">
-    <div class="timer-main collapsible-panel is-collapsed" data-collapsible-panel data-collapse-key="session">
+    <div id="workerTimerPanel" class="timer-main collapsible-panel is-collapsed" data-collapsible-panel data-collapse-key="session">
     <div class="session-heading worker-panel-heading">
       <div><h2 class="record-heading"><span class="heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span data-i18n="timerHeading">Таймер</span></h2></div>
       <div class="timer-wall-clock"><span class="sr-only" data-i18n="currentTime">Текущее время</span><time id="clock"></time></div>
@@ -859,7 +894,7 @@ body.department-head-mode #recentSection.attention-active #moderatorRecentTools{
     </div>
     </div>
     <aside class="timer-additions" aria-label="Дополнительные записи">
-      <section class="timer-addition collapsible-panel is-collapsed" data-collapsible-panel data-collapse-key="manual-work" data-worker-group="extra">
+      <section id="workerExtraPanel" class="timer-addition collapsible-panel is-collapsed" data-collapsible-panel data-collapse-key="manual-work" data-worker-group="extra">
         <div class="panel-heading worker-panel-heading"><h3 class="record-heading"><span class="heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H5v18h14V8l-5-5Zm0 0v5h5M8 14h8M12 10v8"/></svg></span><span data-i18n="manualWorkTitle">Дополнительная работа</span></h3><button class="collapse-toggle" type="button" data-collapse-toggle aria-controls="manualWorkContent" aria-expanded="false"><span class="collapse-icon" aria-hidden="true">+</span><span class="sr-only">Развернуть</span></button></div>
         <div class="collapsible-content" id="manualWorkContent">
         <div class="manual-grid">
@@ -884,12 +919,11 @@ body.department-head-mode #recentSection.attention-active #moderatorRecentTools{
   </section>
 
   <section id="departmentTimeSection" class="card section">
-    <div class="attention-heading"><h2 class="section-title">
-      <button type="button" id="departmentTimeBtn" aria-expanded="false" aria-controls="departmentTimePanel">
+    <div class="stats-header"><div class="attention-heading"><h2 class="section-title record-heading" id="departmentStatsTitle">
         <span class="heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v16h8M7 15v-4m4 1V7m4 1V4"/><circle cx="17" cy="16" r="5"/><path d="M17 13.5v2.8l1.8 1"/></svg></span><span data-i18n="departmentTimeTitle">Статистика</span>
-        <span class="stats-expand" aria-hidden="true"></span>
-      </button>
     </h2><button type="button" id="attentionToggle" hidden aria-pressed="false" aria-controls="attentionView"></button></div>
+      <button type="button" class="stats-expand" id="departmentTimeBtn" aria-expanded="false" aria-controls="departmentTimePanel" aria-labelledby="departmentStatsTitle"></button>
+    </div>
     <div id="departmentTimePanel" hidden>
       <div class="stats-controls">
         <span class="sr-only" id="departmentTimeMonthLabel" data-i18n="monthLabel">Месяц</span>
@@ -1485,7 +1519,7 @@ body.department-head-mode #recentSection.attention-active #moderatorRecentTools{
   </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="worker-timer.js?v=1103"></script>
+<script src="worker-timer.js?v=118"></script>
 <script>
 
 
@@ -1638,7 +1672,90 @@ function englishText(key){return translations.en[key]||key}
 function applyEnglishText(root=document){
   root.querySelectorAll("[data-i18n-en]").forEach(el=>{el.textContent=englishText(el.dataset.i18nEn);});
 }
-const workerTimer=createWorkerTimer({element:$, translate:t, format:fmt, status:setTimerSync,
+// Mobile navigation changes presentation only. Both forms keep their original DOM and draft values.
+const workerForms = (() => {
+  const screen = matchMedia("(max-width: 760px)");
+  const controls = $("workerControls"), tabs = $("workFormTabs");
+  const timer = $("timerTab"), extra = $("extraTab"), badge = $("tabElapsed");
+  const panels = [$("workerTimerPanel"), $("workerExtraPanel")];
+  let selected = "timer", hasDraft = false, running = false, elapsed = "00:00:00";
+
+  function paintTime() {
+    const visible = !tabs.hidden && controls.dataset.workForm === "extra" && running;
+    badge.hidden = !visible;
+    if (visible && badge.textContent !== elapsed) badge.textContent = elapsed;
+  }
+  function sync(loadExtra = true) {
+    const p = currentProfile;
+    const mobile = screen.matches && p?.role === "worker" && p.id === currentUser?.id && !p.archived_at;
+    const canTime = mobile && (p.show_timer_panels !== false || hasDraft);
+    const canAdd = mobile && p.show_extra_panels !== false;
+    const previous = controls.dataset.workForm;
+    if (mobile && (canTime || canAdd)) {
+      if (!canTime) selected = "extra";
+      if (!canAdd) selected = "timer";
+      controls.dataset.workForm = selected;
+    } else {
+      delete controls.dataset.workForm;
+    }
+    tabs.hidden = !(canTime && canAdd);
+    for (const [i, tab] of [timer, extra].entries()) {
+      const active = tab.dataset.form === selected;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+      if (!tabs.hidden) {
+        panels[i].setAttribute("role", "tabpanel");
+        panels[i].setAttribute("aria-labelledby", tab.id);
+      } else {
+        panels[i].removeAttribute("role");
+        panels[i].removeAttribute("aria-labelledby");
+      }
+    }
+    paintTime();
+    if (loadExtra && controls.dataset.workForm === "extra" && previous !== "extra") void lastExtraType.load();
+  }
+  function select(tab) {
+    if (tabs.hidden || tab.getAttribute("aria-selected") === "true") return;
+    selected = tab.dataset.form;
+    sync();
+  }
+  for (const tab of [timer, extra]) {
+    tab.onclick = () => select(tab);
+    tab.onkeydown = event => {
+      let next;
+      if (event.key === "Home") next = timer;
+      else if (event.key === "End") next = extra;
+      else if (event.key === "ArrowLeft" || event.key === "ArrowRight") next = tab === timer ? extra : timer;
+      else return;
+      event.preventDefault();
+      select(next);
+      next.focus();
+    };
+  }
+  screen.addEventListener("change", () => {
+    sync();
+    if (!screen.matches) void lastExtraType.load();
+  });
+  return {
+    sync,
+    reset() {
+      selected = "timer";
+      hasDraft = running = false;
+      delete controls.dataset.workForm;
+      tabs.hidden = badge.hidden = true;
+    },
+    timerDisplay(value, active, draft) {
+      elapsed = value;
+      running = active;
+      if (draft !== hasDraft) {
+        hasDraft = draft;
+        sync();
+      } else paintTime();
+    }
+  };
+})();
+
+const workerTimer=createWorkerTimer({onDisplay:workerForms.timerDisplay,element:$, translate:t, format:fmt, status:setTimerSync,
   owner:()=>currentUser?.id===currentProfile?.id && currentProfile?.role==="worker" ? currentProfile : null,
   send:sendTimerRecord,
   refresh:()=>{renderWorkerRecentFromSheet().catch(()=>{});refreshWorkerTimeTotals().catch(()=>{});}
@@ -1761,6 +1878,8 @@ function refreshMenuProfileTags(){
 }
 // Switch back on when the car-compensation form is ready.
 const recordLabels={
+  extraTabLabel:["Доп. работа","Extra work","Lisatöö"],
+  workFormsLabel:["Рабочая форма","Work form","Töövorm"],
   lastExtraTypeLabel:["Последний: {type}","Last: {type}","Viimane: {type}"],
   attentionTitle:["Требует внимания","Needs attention","Vajab tähelepanu"],
   attentionReset:["Сбросить","Reset","Lähtesta"],
@@ -1870,6 +1989,7 @@ function applyWorkerPanels(){
   const extraOff=worker && currentProfile.show_extra_panels===false;
   document.body.classList.toggle("worker-timer-off",timerOff);
   document.body.classList.toggle("worker-extra-off",extraOff);
+  workerForms.sync(false);
   if(worker && monthlyRows && $("monthlyOverlay").classList.contains("show"))renderMonthlyRecords();
 }
 function updateRecordActions(){
@@ -2110,7 +2230,8 @@ const lastExtraType=(()=>{
   }
   async function load(){
     const profile=currentProfile;
-    if(!allowed(profile) || $("manualWorkContent").closest("[data-collapsible-panel]").classList.contains("is-collapsed"))return;
+    const mobileForm=$("workerControls").dataset.workForm;
+    if(!allowed(profile) || (mobileForm ? mobileForm!=="extra" : $("workerExtraPanel").classList.contains("is-collapsed")))return;
     if(owner!==profile)remember(profile,"");
     const request=++version;
     try{
@@ -2819,6 +2940,7 @@ function recordDurationSeconds(r){
 }
 let manualReportTarget=null,manualEditTarget=null,manualEditErrorId=null,manualEditOpenVersion=0;
 function resetManualWorkAccountState(){
+  workerForms.reset();
   lastExtraType.reset();
   Object.values(entryReviews).forEach(review=>review.clear());
   window.ETimerDepartmentTime?.reset();
@@ -5439,6 +5561,6 @@ if ("serviceWorker" in navigator) {
 <script src="pdf-assets-inline.js?v=80"></script>
 <script src="pdf-export-ui.js?v=112"></script>
 <script src="timer-attention.js?v=117"></script>
-<script src="department-time.js?v=117"></script>
+<script src="department-time.js?v=118"></script>
 </body>
 </html>

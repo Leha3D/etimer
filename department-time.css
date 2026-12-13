@@ -77,21 +77,9 @@
 #statisticsFilter:focus-visible { outline: 2px solid #73e1ae; outline-offset: 2px; }
 #departmentTimeSection { display: none; }
 body.moderator-mode #departmentTimeSection { display: block; }
-#departmentTimeBtn {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  text-align: start;
-  cursor: pointer;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-}
-#departmentTimeBtn .heading-icon { display: inline-flex; color: #73e1ae; }
-#departmentTimeBtn svg { width: 23px; height: 23px; }
+.stats-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.stats-header .attention-heading { min-width: 0; align-self: center; }
+.stats-header h2 .heading-icon { color: #73e1ae; }
 .stats-expand, .stats-copy, #departmentTimeRefresh {
   display: inline-grid;
   place-items: center;
@@ -107,10 +95,10 @@ body.moderator-mode #departmentTimeSection { display: block; }
   cursor: pointer;
 }
 .stats-expand::before { content: "+"; font-size: 21px; line-height: 1; }
-[aria-expanded="true"] > .stats-expand::before { content: "−"; }
+.stats-expand[aria-expanded="true"]::before { content: "−"; }
 .stats-copy svg, #departmentTimeRefresh svg { width: 19px; height: 19px; }
 #departmentTimeRefresh { height: 46px; width: 46px; margin: 0; }
-.stats-controls, .stats-title, .stats-name { display: flex; align-items: center; gap: 12px; }
+.stats-controls, .stats-title { display: flex; align-items: center; gap: 12px; }
 .stats-controls { margin-top: 18px; align-items: flex-start; }
 #departmentTimeMonth { flex: 1 1 auto; max-width: 340px; }
 #departmentTimeStatus:not(:empty) { color: #bdcec8; margin: 16px 0 0; }
@@ -127,20 +115,21 @@ body.moderator-mode #departmentTimeSection { display: block; }
 .stats-feedback textarea { display: block; height: 5rem; width: 100%; background: #151c1d; color: inherit; }
 .stats-columns, .stats-worker {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(132px, 22%) minmax(150px, 24%);
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr) minmax(0, .9fr) minmax(0, 1.1fr);
   align-items: center;
   gap: 10px;
   padding: 10px 16px;
 }
 .stats-columns { color: #c2d3cc; font-size: .85rem; background: #23302f; }
-.stats-columns span:not(:first-child) { text-align: center; }
+.stats-source-heading { text-align: center; }
+.stats-total-heading { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.stats-total-heading .stats-copy { width: 34px; height: 34px; margin: 0; }
+.stats-worker-name { min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+.stats-worker-total { align-self: center; color: #73e1ae; font-variant-numeric: tabular-nums; }
 .stats-worker + .stats-worker { border-top: 1px solid #314441; }
-.stats-name { flex-wrap: wrap; gap: 3px 12px; min-width: 0; }
-.stats-name span { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
-.stats-name strong { font-weight: 700; color: #73e1ae; white-space: nowrap; }
-.stats-time, .stats-name strong { font-variant-numeric: tabular-nums; }
 .stats-time {
   display: grid;
+  font-variant-numeric: tabular-nums;
   place-content: center;
   justify-self: center;
   min-height: 38px;
@@ -154,22 +143,22 @@ body.moderator-mode #departmentTimeSection { display: block; }
 }
 button.stats-time { color: #e9f3ee; border-color: #405653; background: #202c2b; cursor: pointer; }
 .stats-copy:hover, #departmentTimeRefresh:hover, button.stats-time:hover,
-#departmentTimeBtn:hover .stats-expand { border-color: #73e1ae; background: #273c36; }
+#departmentTimeBtn:hover { border-color: #73e1ae; background: #273c36; }
 @media(max-width: 690px) {
-  .stats-columns { display: none; }
+  .stats-columns .stats-source-heading { display: none; }
   .stats-title { padding: 10px 12px; }
-  .stats-worker {
+  .stats-columns, .stats-worker {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 9px;
     padding: 12px;
     border-top: 1px solid #314441;
     align-items: stretch;
   }
-  .stats-name { grid-column: 1 / -1; }
+  .stats-columns { align-items: center; }
   .stats-time { width: 100%; padding: 6px 2px; grid-template-rows: 1fr auto; gap: 4px; font-size: .88rem; }
   .stats-time::before { content: attr(data-label); color: #b6c8c0; font-size: .75rem; align-self: center; overflow-wrap: anywhere; }
-  #departmentTimeBtn { font-size: 1.3rem; gap: 9px; }
-  #departmentTimeBtn .stats-expand { width: 34px; height: 34px; }
+  .stats-header { gap: 6px; }
+  #departmentTimeBtn { width: 36px; height: 36px; }
   #recentSection .history-row { grid-template-columns: minmax(0, 1fr) auto; }
   #recentSection .history-main { display: contents; }
   #recentSection .history-title { grid-area: 1 / 1; overflow-wrap: anywhere; }
@@ -199,7 +188,7 @@ button.stats-time { color: #e9f3ee; border-color: #405653; background: #202c2b; 
   .monthly-table td:first-child { font-weight: 600; }
 }
 @media(max-width: 390px) {
-  .stats-worker { padding: 9px 7px; gap: 7px; }
+  .stats-columns, .stats-worker { padding: 9px 7px; gap: 7px; }
   .stats-time::before { font-size: .71rem; }
   #monthlyOverlay { padding: 8px; }
   #monthlyOverlay .monthly-modal { padding: 16px 10px; }

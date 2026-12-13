@@ -21,7 +21,7 @@ const timerWords110={
   timerStorage:["Не удалось сохранить таймер на устройстве. Проверьте свободное место и повторите.","Could not save the timer on this device. Check the available space and try again.","Taimerit ei saanud seadmesse salvestada. Kontrolli vaba ruumi ja proovi uuesti."]
 };
 
-function createWorkerTimer({element:$,translate:t,format,status,owner,send,refresh}){
+function createWorkerTimer({element:$,translate:t,format,status,owner,send,refresh,onDisplay}){
   let dbPromise,context=null,lastFigures="";
   const oldKey="eugesta_active_session_v1",signal="etimer.timer.change.v110";
   const oldWorker=localStorage.getItem("eugesta_worker");
@@ -90,6 +90,7 @@ function createWorkerTimer({element:$,translate:t,format,status,owner,send,refre
     const active=draft && ctx.runId===draft.id;
     const seconds=draft?Math.max(0,((active?Date.now():lastMark(draft))-draft.start)/1000):0;
     const value=format(seconds);
+    onDisplay?.(value,!!active,!!draft);
     if(value===lastFigures)return;
     lastFigures=value;$("timerText").textContent=value;
     const digits=value.replaceAll(":","");

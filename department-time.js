@@ -93,17 +93,18 @@
       const people = sorted(dept.workers, workerName);
       const feedback = element('div', '', 'stats-feedback');
       feedback.setAttribute('role', 'status');
-      title.append(element('h3', departmentName(dept)), copyButton(dept, people, feedback));
+      title.append(element('h3', departmentName(dept)));
       const columns = element('div', null, 'stats-columns');
-      columns.setAttribute('aria-hidden', 'true');
-      columns.append(element('span', t('workerLabel') + ' · ' + t('recordsTotal')),
-        element('span', t('timerHeading')), element('span', t('manualWorkTitle')));
-      section.append(title, feedback, columns);
+      const totalHeading = element('div', null, 'stats-total-heading');
+      totalHeading.append(element('span', t('recordsTotal')), copyButton(dept, people, feedback));
+      columns.append(element('span', t('workerLabel')), totalHeading,
+        element('span', t('timerHeading'), 'stats-source-heading'), element('span', t('manualWorkTitle'), 'stats-source-heading'));
+      section.append(title, columns, feedback);
       for (const worker of people) {
         const row = element('div', null, 'stats-worker');
-        const name = element('div', null, 'stats-name');
-        name.append(element('span', workerName(worker)), element('strong', workerTotal(worker)));
-        row.append(name, sourceTime(worker, dept, 'timer'), sourceTime(worker, dept, 'manual'));
+        row.append(element('span', workerName(worker), 'stats-worker-name'),
+          element('strong', workerTotal(worker), 'stats-worker-total'),
+          sourceTime(worker, dept, 'timer'), sourceTime(worker, dept, 'manual'));
         section.append(row);
       }
       groups.append(section);
