@@ -699,21 +699,58 @@ body.moderator-mode #managerTabs, #workerControls.has-tabs #workFormTabs:not([hi
 #lastExtraType[hidden]{display:none}
 #lastExtraType .last-type-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 #lastExtraType:focus-visible{outline:2px solid #73e1ae;outline-offset:2px}
-#finishStoreDialog {
-  width: min(440px,calc(100% - 24px)); max-height: 88dvh; overflow: auto;
-  padding: clamp(16px,4vw,25px); color: #edf6f1; color-scheme: dark;
-  background: #1c2523; border: 1px solid #486058; border-radius: 18px;
+#timerRecovery #store {
+  display: block; width: 100%; min-width: 0; height: 46px; padding: 0 12px 0 41px;
+  background: #17201d; color: inherit; border: 1px solid #496157; border-radius: 10px;
+  font: inherit; font-size: 16px; color-scheme: dark;
 }
-#finishStoreDialog::backdrop { background: #080e0cba; }
-#finishStoreTitle { margin: 0 0 12px; }
-#finishStoreNote { color: #c1d3c9; line-height: 1.4; }
-#finishStoreSelect {
-  width: 100%; height: 46px; background: #17201d; border: 1px solid #496157;
-  color: inherit; border-radius: 10px; padding: 0 10px; font: inherit;
+#timerStoreField { min-width: 0; }
+#timerStoreChoices:not(:empty) {
+  max-height: min(224px, 30dvh); overflow-y: auto; overscroll-behavior: contain;
+  border: 1px solid #60897a; border-radius: 0 0 11px 11px; background: #182321;
 }
-#finishStoreStatus:empty { display: none; }
-#finishStoreDialog .recovery-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
-#finishStoreConfirm:disabled { opacity: .48; }
+#timerStoreField:has(#timerStoreChoices:not(:empty)) #store {
+  border-color: #60897a; border-radius: 11px 11px 0 0; border-bottom: 0;
+}
+#timerStoreChoices button {
+  display: block; width: 100%; min-height: 44px; margin: 0; padding: 9px 12px 9px 41px;
+  border: 0; background: transparent; color: #edf5f1; font: inherit; font-size: 16px;
+  text-align: start; overflow-wrap: anywhere; cursor: pointer;
+}
+#timerStoreChoices button + button { border-top: 1px solid #31453f; }
+#timerStoreChoices button:is(:hover,:focus-visible) { background: #284036; color: #96ecbf; outline-offset: -2px; }
+#timerStoreNotice:not(:empty) { margin-top: 7px; color: #c5d5cf; font-size: .88rem; line-height: 1.4; }
+.entry-picker { display: contents; }
+@media (max-width: 760px) {
+  #headEntry, #timerRecovery { padding: 16px; }
+  #headEntryFields { grid-template-columns: minmax(0,1fr); }
+  #headEntryFields > label { grid-template-columns: minmax(0,1fr); }
+  #headEntryFields :is(select,input:not([type])) {
+    display: block; height: 46px; margin: 0; padding: 0 10px; font-size: 16px;
+  }
+  /* iOS may add the native picker padding outside the specified width.
+     The frame supplies all horizontal and vertical spacing. */
+  :is(#headEntry,#timerRecovery) .entry-picker {
+    display: flex; align-items: center; box-sizing: border-box;
+    width: 100%; min-width: 0; height: 46px; padding: 0 10px;
+    color: #edf5f1; background: #151d1d; border: 1px solid #49615d; border-radius: 10px;
+  }
+  :is(#headEntry,#timerRecovery) .entry-picker:focus-within {
+    border-color: #73e1ae; box-shadow: 0 0 0 2px #73e1ae33;
+  }
+  :is(#headEntry,#timerRecovery) .entry-picker input {
+    -webkit-appearance: none; appearance: none; display: block; box-sizing: border-box;
+    width: 100%; max-width: 100%; min-width: 0; height: 100%; margin: 0; padding: 0;
+    border: 0; border-radius: 0; outline: 0; box-shadow: none; background: transparent;
+    color: inherit; color-scheme: dark; font: inherit; font-size: 16px; line-height: normal;
+    text-align: start; font-variant-numeric: tabular-nums;
+  }
+  .entry-picker input::-webkit-date-and-time-value {
+    display: flex; align-items: center; justify-content: flex-start; height: 100%;
+    text-align: start; padding: 0; margin: 0;
+  }
+  .entry-picker input::-webkit-datetime-edit { padding: 0; margin: 0; }
+}
 /* Main navigation and account menu */
 #installMenuBtn[hidden] { display: none !important; }
 .app-navigation :is(#companyTemplatesBtn,#pdfExportBtn) { position: relative; margin: 0; padding: 0; }
@@ -857,21 +894,12 @@ body.moderator-mode #managerTabs, #workerControls.has-tabs #workFormTabs:not([hi
       <button type="button" class="timer-danger" id="confirmDiscardTimer" data-i18n="timerDiscard">Отменить таймер</button>
     </div>
   </dialog>
-  <dialog id="finishStoreDialog" aria-labelledby="finishStoreTitle">
-    <h3 id="finishStoreTitle" data-i18n="chooseStore">Выберите магазин</h3>
-    <p id="finishStoreNote" data-i18n="finishStoreNote"></p>
-    <select id="finishStoreSelect" aria-labelledby="finishStoreTitle"></select>
-    <p id="finishStoreStatus" role="status"></p>
-    <div class="recovery-actions">
-      <button type="button" class="timer-secondary" id="finishStoreBack" data-i18n="finishStoreBack">Назад</button>
-      <button type="button" class="timer-primary" id="finishStoreConfirm" data-i18n="finish" disabled>Закончить</button>
-    </div>
-  </dialog>
   <dialog id="timerRecovery" aria-labelledby="timerRecoveryTitle">
     <h3 id="timerRecoveryTitle" data-i18n="timerUnfinished">Незавершённый таймер</h3>
     <p id="recoveryDescription"></p>
     <label for="recoveryEnd" data-i18n="timerEndAt">Время окончания</label>
-    <input id="recoveryEnd" type="datetime-local" step="1" required>
+    <span class="entry-picker"><input id="recoveryEnd" type="datetime-local" step="1" required></span>
+    <div id="recoveryStoreSlot"></div>
     <p id="recoveryError" role="alert"></p>
     <div class="recovery-actions">
       <button type="button" class="timer-primary" id="recoveryContinue" data-i18n="timerContinue">Продолжить отсчёт</button>
@@ -898,11 +926,14 @@ body.moderator-mode #managerTabs, #workerControls.has-tabs #workFormTabs:not([hi
     <div class="collapsible-content" id="sessionContent">
     <div id="display" role="timer" aria-live="off"><span id="timerFigures" aria-hidden="true"></span><span id="timerText">00:00:00</span></div>
     <input id="worker" type="hidden">
-    <div class="field store-field"><label for="store" data-i18n="storeLabel">Магазин</label><div class="timer-store-select">
+    <div class="field store-field" id="timerStoreField"><label for="store" data-i18n="storeLabel">Магазин</label><div class="timer-store-select">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="timerStoreMark" d="M3 10l2-6h14l2 6M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 13v7h14v-7M10 20v-5h4v5"/></svg>
-      <select id="store" aria-describedby="timerStoreHint"></select>
+      <select id="store" aria-describedby="timerStoreHint timerStoreNotice"></select>
       <span class="store-hint" id="timerStoreHint" data-i18n="chooseStore">Выберите магазин</span>
-    </div></div>
+    </div>
+    <div id="timerStoreChoices" role="group" data-i18n-aria="chooseStore" hidden></div>
+    <div id="timerStoreNotice" role="status"></div>
+    </div>
     <div class="timer-actions">
       <button type="button" class="timer-primary" id="start"><span aria-hidden="true">▶</span><span data-i18n="timerStart">Старт</span></button>
       <button type="button" class="timer-primary" id="finish" hidden><span aria-hidden="true">■</span><span data-i18n="finish">Закончить</span></button>
@@ -1052,11 +1083,11 @@ body.moderator-mode #managerTabs, #workerControls.has-tabs #workFormTabs:not([hi
     </div>
     <form id="headEntryForm">
       <fieldset id="headEntryFields" class="manual-modal-grid">
-        <label class="full"><span data-i18n="recordDate">Дата записи</span><input type="date" id="headEntryDate" required></label>
+        <label class="full"><span data-i18n="recordDate">Дата записи</span><span class="entry-picker"><input type="date" id="headEntryDate" required></span></label>
         <label id="headStoreField" class="full"><span data-i18n="storeLabel">Магазин</span><select id="headEntryStore"></select></label>
         <label id="headTypeField" class="full"><span data-i18n="manualWorkType">Тип работы *</span><input id="headEntryType" maxlength="200"></label>
-        <label><span data-i18n="manualStart">Начало</span><input id="headEntryStart" type="time" step="1"></label>
-        <label><span data-i18n="manualEnd">Окончание</span><input id="headEntryEnd" aria-describedby="headEntrySummary headEntryOverlap" type="time" step="1"></label>
+        <label><span data-i18n="manualStart">Начало</span><span class="entry-picker"><input id="headEntryStart" type="time" step="1"></span></label>
+        <label><span data-i18n="manualEnd">Окончание</span><span class="entry-picker"><input id="headEntryEnd" aria-describedby="headEntrySummary headEntryOverlap" type="time" step="1"></span></label>
         <div class="full time-review" id="headEntryReview" hidden>
           <div id="headEntrySummary" class="time-summary" aria-live="polite"></div>
           <label id="headEntryNextLabel" hidden><input type="checkbox" id="headEntryNext"><span data-i18n="timeNextDay">Окончание на следующий день</span></label>
@@ -1567,7 +1598,7 @@ body.moderator-mode #managerTabs, #workerControls.has-tabs #workFormTabs:not([hi
   </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="worker-timer.js?v=119"></script>
+<script src="worker-timer.js?v=1191"></script>
 <script>
 
 

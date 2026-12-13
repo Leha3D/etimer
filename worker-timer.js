@@ -1,9 +1,8 @@
 /* Worker timer, V110. Account/company drafts and completed, unacknowledged entries
    share an IndexedDB transaction, so terminating a page cannot split a finish. */
 const timerWords110={
-  finishStoreNote:["Отсчёт идёт до нажатия «Закончить».","The timer runs until you confirm Finish.","Taimer käib, kuni vajutad „Lõpeta“."],
+  finishStoreNote:["Таймер идёт. После выбора магазина нажмите «Закончить» ещё раз.","The timer is running. Select a store, then press Finish again.","Taimer käib. Vali kauplus ja vajuta uuesti „Lõpeta“."],
   finishStoreEmpty:["В компании нет доступных магазинов.","No company stores are available.","Ettevõttel pole saadaolevaid kauplusi."],
-  finishStoreBack:["Назад","Back","Tagasi"],
   storeChanged:["Магазин изменился в другом окне. Проверьте выбор.","The store changed in another window. Check the selection.","Kauplust muudeti teises aknas. Kontrolli valikut."],
   timerReloadWarning:["Таймер запущен. После обновления выберите «Продолжить отсчёт» или укажите время окончания. Обновить страницу?","A timer is running. After refreshing, continue the timer or specify its end time. Reload the page?","Taimer käib. Pärast värskendamist jätka ajavõttu või määra lõpuaeg. Kas laadida leht uuesti?"],
   timerDiscard:["Отменить таймер","Discard timer","Tühista taimer"],
@@ -32,7 +31,8 @@ function createWorkerTimer({element:$,translate:t,format,status,owner,send,refre
   const oldWorker=localStorage.getItem("eugesta_worker");
   const store=$("store"),dialog=$("timerRecovery"),endInput=$("recoveryEnd");
   const discard=$("discardTimerDialog");
-  const chooser=$("finishStoreDialog"),choice=$("finishStoreSelect"),confirmStore=$("finishStoreConfirm");
+  const storeField=$("timerStoreField"),timerActions=storeField.nextElementSibling;
+  const choices=$("timerStoreChoices"),notice=$("timerStoreNotice"),recoverySlot=$("recoveryStoreSlot");
   const fields=$("manualRecordContent"),manualToggle=$("timerManualToggle");
   const channel=typeof BroadcastChannel==="function"?new BroadcastChannel(signal):null;
   const masks=["abcdef","bc","abdeg","abcdg","bcfg","acdfg","acdefg","abc","abcdefg","abcdfg"];
@@ -123,7 +123,13 @@ function createWorkerTimer({element:$,translate:t,format,status,owner,send,refre
     const draft=ready&&ctx.state.active,active=!!draft&&ctx.runId===draft.id,review=!!draft&&!active;
     const busy=!ready||ctx.busy;
     if(discard.open && discard.dataset.timerId!==draft?.id)discard.close();
-    if(chooser.open && (chooser.dataset.timerId!==draft?.id || draft?.store))chooser.close();
+    if(!dialog.open && recoverySlot.contains(storeField)){
+      timerActions.before(storeField);
+      if(!draft)store.selectedIndex=-1;
+      clearStorePrompt();
+    }
+    if(!draft || storeField.dataset.timerId!==draft.id)clearStorePrompt();
+    else if(draft.store)closeChoices();
     document.body.classList.toggle("worker-finishing",!!draft);
     $("display").classList.toggle("timer-running",active);
     $("start").hidden=!!draft;$("start").disabled=busy||!enabled;
@@ -132,7 +138,7 @@ function createWorkerTimer({element:$,translate:t,format,status,owner,send,refre
     $("reviewTimer").hidden=!review;$("reviewTimer").disabled=busy;
     $("recoveryContinue").disabled=busy||!enabled;
     $("recoveryFinish").disabled=busy;
-    store.disabled=busy||review||(!enabled&&!active);
+    store.disabled=busy || (review ? !recoverySlot.contains(storeField) : !enabled&&!active);
     if(!busy)showStore(draft);
     draw();
   }
@@ -185,47 +191,85 @@ function createWorkerTimer({element:$,translate:t,format,status,owner,send,refre
     if(open && !$("manualRecordStore").value)$("manualRecordStore").value=store.value;
   }
   manualToggle.onclick=()=>manualOpen(fields.hidden);
-  function selectedStore(select){
-    const option=select.selectedOptions[0];
-    return {store:option?.value||"",storeId:option?.dataset.storeId||null};
+  function closeChoices(){
+    if(choices.hidden)return;
+    choices.hidden=true;
+    choices.replaceChildren();
   }
+  function storeNotice(key){
+    if(key)notice.dataset.i18n=key;
+    else delete notice.dataset.i18n;
+    notice.textContent=key?t(key):"";
+  }
+  function clearStorePrompt(){
+    if(!storeField.dataset.timerId)return;
+    delete storeField.dataset.timerId;
+    closeChoices();
+    storeNotice("");
+  }
+
+  // Use one field and one source of options, including while recovering an end time.
   async function askStore(ctx,id,kind){
-    if(chooser.open)return;
-    chooser.dataset.timerId=id;
-    chooser.dataset.kind=kind;
-    choice.replaceChildren();
-    confirmStore.disabled=true;
-    $("finishStoreNote").hidden=kind!=="finish";
-    const info=$("finishStoreStatus");
-    info.textContent="";
-    chooser.showModal();
-    const valid=()=>current(ctx) && ctx.state.active?.id===id && chooser.open && chooser.dataset.timerId===id;
-    if(!store.options.length){
-      info.textContent=t("loading");
-      try{await loadStores(valid,true);}
-      catch{if(valid())info.textContent=t("loadFailed");return;}
-      if(!valid())return;
+    const recovering=kind==="recover";
+    if(recovering && !recoverySlot.contains(storeField)){
+      recoverySlot.append(storeField);
+      showStore(ctx.state.active);
     }
-    const placeholder=new Option(t("chooseStore"),"",true,true);
-    placeholder.disabled=true;placeholder.hidden=true;
-    choice.replaceChildren(placeholder);
-    for(const option of store.options)if(option.value)choice.add(option.cloneNode(true));
-    choice.selectedIndex=0;
-    info.textContent=choice.options.length>1?"":t("finishStoreEmpty");
-    choice.focus();
+    store.disabled=false;
+    storeField.dataset.timerId=id;
+    const valid=()=>current(ctx) && ctx.state.active?.id===id && !ctx.state.active.store &&
+      storeField.dataset.timerId===id && (recovering ? dialog.open : ctx.runId===id);
+    if(!store.options.length){
+      if(notice.dataset.i18n==="loading")return;
+      storeNotice("loading");
+      try{await loadStores(valid,true);}
+      catch{if(valid())storeNotice("loadFailed");return;}
+      if(!valid())return;
+      if(!store.options.length){storeNotice("finishStoreEmpty");return;}
+    }
+    storeNotice(recovering?"":"finishStoreNote");
+    // Expand in place. Mobile browsers cannot always open a native select from a different button.
+    choices.replaceChildren();
+    for(const option of store.options){
+      const button=document.createElement("button");
+      button.type="button";
+      button.textContent=option.label;
+      button.onclick=()=>{
+        if(!valid() || ctx.busy)return;
+        if(!store.contains(option)){void askStore(ctx,id,kind);return;}
+        store.selectedIndex=option.index;
+        store.dispatchEvent(new Event("change",{bubbles:true}));
+      };
+      choices.append(button);
+    }
+    choices.hidden=false;
+    choices.scrollTop=0;
+    choices.firstElementChild.focus({preventScroll:true});
+    storeField.scrollIntoView({block:"center"});
   }
-  choice.onchange=()=>{confirmStore.disabled=!choice.value;};
-  confirmStore.onclick=()=>{
+  store.onchange=async()=>{
     const ctx=context;
-    if(!chooser.open || !current(ctx) || ctx.state.active?.id!==chooser.dataset.timerId || !choice.value)return;
-    const shop=selectedStore(choice),kind=chooser.dataset.kind;
-    chooser.close();
-    void action(kind,shop);
+    if(!current(ctx) || !ctx.state.active || !store.value)return;
+    const fromList=!choices.hidden,id=ctx.state.active.id;
+    closeChoices();
+    const option=store.selectedOptions[0];
+    await action("store",{store:option.value,storeId:option.dataset.storeId||null});
+    if(fromList && current(ctx) && ctx.state.active?.id===id){
+      const finish=dialog.open?$("recoveryFinish"):$("finish");
+      (ctx.state.active.store?finish:store).focus({preventScroll:true});
+    }
   };
-  $("finishStoreBack").onclick=()=>chooser.close();
-  store.onchange=()=>{
-    if(current(context) && context.runId && store.value)void action("store",selectedStore(store));
+  store.addEventListener("pointerdown",closeChoices);
+  choices.onkeydown=event=>{
+    if(event.key!=="Escape")return;
+    event.preventDefault();
+    closeChoices();
+    store.focus();
   };
+  document.addEventListener("click",event=>{
+    if(!choices.hidden && !event.target.closest("#timerStoreField,#finish,#recoveryFinish"))closeChoices();
+  });
+  dialog.addEventListener("close",render);
   function hideAccount(mode){
     if(mode==="loading"&&current(context))return;
     if(dialog.open)dialog.close();
@@ -262,7 +306,8 @@ function createWorkerTimer({element:$,translate:t,format,status,owner,send,refre
       newDraft=makeDraft(profile,at,store.value,store.selectedOptions[0]?.dataset.storeId,profile.department_id);
     }else{
       if(!d)return;
-      if((kind==="finish" || kind==="store") && ctx.runId!==d.id)return;
+      if(kind==="finish" && ctx.runId!==d.id)return;
+      if(kind==="store" && ctx.runId!==d.id && !(dialog.open && recoverySlot.contains(storeField)))return;
       if(kind==="resume"&&profile.show_timer_panels===false)return;
       if(kind==="recover"){
         ending=endInput.value===ctx.proposedValue?ctx.proposedEnd:new Date(endInput.value).getTime();
@@ -270,7 +315,7 @@ function createWorkerTimer({element:$,translate:t,format,status,owner,send,refre
           $("recoveryError").textContent=t("timerBadEnd");endInput.focus();return;
         }
       }
-      if((kind==="finish" || kind==="recover") && !d.store && !shop?.store){
+      if((kind==="finish" || kind==="recover") && !d.store){
         return askStore(ctx,d.id,kind);
       }
       if(kind==="finish"&&ending-d.start<500){status("timerShort","err");return;}
@@ -285,7 +330,7 @@ function createWorkerTimer({element:$,translate:t,format,status,owner,send,refre
         if(kind==="store"){Object.assign(s.active,shop);return true;}
         if(kind==="resume"){s.active.last=Math.max(d.last,at);return true;}
         if(kind!=="cancel")s.pending.push({id:d.id,user_id:ctx.user,company_id:ctx.company,
-          department_id:d.departmentId,store_id:(shop||d).storeId,store_name:(shop||d).store,
+          department_id:d.departmentId,store_id:d.storeId,store_name:d.store,
           ...workRecordTimes({start:d.start,end:ending,duration:Math.max(1,Math.round((ending-d.start)/1000))})});
         s.active=null;return true;
       });
@@ -294,7 +339,11 @@ function createWorkerTimer({element:$,translate:t,format,status,owner,send,refre
         tell(ctx);
       }
       if(!current(ctx))return;
-      if(committed){
+      if(committed && kind==="store"){
+        // A store change must not resume a recovered timer or replace its chosen end time.
+        if(dialog.open)$("recoveryError").textContent="";
+        status("");
+      }else if(committed){
         ctx.runId=state.active?.id||null;ctx.away=document.hidden;
         if(!state.active)store.selectedIndex=-1;
         if(dialog.open)dialog.close();
