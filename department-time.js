@@ -35,21 +35,31 @@
   const workerName = worker => worker.name || t('departmentTimeUnknownWorker');
   const departmentName = dept => dept.id == null ? t('noDepartment') : dept.name || t('departmentTimeUnknownDept');
 
-  function copyButton(dept, people, feedback) {
+  function copyButton(people, feedback) {
     const button = element('button', null, 'stats-copy');
     button.type = 'button';
     button.title = t('copyHours');
-    button.setAttribute('aria-label', button.title + ' · ' + departmentName(dept));
-    button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></svg>';
+    button.setAttribute('aria-label', button.title);
+    button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="stats-copy-sheets"><path d="M15 6V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h2"/><rect x="8.5" y="7" width="11" height="14" rx="1.5"/></g><path class="stats-copy-check" d="m4.5 12 5 5L20 6.5"/></svg>';
+    let attempt = 0, resetTimer;
     button.onclick = async () => {
       if (!permitted(currentProfile) || panel.hidden) return;
+      const currentAttempt = ++attempt;
+      clearTimeout(resetTimer);
+      button.classList.remove('is-copied');
       const text = people.map(worker => workerName(worker).replace(/[\n\r\t]+/g, ' ') + '\t' + workerTotal(worker)).join('\n');
       feedback.replaceChildren();
       try {
         await navigator.clipboard.writeText(text);
+        if (currentAttempt !== attempt || !button.isConnected) return;
+        button.classList.add('is-copied');
         feedback.textContent = t('copiedHours');
-        setTimeout(() => { if (!feedback.querySelector('textarea')) feedback.textContent = ''; }, 2200);
+        resetTimer = setTimeout(() => {
+          button.classList.remove('is-copied');
+          feedback.replaceChildren();
+        }, 1000);
       } catch {
+        if (currentAttempt !== attempt || !button.isConnected) return;
         const field = element('textarea');
         field.readOnly = true;
         field.value = text;
@@ -65,7 +75,8 @@
     const key = kind === 'timer' ? 'timerHeading' : 'manualWorkTitle';
     const target = worker.id && worker.sources.has(kind);
     const value = element(target ? 'button' : 'span', target ? fmt(worker[kind]) : '—', 'stats-time');
-    value.dataset.label = t(key);
+    value.dataset.label = t(kind === 'manual' ? 'extraTabLabel' : key);
+    value.dataset.source = kind;
     if (kind === 'manual' && worker.sources.has(kind)) {
       const quantity = worker.pieces + ' ' + t('entryPieces');
       value.replaceChildren(element('strong', quantity, 'stats-pieces'));
@@ -89,24 +100,27 @@
     const sorted = (map, getName) => [...map.values()].sort((a, b) => collator.compare(getName(a), getName(b)));
     for (const dept of sorted(report.departments, departmentName)) {
       const section = element('section', null, 'stats-group');
+      section.setAttribute('aria-label', departmentName(dept));
       const title = element('div', null, 'stats-title');
       const people = sorted(dept.workers, workerName);
       const feedback = element('div', '', 'stats-feedback');
       feedback.setAttribute('role', 'status');
-      title.append(element('h3', departmentName(dept)));
+      feedback.setAttribute('aria-atomic', 'true');
+      title.append(element('h3', departmentName(dept)), feedback);
+      const table = element('div', null, 'stats-table');
       const columns = element('div', null, 'stats-columns');
-      const totalHeading = element('div', null, 'stats-total-heading');
-      totalHeading.append(element('span', t('recordsTotal')), copyButton(dept, people, feedback));
-      columns.append(element('span', t('workerLabel')), totalHeading,
+      columns.append(element('span', t('workerLabel')), element('span', t('recordsTotal')),
+        copyButton(people, feedback),
         element('span', t('timerHeading'), 'stats-source-heading'), element('span', t('manualWorkTitle'), 'stats-source-heading'));
-      section.append(title, columns, feedback);
+      table.append(columns);
       for (const worker of people) {
         const row = element('div', null, 'stats-worker');
         row.append(element('span', workerName(worker), 'stats-worker-name'),
           element('strong', workerTotal(worker), 'stats-worker-total'),
           sourceTime(worker, dept, 'timer'), sourceTime(worker, dept, 'manual'));
-        section.append(row);
+        table.append(row);
       }
+      section.append(title, table);
       groups.append(section);
     }
   }
