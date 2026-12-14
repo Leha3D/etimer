@@ -619,7 +619,7 @@ body.department-head-mode .head-entry-trigger{display:inline-flex;align-items:ce
 
 <link rel="stylesheet" href="department-tools.css?v=1092">
 <link rel="stylesheet" href="worker-timer.css?v=1103">
-<link rel="stylesheet" href="department-time.css?v=119">
+<link rel="stylesheet" href="department-time.css?v=1192">
 <style>
 .time-review{grid-column:1/-1;min-width:0;padding:10px 12px;border:1px solid #40574d;border-radius:10px;background:#1a2622;font-size:14px;line-height:1.45}
 .time-review[hidden],.time-review label[hidden],.time-review .time-overlap:empty{display:none}
@@ -794,6 +794,36 @@ body.moderator-mode #managerTabs, #workerControls.has-tabs #workFormTabs:not([hi
   .app-navigation .brand-refresh img{width:50px}
   #menuPanel{top:calc(var(--menu-top) + 52px)}
 }
+
+/* Header icons share the PDF tooltip. On a touch screen the compact caption is always visible. */
+.top :is(.app-navigation,.app-utilities) > .top-action { position: relative; inset: auto; overflow: visible; }
+.top .top-caption { display: none; }
+.top .top-action .recent-tool-label { white-space: normal; z-index: 5; }
+.top :is(#companyTemplatesBtn,#autoCompBtn) .recent-tool-label { left: auto; right: 0; }
+.top :is(#modMenuBtn,#departmentMenuBtn,#adminMenuBtn) .recent-tool-label {
+  left: 50%; transform: translateX(-50%);
+}
+@media (hover: none) {
+  .top .top-action:not([hidden]) { flex-direction: column; justify-content: center; align-content: center; justify-items: center; gap: 2px; padding: 0; }
+  .top .top-action .top-caption { display: block; color: #d3e2dc; font: 600 10px/1.1 system-ui,sans-serif; text-align: center; }
+  .top .top-action svg { width: 20px; height: 20px; }
+  .top #menuBtn { display: flex; align-items: center; }
+  .top #menuBtn .menu-glyph { font-size: 19px; line-height: 20px; }
+  .top .brand-refresh img { height: 24px; width: auto; }
+  .top #modMenuBtn { width: 58px; flex-basis: 58px; }
+  .top #pdfExportBtn { gap: 2px; }
+}
+@media (hover: none) and (max-width:345px) {
+  .top .app-navigation { gap: 1px; }
+}
+#workFormTabs button:disabled { opacity: 1; background: transparent; color: #8d9f96; cursor: default; }
+#reviewRestrictedTimer { display: none; }
+@media (max-width:760px) {
+  body.worker-timer-off.worker-extra-off #workerControls { display: none !important; }
+  body.worker-timer-off #reviewRestrictedTimer:not([hidden]) {
+    display: inline-flex; gap: 9px; align-items: center; min-height: 44px; margin-bottom: 10px;
+  }
+}
 </style>
 </head>
 <body>
@@ -854,18 +884,18 @@ body.moderator-mode #managerTabs, #workerControls.has-tabs #workFormTabs:not([hi
 <div class="app">
   <header class="top">
     <div class="app-navigation">
-      <button class="icon-btn menu" type="button" data-i18n-aria="menuLabel" aria-label="Меню" aria-controls="menuPanel" aria-expanded="false" id="menuBtn">☰</button>
-      <button class="brand-refresh" type="button" id="logoRefreshBtn" data-i18n-aria="refreshPage" aria-label="ETimer — обновить страницу">
+      <button class="top-action recent-tool icon-btn menu" type="button" data-i18n-aria="menuLabel" aria-label="Меню" aria-controls="menuPanel" aria-expanded="false" id="menuBtn"><span class="menu-glyph" aria-hidden="true">☰</span><span class="recent-tool-label" data-i18n="menuLabel" aria-hidden="true">Меню</span><span class="top-caption" data-i18n="menuLabel" aria-hidden="true">Меню</span></button>
+      <button class="top-action recent-tool brand-refresh" type="button" id="logoRefreshBtn" data-i18n-aria="refreshPage" aria-label="ETimer — обновить страницу">
         <img src="icons/etimer-115-brand.png" width="56" height="42" alt="" aria-hidden="true" draggable="false">
-      </button>
-      <button class="nav-manage" id="modMenuBtn" type="button" data-i18n-aria="moderatorPanel" aria-label="Управление компанией"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V3h14v18M9 7h1m4 0h1M9 11h1m4 0h1M10 21v-6h4v6"/></svg></button>
-      <button class="nav-manage" id="departmentMenuBtn" type="button" aria-haspopup="dialog" aria-controls="departmentPanel" data-i18n-aria="deptManagement" aria-label="Управление отделом"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="5" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/></svg></button>
-      <button class="nav-manage" id="adminMenuBtn" type="button" data-i18n-aria="adminPanel" aria-label="Администрирование"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="#222c2d"/><circle cx="15" cy="17" r="3" fill="#222c2d"/></svg></button>
-      <button class="nav-manage" id="companyTemplatesBtn" type="button" aria-haspopup="dialog" data-i18n-aria="companyTemplates" aria-label="Бланки компании" title="Бланки компании"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M12 18v-7m-3 3 3-3 3 3"/></svg><span class="tpl-tooltip" aria-hidden="true" data-i18n="companyTemplates">Бланки компании</span></button>
-      <button class="nav-manage pdf-section-btn recent-tool" aria-labelledby="pdfExportLabel" aria-haspopup="dialog" id="pdfExportBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M12 11v7m-3-3 3 3 3-3"/></svg><span class="recent-tool-label" id="pdfExportLabel">Выгрузка в PDF</span></button>
+      <span class="recent-tool-label" data-i18n="refreshPage" aria-hidden="true">ETimer — обновить страницу</span><span class="top-caption" data-i18n="navReload" aria-hidden="true">Обновить</span></button>
+      <button class="top-action recent-tool nav-manage" id="modMenuBtn" type="button" data-i18n-aria="moderatorPanel" aria-label="Управление компанией"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V3h14v18M9 7h1m4 0h1M9 11h1m4 0h1M10 21v-6h4v6"/></svg><span class="recent-tool-label" data-i18n="moderatorPanel" aria-hidden="true">Управление компанией</span><span class="top-caption" data-i18n="navCompany" aria-hidden="true">Компания</span></button>
+      <button class="top-action recent-tool nav-manage" id="departmentMenuBtn" type="button" aria-haspopup="dialog" aria-controls="departmentPanel" data-i18n-aria="deptManagement" aria-label="Управление отделом"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="5" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/></svg><span class="recent-tool-label" data-i18n="deptManagement" aria-hidden="true">Управление отделом</span><span class="top-caption" data-i18n="navDept" aria-hidden="true">Отдел</span></button>
+      <button class="top-action recent-tool nav-manage" id="adminMenuBtn" type="button" data-i18n-aria="adminPanel" aria-label="Администрирование"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="#222c2d"/><circle cx="15" cy="17" r="3" fill="#222c2d"/></svg><span class="recent-tool-label" data-i18n="adminPanel" aria-hidden="true">Администрирование</span><span class="top-caption" data-i18n="navAdmin" aria-hidden="true">Админ</span></button>
+      <button class="top-action recent-tool nav-manage" id="companyTemplatesBtn" type="button" aria-haspopup="dialog" data-i18n-aria="companyTemplates" aria-label="Бланки компании"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M12 18v-7m-3 3 3-3 3 3"/></svg><span class="recent-tool-label" data-i18n="companyTemplates" aria-hidden="true">Бланки компании</span><span class="top-caption" data-i18n="navForms" aria-hidden="true">Бланки</span></button>
+      <button class="top-action recent-tool nav-manage pdf-section-btn" aria-labelledby="pdfExportLabel" aria-haspopup="dialog" id="pdfExportBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M12 11v7m-3-3 3 3 3-3"/></svg><span class="recent-tool-label" id="pdfExportLabel">Выгрузка в PDF</span><span class="top-caption" aria-hidden="true">PDF</span></button>
     </div>
     <div class="app-utilities">
-      <button id="autoCompBtn" class="auto-launch" type="button" hidden aria-haspopup="dialog" data-i18n-aria="autoComp" aria-label="Car compensation" title="Car compensation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10 2.1-5.1A2 2 0 0 1 8 3.8h8a2 2 0 0 1 1.9 1.1L20 10M4 10h16l1 2v5H3v-5l1-2Zm0 7v2.3m16-2.3v2.3M6 13.5h2m8 0h2"/></svg></button>
+      <button id="autoCompBtn" class="top-action recent-tool auto-launch" type="button" hidden aria-haspopup="dialog" data-i18n-aria="autoComp" aria-label="Car compensation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10 2.1-5.1A2 2 0 0 1 8 3.8h8a2 2 0 0 1 1.9 1.1L20 10M4 10h16l1 2v5H3v-5l1-2Zm0 7v2.3m16-2.3v2.3M6 13.5h2m8 0h2"/></svg><span class="recent-tool-label" data-i18n="autoComp" aria-hidden="true">Автокомпенсация</span><span class="top-caption" data-i18n="navCar" aria-hidden="true">Авто</span></button>
     </div>
     <div class="menu-panel" id="menuPanel">
       <div class="menu-user" id="appUserName"></div>
@@ -1032,6 +1062,7 @@ body.moderator-mode #managerTabs, #workerControls.has-tabs #workFormTabs:not([hi
         </dl>
       </div>
     </div>
+    <button id="reviewRestrictedTimer" class="records-btn" type="button" aria-haspopup="dialog" aria-controls="timerRecovery" hidden><span data-i18n="timerUnfinished">Незавершённый таймер</span> <span aria-hidden="true">›</span></button>
     <div id="moderatorRecentTools" class="mod-recent-tools">
       <div class="mod-filter-field">
       <svg class="mod-filter-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg>
@@ -1598,7 +1629,7 @@ body.moderator-mode #managerTabs, #workerControls.has-tabs #workFormTabs:not([hi
   </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="worker-timer.js?v=1191"></script>
+<script src="worker-timer.js?v=1192"></script>
 <script>
 
 
@@ -1760,14 +1791,14 @@ const workerForms = (() => {
   let selected = "timer", hasDraft = false, running = false, elapsed = "00:00:00";
 
   function paintTime() {
-    const visible = !tabs.hidden && controls.dataset.workForm === "extra" && running;
+    const visible = !tabs.hidden && controls.dataset.workForm === "extra" && !timer.disabled && running;
     badge.hidden = !visible;
     if (visible && badge.textContent !== elapsed) badge.textContent = elapsed;
   }
   function sync(loadExtra = true) {
     const p = currentProfile;
     const mobile = screen.matches && p?.role === "worker" && p.id === currentUser?.id && !p.archived_at;
-    const canTime = mobile && (p.show_timer_panels !== false || hasDraft);
+    const canTime = mobile && p.show_timer_panels !== false;
     const canAdd = mobile && p.show_extra_panels !== false;
     const previous = controls.dataset.workForm;
     if (mobile && (canTime || canAdd)) {
@@ -1777,10 +1808,13 @@ const workerForms = (() => {
     } else {
       delete controls.dataset.workForm;
     }
-    tabs.hidden = !(canTime && canAdd);
+    const focusedTab = tabs.contains(document.activeElement);
+    tabs.hidden = !(canTime || canAdd);
+    timer.disabled = !canTime;
+    extra.disabled = !canAdd;
     controls.classList.toggle("has-tabs", !tabs.hidden);
     for (const [i, tab] of [timer, extra].entries()) {
-      const active = tab.dataset.form === selected;
+      const active = !tab.disabled && tab.dataset.form === selected;
       tab.setAttribute("aria-selected", String(active));
       tab.tabIndex = active ? 0 : -1;
       if (!tabs.hidden) {
@@ -1791,11 +1825,14 @@ const workerForms = (() => {
         panels[i].removeAttribute("aria-labelledby");
       }
     }
+    if (focusedTab && !tabs.hidden && document.activeElement !== (selected === "timer" ? timer : extra)) {
+      (selected === "timer" ? timer : extra).focus({preventScroll:true});
+    }
     paintTime();
     if (loadExtra && controls.dataset.workForm === "extra" && previous !== "extra") void lastExtraType.load();
   }
   function select(tab) {
-    if (tabs.hidden || tab.getAttribute("aria-selected") === "true") return;
+    if (tabs.hidden || tab.disabled || tab.getAttribute("aria-selected") === "true") return;
     selected = tab.dataset.form;
     sync();
   }
@@ -1808,6 +1845,7 @@ const workerForms = (() => {
       else if (event.key === "ArrowLeft" || event.key === "ArrowRight") next = tab === timer ? extra : timer;
       else return;
       event.preventDefault();
+      if (next.disabled) return;
       select(next);
       next.focus();
     };
@@ -1822,7 +1860,13 @@ const workerForms = (() => {
       selected = "timer";
       hasDraft = running = false;
       delete controls.dataset.workForm;
+      controls.classList.remove("has-tabs");
       tabs.hidden = badge.hidden = true;
+      for (const tab of [timer,extra]) {
+        tab.disabled = true;
+        tab.tabIndex = -1;
+        tab.setAttribute("aria-selected","false");
+      }
     },
     timerDisplay(value, active, draft) {
       elapsed = value;
@@ -1982,6 +2026,12 @@ const recordLabels={
   departmentTimeEmpty:["За этот месяц записей нет.","No entries this month.","Sellel kuul kirjeid pole."],
   departmentTimeUnknownWorker:["Имя недоступно","Name unavailable","Nimi pole saadaval"],
   departmentTimeUnknownDept:["Название отдела недоступно","Department name unavailable","Osakonna nimi pole saadaval"],
+  navReload:["Обновить","Reload","Värskenda"],
+  navCompany:["Компания","Company","Ettevõte"],
+  navDept:["Отдел","Dept.","Osakond"],
+  navAdmin:["Админ","Admin","Haldus"],
+  navForms:["Бланки","Forms","Vormid"],
+  navCar:["Авто","Car","Auto"],
   managerViews:["Разделы отчётности","Reporting views","Aruandevaated"],
   copySources:["Копировать время таймера и доп. работы и количество","Copy timer time, extra work time and quantity","Kopeeri taimeri ja lisatöö aeg ning kogus"],
   copiedSources:["Время и количество скопированы","Times and quantities copied","Ajad ja kogused kopeeritud"],
@@ -2029,8 +2079,6 @@ function applyLanguage(){
   window.ETimerDepartmentTime?.localize();
   window.ETimerAttention?.localize();
   lastExtraType.render();
-  const carButton=$("autoCompBtn");
-  carButton.title=t(carButton.dataset.i18nAria);
   $("cancelTimer").title=t("timerDiscard");
   $("historyActivity").textContent=t(managesRecords()?"workerActivity":"entryActivity");
   document.querySelectorAll("[data-own-edit],[data-own-delete]").forEach(b=>{
@@ -2045,7 +2093,7 @@ function applyLanguage(){
     b.classList.toggle("active",active);
     b.setAttribute("aria-pressed",String(active));
   });
-  document.querySelectorAll(".nav-manage[aria-label],#logoRefreshBtn,#menuPanel .menu-action").forEach(b=>{b.title=b.getAttribute("aria-label");});
+  document.querySelectorAll("#menuPanel .menu-action").forEach(b=>{b.title=b.getAttribute("aria-label");});
   Object.values(entryReviews).forEach(review=>review.render());
   applyEnglishText();
   refreshTimerSync();

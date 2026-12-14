@@ -320,3 +320,20 @@ body:not(.moderator-mode) #history .history-sub { color: #e7f2ef; font-weight: 6
   #deptPerson .panel-choice { font-size: .89rem; }
 }
 
+
+/* The source labels and their values share the same two column centers. */
+.stats-pair:nth-child(2) { grid-template-columns: repeat(2,minmax(0,1fr)); padding-inline-end: 48px; }
+.stats-columns .stats-pair:nth-child(2) > span { padding: 0; text-align: center; }
+.stats-worker .stats-time { justify-self: center; }
+@media (max-width:760px) {
+  .stats-table { --names-width: 40%; }
+  .stats-columns, .stats-worker { grid-template-columns: minmax(0,var(--names-width)) minmax(0,1fr); }
+  .stats-table::before { width: var(--names-width); }
+  .stats-table::after { width: calc(100% - var(--names-width) - var(--gutter)); }
+  .stats-pair:nth-child(2) { gap: 4px; padding-inline: 5px; }
+  .stats-columns .stats-pair { padding: 45px 6px 6px; align-content: end; }
+  .stats-columns .stats-pair:nth-child(2) { padding-inline: 5px; align-items: end; }
+  .stats-worker .stats-time { justify-self: stretch; width: auto; font-size: clamp(.76rem,3.3vw,.87rem); }
+  .stats-worker .stats-time::before { content: none; }
+  .stats-worker .stats-duration { font-size: inherit; }
+}

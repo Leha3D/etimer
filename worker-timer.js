@@ -135,6 +135,8 @@ function createWorkerTimer({element:$,translate:t,format,status,owner,send,refre
     $("start").hidden=!!draft;$("start").disabled=busy||!enabled;
     $("finish").hidden=$("cancelTimer").hidden=!active;
     $("finish").disabled=$("cancelTimer").disabled=busy;
+    $("reviewRestrictedTimer").hidden=!draft || enabled;
+    $("reviewRestrictedTimer").disabled=busy;
     $("reviewTimer").hidden=!review;$("reviewTimer").disabled=busy;
     $("recoveryContinue").disabled=busy||!enabled;
     $("recoveryFinish").disabled=busy;
@@ -146,14 +148,15 @@ function createWorkerTimer({element:$,translate:t,format,status,owner,send,refre
     const d=new Date(ms),two=n=>String(n).padStart(2,"0");
     return d.getFullYear()+"-"+two(d.getMonth()+1)+"-"+two(d.getDate())+"T"+[two(d.getHours()),two(d.getMinutes()),two(d.getSeconds())].join(":");
   }
-  function review(ctx){
+  function review(ctx,finishRestricted=false){
+    if(!current(ctx)||dialog.open)return;
     const d=ctx.state.active;
-    if(!d||ctx.runId===d.id||!current(ctx)||dialog.open)return;
+    if(!d||(ctx.runId===d.id && !(finishRestricted && owner()?.show_timer_panels===false)))return;
     const locale=document.documentElement.lang||"en";
     const date=ms=>new Date(ms).toLocaleString(locale,{dateStyle:"short",timeStyle:"medium"});
     const last=lastMark(d);
     $("recoveryDescription").textContent=[d.store,t("timerSince")+" · "+date(d.start),t("timerLastSeen")+" · "+date(last)].filter(Boolean).join("\n");
-    ctx.proposedEnd=last;endInput.value=localDateTime(last);ctx.proposedValue=endInput.value;endInput.min=localDateTime(d.start);
+    ctx.proposedEnd=ctx.runId===d.id ? Date.now() : last;endInput.value=localDateTime(ctx.proposedEnd);ctx.proposedValue=endInput.value;endInput.min=localDateTime(d.start);
     $("recoveryError").textContent="";ctx.prompted=d.id;dialog.showModal();
   }
   function accept(ctx,state){
@@ -371,6 +374,7 @@ function createWorkerTimer({element:$,translate:t,format,status,owner,send,refre
     discard.close();
     if(current(context) && context.runId===id)void action("cancel");
   };
+  $("reviewRestrictedTimer").onclick=()=>review(context,true);
   $("reviewTimer").onclick=()=>{if(current(context))review(context);};
   $("recoveryContinue").onclick=()=>action("resume");$("recoveryFinish").onclick=()=>action("recover");
   async function flush(ctx){
