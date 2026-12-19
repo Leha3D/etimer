@@ -18,7 +18,7 @@
   }
 })();
 </script>
-<link rel="stylesheet" href="pdf-export.css?v=89">
+<link rel="stylesheet" href="pdf-export.css?v=120">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -5294,7 +5294,7 @@ $("autoCompBtn").onclick=async()=>{
   if(!active() || btn.disabled)return;
   btn.disabled=true;$("menuPanel").classList.remove("show");$("menuBtn").setAttribute("aria-expanded","false");
   try{
-    const feature=await import("./auto-comp/ui.js?v=113");
+    const feature=await import("./auto-comp/ui.js?v=120");
     if(active()){
       autoCompFeature=feature;
       await feature.open({readTemplate:()=>p.company_id?readCompanyTemplate(p.company_id,"car",true):Promise.resolve({enabled:false,format:"pdf",bytes:null}),templateLabel:companyTemplateLabel,lang,account:p.id,companyId:p.company_id,company:$("appUserCompany").textContent,name:p.name||"",active});
@@ -5673,7 +5673,8 @@ if ("serviceWorker" in navigator) {
 <script src="company-templates.js?v=1092"></script>
 <script src="pdf-export.js?v=108"></script>
 <script src="pdf-assets-inline.js?v=80"></script>
-<script src="pdf-export-ui.js?v=112"></script>
+<script src="pdf-share.js?v=120"></script>
+<script src="pdf-export-ui.js?v=120"></script>
 <script src="timer-attention.js?v=119"></script>
 <script src="department-time.js?v=119"></script>
 </body>

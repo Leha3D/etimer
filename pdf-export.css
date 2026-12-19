@@ -24,3 +24,15 @@ body.moderator-mode .pdf-section-btn{display:inline-flex!important}
 .pdf-status{white-space:pre-line;font-size:14px;line-height:1.5;margin:14px 0;min-height:21px;overflow-wrap:anywhere}.pdf-status.error{color:#ffadaf}.pdf-status.success{color:#92edc4}
 .pdf-summary{font-size:14px;line-height:1.6;padding:12px;background:#23312d;border-radius:10px;white-space:pre-line;overflow-wrap:anywhere}.pdf-preview iframe{width:100%;height:58vh;border:1px solid #48615f;border-radius:10px;background:#fff;margin-top:14px}.pdf-warning{color:#f0d28e;font-size:13px;line-height:1.5;white-space:pre-line}
 @media(max-width:600px){.pdf-overlay{padding:8px}.pdf-dialog{padding:17px;border-radius:16px;max-height:96dvh}.pdf-grid{grid-template-columns:1fr}.pdf-field.full{grid-column:auto}.pdf-head h2{font-size:21px}.pdf-actions>*{flex:1 1 auto}.pdf-preview iframe{height:48vh}}
+
+.pdf-file-actions > :is(button,a) {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: #8ce5b8;
+}
+.pdf-file-actions > .pdf-primary { color: #10201a; }
+.pdf-file-actions > :is(button,a):hover { border-color: #73e1ae; }
+.pdf-share-save { color: #85e7b6; text-underline-offset: .15em; }
+#pdfRetryWorkers { margin-top: 6px; padding: 6px 12px; color: #edf5f1; background: #253231; border: 1px solid #48615f; border-radius: 8px; cursor: pointer; }

@@ -15,7 +15,9 @@
       "failed": "Не удалось сформировать PDF.",
       "close": "Закрыть",
       "download": "Сохранить PDF",
-      "open": "Открыть PDF",
+      "share": "Поделиться PDF",
+      "worker": "Работник", "allWorkers": "Все работники",
+      "workerFailed": "Не удалось загрузить список работников.", "retry": "Повторить",
       "print": "Печать",
       "preview": "Предварительный просмотр PDF",
       "summary": "Работников: {workers} · Записей: {records} · Листов: {pages}",
@@ -41,7 +43,9 @@
       "failed": "Could not generate PDF.",
       "close": "Close",
       "download": "Save PDF",
-      "open": "Open PDF",
+      "share": "Share PDF",
+      "worker": "Worker", "allWorkers": "All workers",
+      "workerFailed": "Could not load the worker list.", "retry": "Try again",
       "print": "Print",
       "preview": "PDF preview",
       "summary": "Workers: {workers} · Records: {records} · Pages: {pages}",
@@ -67,7 +71,9 @@
       "failed": "PDF-i loomine ebaõnnestus.",
       "close": "Sulge",
       "download": "Salvesta PDF",
-      "open": "Ava PDF",
+      "share": "Jaga PDF-i",
+      "worker": "Töötaja", "allWorkers": "Kõik töötajad",
+      "workerFailed": "Töötajate loendi laadimine ebaõnnestus.", "retry": "Proovi uuesti",
       "print": "Prindi",
       "preview": "PDF-i eelvaade",
       "summary": "Töötajaid: {workers} · Kirjeid: {records} · Lehti: {pages}",
@@ -83,6 +89,7 @@
   };
   const tr = (key, values = {}) => (messages[typeof lang === 'string' ? lang : 'ru'] || messages.ru)[key].replace(/\{(\w+)\}/g, (_, k) => String(values[k] ?? ''));
   const el = id => document.getElementById(id);
+  const icon = path => `<svg aria-hidden="true" focusable="false" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
   const overlay = document.createElement('div');
   overlay.className = 'pdf-overlay'; overlay.id = 'pdfExportOverlay'; overlay.hidden = true;
   overlay.innerHTML = `<section class="pdf-dialog" role="dialog" aria-modal="true" aria-labelledby="pdfTitle" tabindex="-1">
@@ -92,40 +99,64 @@
       <div class="pdf-field"><label for="pdfTarget" id="pdfTargetLabel" data-pdf-text="department"></label>
         <div class="pdf-department"><svg class="ui-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="6" rx="1.5"/><rect x="2" y="15" width="8" height="6" rx="1.5"/><rect x="14" y="15" width="8" height="6" rx="1.5"/><path d="M12 9v3m-6 3v-3h12v3"/></svg><select id="pdfTarget" required></select></div>
       </div>
+      <div class="pdf-field" id="pdfWorkerField" hidden>
+        <label for="pdfWorker" data-pdf-text="worker"></label><select id="pdfWorker"></select>
+        <button type="button" id="pdfRetryWorkers" data-pdf-text="retry" hidden></button>
+      </div>
     </div><div class="pdf-actions"><button type="submit" class="pdf-primary" id="pdfBuild" data-pdf-text="build"></button></div></form>
     <div class="pdf-status" id="pdfStatus" role="status" aria-live="polite"></div>
     <div class="pdf-preview" id="pdfPreview" hidden><div class="pdf-summary" id="pdfSummary"></div><p class="pdf-warning" id="pdfWarning"></p>
-      <div class="pdf-actions"><a id="pdfDownload" class="pdf-primary" data-pdf-text="download"></a><a id="pdfOpen" target="_blank" rel="noopener" data-pdf-text="open"></a><button id="pdfPrint" type="button" data-pdf-text="print"></button></div>
+      <div class="pdf-actions pdf-file-actions">
+        <a id="pdfDownload" class="pdf-primary" data-pdf-action="download">${icon('M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5')}</a>
+        <button id="pdfShare" type="button" data-pdf-action="share">${icon('M12 15V3m-4 4 4-4 4 4M7 10H4v11h16V10h-3')}</button>
+        <button id="pdfPrint" type="button" data-pdf-action="print">${icon('M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7zm9-3h1')}</button>
+      </div>
       <iframe id="pdfFrame"></iframe>
     </div></section>`;
   document.body.appendChild(overlay);
   let selectedMonth;
   const monthPicker=window.ETimerPeriodPicker(el('pdfPeriod'),{
     mode:'month',minYear:1900,maxYear:9998,
-    onSelect(month){selectedMonth=month;invalidate();status('');}
+    onSelect(month){
+      if (busy) return false;
+      selectedMonth=month;
+      filtersChanged();
+    }
   });
   let departments = [], generation = 0, busy = false, objectURL = null, previousFocus = null, abort = null;
+  let pdfFile = null, fileContext = null;
+  let workers = [], workerRequest = null, workerState = 'idle';
   let assetsPromise = null;
   const exportButton = el('pdfExportBtn');
   const syncMenuLabel = () => {
     el('pdfExportLabel').textContent = tr('exportButton');
   };
   syncMenuLabel();
+  function localize() {
+    overlay.querySelectorAll('[data-pdf-text]').forEach(node => { node.textContent = tr(node.dataset.pdfText); });
+    overlay.querySelectorAll('[data-pdf-action]').forEach(node => {
+      node.title = tr(node.dataset.pdfAction);
+      node.setAttribute('aria-label', node.title);
+    });
+    el('pdfClose').setAttribute('aria-label', tr('close'));
+    el('pdfFrame').title = tr('preview');
+  }
   new MutationObserver(() => {
     syncMenuLabel();
     if (!overlay.hidden) {
       monthPicker.set(selectedMonth,lang);
-      overlay.querySelectorAll('[data-pdf-text]').forEach(node => { node.textContent = tr(node.dataset.pdfText); });
-      el('pdfClose').setAttribute('aria-label', tr('close')); el('pdfFrame').title = tr('preview');
+      localize();
       const selected = el('pdfTarget').value;
       fillTargets(); el('pdfTarget').value = selected;
+      fillWorkers(el('pdfWorker').value);
     }
   }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
   function status(text, kind = '') { el('pdfStatus').textContent = text; el('pdfStatus').className = 'pdf-status ' + kind; }
   function invalidate() {
     el('pdfPreview').hidden = true; el('pdfFrame').removeAttribute('src');
-    el('pdfDownload').removeAttribute('href'); el('pdfOpen').removeAttribute('href');
+    el('pdfDownload').removeAttribute('href');
+    pdfFile = fileContext = null;
     el('pdfSummary').textContent = ''; el('pdfWarning').textContent = '';
     if (objectURL) URL.revokeObjectURL(objectURL);
     objectURL = null;
@@ -134,9 +165,11 @@
     busy = value;
     el('pdfForm').querySelectorAll('input,select,button').forEach(node => { node.disabled = value; });
     el('pdfForm').setAttribute('aria-busy', String(value));
+    syncWorkerControls();
   }
   function close() {
     generation++; abort?.abort(); abort = null;
+    resetWorkers();
     monthPicker.close(); overlay.hidden = true; invalidate(); setBusy(false); departments = [];
     if (previousFocus?.isConnected) previousFocus.focus();
   }
@@ -153,6 +186,72 @@
     for (const item of departments) target.add(new Option(item.name || '—', item.id));
     if (!isDepartmentHead()) target.add(new Option(tr('noDept'), '__none__'));
   }
+  function syncWorkerControls() {
+    const loading = workerState === 'loading';
+    el('pdfWorker').disabled = busy || loading;
+    el('pdfBuild').disabled = busy || loading;
+    el('pdfRetryWorkers').hidden = workerState !== 'error';
+  }
+  function fillWorkers(selected = '') {
+    const select = el('pdfWorker');
+    select.replaceChildren(new Option(tr(workerState === 'loading' ? 'loading' : 'allWorkers'), ''));
+    for (const worker of workers) select.add(new Option(worker.name || '—', worker.id));
+    if (workers.some(worker => worker.id === selected)) select.value = selected;
+    syncWorkerControls();
+  }
+  function resetWorkers() {
+    workerRequest?.abort();
+    workerRequest = null;
+    workers = [];
+    workerState = 'idle';
+    el('pdfWorkerField').hidden = true;
+    fillWorkers();
+  }
+  // Department belongs to the entry, including entries made before a transfer.
+  async function loadWorkers() {
+    resetWorkers();
+    if (el('pdfTarget').value !== '__none__' || !isModerator()) return;
+    const ctx = context(), token = generation, range = ETimerPDF.monthRange(selectedMonth);
+    const request = new AbortController();
+    workerRequest = request;
+    const check = () => {
+      guard(token, ctx);
+      if (request.signal.aborted) throw new Error(tr('cancelled'));
+    };
+    el('pdfWorkerField').hidden = false;
+    workerState = 'loading';
+    fillWorkers();
+    try {
+      const batches = await Promise.all(['work_records','manual_work_records'].map(table =>
+        ETimerPDF.fetchAll(() => supabaseClient.from(table).select('user_id')
+          .eq('company_id', ctx.company).is('department_id', null)
+          .gte('work_date', range.start).lt('work_date', range.end)
+          .order('id').abortSignal(request.signal), check)));
+      const ids = [...new Set(batches.flat().map(row => row.user_id).filter(Boolean))];
+      const names = [];
+      for (let offset = 0; offset < ids.length; offset += 100) {
+        const batch = await ETimerPDF.fetchAll(() => supabaseClient.from('profiles').select('id,name')
+          .eq('company_id', ctx.company).in('id', ids.slice(offset, offset+100))
+          .order('id').abortSignal(request.signal), check);
+        names.push(...batch);
+      }
+      check();
+      workers = names.sort((a,b) => (a.name || '').localeCompare(b.name || '',lang) || a.id.localeCompare(b.id));
+      workerState = 'ready';
+      if (!ids.length) status(tr('empty'));
+    } catch (error) {
+      if (request.signal.aborted || generation !== token || overlay.hidden) return;
+      workerState = 'error';
+      status(tr('workerFailed'), 'error');
+    } finally {
+      if (workerRequest === request) fillWorkers();
+    }
+  }
+  function filtersChanged() {
+    invalidate();
+    status('');
+    void loadWorkers();
+  }
   async function availableDepartments(ctx, check) {
     if (ctx.role === 'department_head') {
       const assignments = await ETimerPDF.fetchAll(() => supabaseClient.from('department_head_assignments')
@@ -167,9 +266,9 @@
   async function open() {
     let ctx; try { ctx = context(); } catch (err) { alert(err.message); return; }
     previousFocus = document.activeElement; el('menuPanel').classList.remove('show');
+    resetWorkers();
     invalidate(); overlay.hidden = false;
-    overlay.querySelectorAll('[data-pdf-text]').forEach(node => { node.textContent = tr(node.dataset.pdfText); });
-    el('pdfClose').setAttribute('aria-label', tr('close')); el('pdfFrame').title = tr('preview');
+    localize();
     const today = new Date();
     selectedMonth = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}`;
     monthPicker.set(selectedMonth,lang);
@@ -221,10 +320,12 @@
     return assetsPromise;
   }
   async function generate(event) {
-    event.preventDefault(); if (busy) return;
+    event.preventDefault(); if (busy || workerState === 'loading') return;
     invalidate();
     monthPicker.close();
     const month = selectedMonth, type = 'all', scope = 'department', target = el('pdfTarget').value;
+    const workerId = target === '__none__' ? el('pdfWorker').value : '';
+    if (workerId && !workers.some(worker => worker.id === workerId)) return;
     if (!target || !(departments.some(d=>d.id===target) || (target==='__none__' && isModerator()))) {
       status(tr('selected'), 'error'); return;
     }
@@ -244,11 +345,13 @@
           let q = supabaseClient.from(table).select(fields).eq('company_id', ctx.company).gte('work_date', range.start).lt('work_date', range.end);
           if (target === '__none__') q = q.is('department_id', null);
           else q = q.eq('department_id', target);
+          if (workerId) q = q.eq('user_id', workerId);
           return q.order('work_date').order('start_time').order('id').abortSignal(signal);
         }, check);
         return rows.map(row => ({ ...row, record_type:recordType }));
       }));
       const records = batches.flat();
+      if (workerId && records.some(row => row.user_id !== workerId)) throw new Error(tr('noAccess'));
       if (!records.length) { status(tr('empty')); return; }
       // Refresh names/departments too; never reuse an outdated preview as current data.
       const [freshProfiles, freshDepartments] = await Promise.all([
@@ -265,9 +368,11 @@
       const [assets, form]=await Promise.all([loadAssets(),readCompanyTemplate(ctx.company,'manual',true)]);
       check();
       const result=await ETimerPDF.build(prepared,{...assets,templateBytes:form.bytes||assets.templateBytes});check();
-      objectURL = URL.createObjectURL(new Blob([result.bytes], { type:'application/pdf' }));
-      el('pdfDownload').href = objectURL; el('pdfDownload').download = `ETimer_${month}_${type}.pdf`;
-      el('pdfOpen').href = objectURL; el('pdfFrame').src = objectURL;
+      pdfFile = new File([result.bytes], `ETimer_${month}_${type}.pdf`, {type:'application/pdf'});
+      fileContext = ctx;
+      objectURL = URL.createObjectURL(pdfFile);
+      el('pdfDownload').href = objectURL; el('pdfDownload').download = pdfFile.name;
+      el('pdfFrame').src = objectURL;
       el('pdfSummary').textContent = tr('summary', {workers:result.pageCounts.length, records:prepared.recordCount, pages:result.pages}) + '\n' + result.pageCounts.map(p => tr('workerSummary',p)).join('\n');
       el('pdfWarning').textContent = prepared.legacyQuantity ? tr('legacy', {count:prepared.legacyQuantity}) : '';
       el('pdfPreview').hidden = false; status(tr('ready'), 'success');
@@ -278,7 +383,16 @@
   el('pdfClose').addEventListener('click', close);
   overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
   el('pdfForm').addEventListener('submit', generate);
-  el('pdfForm').addEventListener('change', () => { invalidate(); status(''); });
+  el('pdfTarget').addEventListener('change', filtersChanged);
+  el('pdfWorker').addEventListener('change', () => { invalidate(); status(''); });
+  el('pdfRetryWorkers').addEventListener('click', filtersChanged);
+  el('pdfShare').addEventListener('click', () => {
+    const file = pdfFile, ctx = fileContext;
+    if (!file || !ctx) return;
+    const isCurrent = () => file === pdfFile && !overlay.hidden && currentUser?.id === ctx.user &&
+      currentProfile?.company_id === ctx.company && currentProfile.role === ctx.role;
+    void window.ETimerSharePDF(file, objectURL, el('pdfStatus'), isCurrent);
+  });
   el('pdfPrint').addEventListener('click', () => {
     if (!objectURL) return;
     try { context(); el('pdfFrame').contentWindow.focus(); el('pdfFrame').contentWindow.print(); }
