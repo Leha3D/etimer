@@ -1,4 +1,4 @@
-import {labels} from './labels.js?v=113';
+import {labels} from './labels.js?v=120';
 import {ROWS,monthDays,validate,makeWorkbook} from './report.js?v=100';
 import {makePrintPDF,readArtwork} from './preview.js?v=108';
 import {vehicles,updateVehicles} from './cars.js';
@@ -36,7 +36,7 @@ export async function open(p){
     close:'M6 6l12 12M18 6 6 18', next:'m9 5 7 7-7 7', back:'m15 5-7 7 7 7',
     reset:'M3 10a9 9 0 1 1 2 8M3 4v6h6', forget:'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14',
     preview:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
-    open:'M13 4h7v7m0-7L10 14m-1-9H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4',
+    share:'M12 15V3m-4 4 4-4 4 4M7 10H4v11h16V10h-3',
     print:'M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7zm9-3h1',
     download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
     edit:'m4 16-1 5 5-1L20 8l-4-4Z M13 7l4 4'
@@ -54,7 +54,9 @@ export async function open(p){
   ${text('name',100)}${text('job',100,true)}${text('department',100,true)}<div class="ac-saved" hidden><label>${l.saved}<select class="ac-car-select"></select></label>${button('ac-forget','forget',l.forget,'hidden')}</div>${text('model',60)}${text('plate',20)}
   <label>${l.use}<select name="use" required><option value="">${l.select}</option><option value="owned">${l.owned}</option><option value="leased">${l.leased}</option></select></label></div><label class="ac-toggle"><input type="checkbox" class="ac-remember">${l.remember}</label>
   <div class="ac-actions">${button('ac-reset','reset',l.reset)}${button('ac-next ac-primary','next',l.toDays,'','submit')}</div></form>
-  <section class="ac-trips" hidden><h3 tabindex="-1">2 · ${l.days}</h3><p class="ac-period"></p><div class="ac-calendar" role="group" aria-label="${l.days}"></div>
+  <section class="ac-trips" hidden><h3 tabindex="-1">2 · ${l.days}</h3><p class="ac-period"></p>
+  <label class="ac-toggle"><input type="checkbox" class="ac-weekdays">${l.weekdays}</label>
+  <div class="ac-calendar" role="group" aria-label="${l.days}"></div>
   <div class="ac-actions">${button('ac-back','back',l.back)}${button('ac-to-route ac-primary','next',l.toRoute)}</div></section>
   <form class="ac-trip" hidden><h3 tabindex="-1">3 · ${l.routeStep}</h3>
   <fieldset class="ac-common ac-grid">${routeFields}</fieldset>
@@ -62,7 +64,7 @@ export async function open(p){
   <div class="ac-individual"></div><div class="ac-actions">${button('ac-back-days','back',l.backDays)}${button('ac-view ac-primary','preview',l.preview,'','submit')}</div></form>
   <section class="ac-preview" hidden><h3 tabindex="-1">4 · ${l.preview}</h3><div class="ac-preview-total"></div><p class="ac-form-name"></p>
   <div class="ac-paper-slot"></div><p class="ac-pdf-message" role="status"></p>${button('ac-retry','reset',l.retry,'hidden')}
-  <div class="ac-actions">${button('ac-edit-details','edit',l.editDetails)}${button('ac-edit-trips','back',l.editTrips)}${button('ac-open-pdf','open',l.openPdf,'disabled')}${button('ac-print','print',l.print,'disabled')}${button('ac-download ac-primary','download',l.download)}</div></section>
+  <div class="ac-actions">${button('ac-edit-details','edit',l.editDetails)}${button('ac-edit-trips','back',l.editTrips)}${button('ac-share-pdf','share',l.sharePdf,'disabled')}${button('ac-print','print',l.print,'disabled')}${button('ac-download ac-primary','download',l.download)}</div></section>
   <p class="ac-status" role="status" aria-live="polite"></p>`;
   document.body.append(d);
   const $=s=>d.querySelector(s),field=n=>d.querySelector(`[name="${n}"]`);
@@ -78,14 +80,32 @@ export async function open(p){
 
   function drawDays(){
     const cal=$('.ac-calendar');cal.replaceChildren();const count=monthDays(data.month);
+    const weekdays = [];
+    const toggle = $('.ac-weekdays');
+    function syncWeekdays() {
+      const selected = weekdays.filter(date => data.days.has(date)).length;
+      toggle.checked = selected === weekdays.length;
+      toggle.indeterminate = selected > 0 && !toggle.checked;
+    }
     for(let i=0;i<7;i++){
       const el=document.createElement('small');el.textContent=new Intl.DateTimeFormat(locale,{weekday:'short',timeZone:'UTC'}).format(new Date(Date.UTC(2024,0,1+i)));cal.append(el);
     }
     for(let day=1;day<=count;day++){
       const key=data.month+'-'+pad(day),b=document.createElement('button');b.type='button';b.textContent=day;b.setAttribute('aria-label',showDate(key));b.setAttribute('aria-pressed',String(data.days.has(key)));
-      if(day===1)b.style.gridColumnStart=String((new Date(key+'T00:00:00Z').getUTCDay()+6)%7+1);
-      b.onclick=()=>{if(busy)return;if(data.days.has(key))data.days.delete(key);else data.days.add(key);b.setAttribute('aria-pressed',String(data.days.has(key)));notice();};cal.append(b);
+      const column = (new Date(key+'T00:00:00Z').getUTCDay()+6)%7+1;
+      if (column <= 5) weekdays.push(key);
+      if (day === 1) b.style.gridColumnStart = String(column);
+      b.onclick=()=>{if(busy)return;if(data.days.has(key))data.days.delete(key);else data.days.add(key);b.setAttribute('aria-pressed',String(data.days.has(key)));syncWeekdays();notice();};cal.append(b);
     }
+    toggle.onchange = () => {
+      for (const date of weekdays) {
+        if (toggle.checked) data.days.add(date);
+        else data.days.delete(date);
+      }
+      drawDays();
+      notice();
+    };
+    syncWeekdays();
   }
   function routeFor(date){
     const row=data.perDay.get(date)||{};
@@ -148,7 +168,7 @@ export async function open(p){
   function clearPaper(){
     $('.ac-form-name').textContent='';const old=preview;preview=null;$('.ac-paper-slot').replaceChildren();
     if(old?.url)URL.revokeObjectURL(old.url);
-    $('.ac-open-pdf').disabled=$('.ac-print').disabled=true;$('.ac-retry').hidden=true;
+    $('.ac-share-pdf').disabled=$('.ac-print').disabled=true;$('.ac-retry').hidden=true;
   }
   function workbookFiles(request,form){
     if(!request.files)request.files=Promise.all([import('./company-workbook.js?v=1091'),zipLib(),printAssets()])
@@ -169,11 +189,12 @@ export async function open(p){
         bytes=await makePrintPDF(request.snapshot,{...deps,companyForm:form.bytes});
       }
       if(!active())return;
-      const url=request.url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+      request.file = new File([bytes], `ETimer-auto-${request.snapshot.month}.pdf`, {type:'application/pdf'});
+      const url=request.url=URL.createObjectURL(request.file);
       const frame=request.frame=document.createElement('iframe');frame.title=l.preview;frame.className='ac-paper';
       frame.onload=()=>{if(active())$('.ac-print').disabled=false;};
       frame.src=url+'#view=FitH';$('.ac-paper-slot').replaceChildren(frame);
-      $('.ac-open-pdf').disabled=false;$('.ac-pdf-message').textContent=l.viewerHint;
+      $('.ac-share-pdf').disabled=false;$('.ac-pdf-message').textContent='';
     }catch{if(active()){$('.ac-pdf-message').textContent=l.previewFailed;$('.ac-retry').hidden=false;}}
   }
   function step(n,focus=true){
@@ -226,7 +247,12 @@ export async function open(p){
   $('.ac-edit-trips').onclick=()=>step(3);
   $('.ac-edit-details').onclick=()=>step(1);
   $('.ac-retry').onclick=()=>step(4);
-  $('.ac-open-pdf').onclick=()=>{if(preview?.url && d.open && p.active())window.open(preview.url,'_blank','noopener,noreferrer');};
+  $('.ac-share-pdf').onclick = () => {
+    const request = preview;
+    if (!request?.file) return;
+    void window.ETimerSharePDF(request.file, request.url, $('.ac-pdf-message'),
+      () => preview === request && dialog === d && d.open && p.active());
+  };
   $('.ac-print').onclick=()=>{
     if(busy || !preview?.frame || !d.open || !p.active())return;
     try{preview.frame.contentWindow.focus();preview.frame.contentWindow.print();}catch{notice(l.viewerHint,true);}
