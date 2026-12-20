@@ -37,7 +37,7 @@
   const workerName = worker => worker.name || t('departmentTimeUnknownWorker');
   const departmentName = dept => dept.id == null ? t('noDepartment') : dept.name || t('departmentTimeUnknownDept');
 
-  function copyButton(label, success, getText, state) {
+  function copyButton(range, label, success, getRows, state) {
     const button = element('button', null, 'stats-copy');
     button.type = 'button';
     button.title = t(label);
@@ -50,10 +50,11 @@
       clearTimeout(state.resetTimer);
       state.button?.classList.remove('is-copied');
       state.button = button;
-      const text = getText();
+      const rows = getRows();
+      const text = rows.map(row => row.join('\t')).join('\n');
       feedback.replaceChildren();
       try {
-        await navigator.clipboard.writeText(text);
+        await copyTable(rows, text, range, () => currentAttempt === state.attempt && button.isConnected);
         if (currentAttempt !== state.attempt || !button.isConnected) return;
         button.classList.add('is-copied');
         feedback.textContent = t(success);
@@ -74,6 +75,37 @@
     return button;
   }
 
+  // Mail uses the table, spreadsheets and plain-text editors can use the tab-separated data.
+  async function copyTable(rows, text, range, isCurrent) {
+    if (navigator.clipboard?.write && window.ClipboardItem) {
+      const table = element('table');
+      table.style.borderCollapse = 'collapse';
+      for (const [index, values] of rows.entries()) {
+        const row = table.insertRow();
+        const heading = range === 'department' && index < 2;
+        for (const [column, value] of values.entries()) {
+          const cell = row.insertCell();
+          cell.textContent = value;
+          cell.style.padding = '4px 12px 4px 0';
+          cell.style.verticalAlign = 'top';
+          cell.style.whiteSpace = 'nowrap';
+          cell.style.textAlign = column === 0 && range !== 'sources' ? 'left' : 'right';
+          if (heading) cell.style.fontWeight = 'bold';
+        }
+      }
+      try {
+        await navigator.clipboard.write([new ClipboardItem({
+          'text/html': new Blob([table.outerHTML], {type:'text/html'}),
+          'text/plain': new Blob([text], {type:'text/plain'})
+        })]);
+        return;
+      } catch {
+        if (!isCurrent()) return;
+      }
+    }
+    await navigator.clipboard.writeText(text);
+  }
+
   // Keep the two ranges in the same worker order, including empty cells.
   function clipboardRows(people, dept, range) {
     const cell = value => String(value).replace(/[\n\r\t]+/g, ' ');
@@ -92,7 +124,7 @@
       }
       rows.push(row);
     }
-    return rows.map(row => row.map(cell).join('\t')).join('\n');
+    return rows.map(row => row.map(cell));
   }
 
   function pair(...cells) {
@@ -138,7 +170,7 @@
       feedback.setAttribute('aria-atomic', 'true');
       const state = {feedback, attempt: 0};
       const copy = (range, label, success) =>
-        copyButton(label, success, () => clipboardRows(people, dept, range), state);
+        copyButton(range, label, success, () => clipboardRows(people, dept, range), state);
       title.append(element('h3', departmentName(dept)), feedback,
         copy('department', 'copyDepartment', 'copiedDepartment'));
       const table = element('div', null, 'stats-table');

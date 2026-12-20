@@ -4,7 +4,8 @@
   const badge=$('attentionToggle'), stats=$('departmentTimeSection'), view=$('attentionView');
   const list=$('attentionRows'), feedback=$('attentionFeedback'), resetButton=$('attentionReset');
   let owner, period='', rows=null, request, failed=false, active=false, notice='';
-  const pending=new Set();
+  const pending=new Map();
+  const revision = row => row.rev ?? row.signature;
   const permitted=()=>managesRecords() && currentUser?.id===currentProfile?.id && !!currentProfile?.company_id && !currentProfile.archived_at;
   const text=(tag,value,cls)=>{const n=document.createElement(tag);n.textContent=value;if(cls)n.className=cls;return n;};
 
@@ -24,6 +25,14 @@
     const button=text('button',label,primary?'attention-review':'attention-edit');
     button.type='button';button.onclick=fn;return button;
   }
+  function showReviewState(button, row) {
+    const checked = !!row.checked;
+    const saving = pending.has(row.id);
+    button.disabled = checked || saving;
+    button.classList.toggle('is-reviewed', checked);
+    button.setAttribute('aria-busy', String(saving));
+    button.textContent = (checked ? '✓ ' : '') + t('attentionReviewed');
+  }
   function reviewRow(row,name,subject){
     const article=document.createElement('article');
     const heading=text('div',null,'attention-record-title');
@@ -37,7 +46,12 @@
     actions.append(edit);
     if(subject){
       const done=action(t('attentionReviewed'),()=>ack(row),true);
-      done.disabled=pending.has(row.id);actions.append(done);
+      done.dataset.record = row.id;
+      showReviewState(done, row);
+      actions.append(done);
+    }else if(row.date.startsWith(period)){
+      // Both sides of an overlap in this month are subjects until one is reviewed.
+      actions.append(text('small','✓ '+t('attentionReviewed'),'attention-checked'));
     }else actions.append(text('small',t('attentionContext'),'attention-meta'));
     article.append(actions);return article;
   }
@@ -76,10 +90,10 @@
     }
     return section;
   }
-  function render(){
+  function updateHeader(){
     badge.hidden=!permitted();if(badge.hidden)return;
     badge.setAttribute('aria-pressed',String(active));
-    const count=rows?rows.length:failed?'!':'…';
+    const count=rows?rows.filter(row=>!row.checked).length:failed?'!':'…';
     badge.textContent=t('attentionTitle')+' · '+count;
     const label=period?monthLabel(Number(period.slice(5))-1)+' '+period.slice(0,4):'';
     badge.title=label+' · '+(failed?t('loadFailed'):t('attentionTitle'));
@@ -87,8 +101,12 @@
     $('attentionPeriod').textContent=t('attentionTitle')+' · '+label;
     resetButton.title=t('attentionReset');
     feedback.textContent=notice?t(notice):failed?t('loadFailed'):!rows?t('loadingRecords'):!rows.length?t('attentionNone'):'';
-    $('attentionRetry').hidden=!failed;
+    $('attentionRetry').hidden=!failed && notice!=='attentionChanged';
     $('attentionRetry').textContent=t('refreshErrors');
+  }
+  function render(){
+    updateHeader();
+    if(!active || badge.hidden)return;
     list.replaceChildren();if(!rows)return;
     const people=new Map();
     for(const row of rows){
@@ -98,12 +116,13 @@
     for(const person of [...people.values()].sort((a,b)=>a.name.localeCompare(b.name,lang)))list.append(workerGroups(person));
   }
   function close(focus=false){
+    if(rows)rows=rows.filter(row=>!row.checked);
     active=false;stats.classList.remove('attention-active');view.hidden=true;list.replaceChildren();
     badge.setAttribute('aria-pressed','false');
     if(focus && !badge.hidden)badge.focus({preventScroll:true});
   }
   function reset(){
-    request?.abort();request=null;owner=null;period='';rows=null;failed=false;notice='';pending.clear();
+    request?.controller.abort();request=null;owner=null;period='';rows=null;failed=false;notice='';pending.clear();
     close();badge.hidden=true;feedback.textContent='';
   }
   async function load(month,force=false){
@@ -111,34 +130,56 @@
     month=month||period||localDateISO().slice(0,7);
     if(owner!==currentProfile){reset();owner=currentProfile;}
     if(!force && month===period && (request||rows))return;
-    if(period!==month)notice='';
-    period=month;request?.abort();const controller=new AbortController();request=controller;
+    notice='';
+    period=month;request?.controller.abort();
+    const read={controller:new AbortController(),reviewed:new Map()};
+    request=read;
     const profile=currentProfile;
     rows=null;failed=false;render();
     try{
-      const {data,error}=await supabaseClient.rpc('head_timer_attention',{p_month:month+'-01'}).abortSignal(controller.signal);
-      if(controller!==request || currentProfile!==profile || !permitted())return;
+      const {data,error}=await supabaseClient.rpc('head_timer_attention',{p_month:month+'-01'}).abortSignal(read.controller.signal);
+      if(read!==request || currentProfile!==profile || !permitted())return;
       if(error || !Array.isArray(data))throw Error('report');
-      rows=data;
+      // A refresh started before an acknowledgement can finish after it.
+      rows=data.filter(row=>read.reviewed.get(row.id)!==revision(row));
     }catch{
-      if(controller!==request || currentProfile!==profile || !permitted())return;
+      if(read!==request || currentProfile!==profile || !permitted())return;
       failed=true;
     }finally{
-      if(request===controller){request=null;render();}
+      if(request===read){request=null;render();}
     }
   }
   async function ack(row){
     if(!permitted() || !active || pending.has(row.id) || !rows?.includes(row))return;
     const month=period,profile=owner;
-    pending.add(row.id);notice='';render();
+    pending.set(row.id,row);
+    notice='';
+    function updateButton(){
+      const current=rows?.find(item=>item.id===row.id);
+      const button=list.querySelector(`button[data-record="${row.id}"]`);
+      if(current && button)showReviewState(button,current);
+      updateHeader();
+    }
+    updateButton();
     try{
       const {data,error}=await supabaseClient.rpc('head_review_timer',{p_month:month+'-01',p_id:row.id,p_signature:row.signature});
-      if(owner!==profile || !permitted() || period!==month)return;
+      if(pending.get(row.id)!==row || owner!==profile || !permitted() || period!==month)return;
       if(error)throw Error('save');
-      if(!data)notice='attentionChanged';
-      await load(month,true);
-    }catch{if(owner===profile && period===month)notice='saveFailed';}
-    finally{if(owner===profile){pending.delete(row.id);render();if(active && period===month)resetButton.focus({preventScroll:true});}}
+      if(data!==true){notice='attentionChanged';return;}
+      request?.reviewed.set(row.id,revision(row));
+      const current=rows?.find(item=>item.id===row.id && revision(item)===revision(row));
+      if(current){
+        if(active)current.checked=true;
+        else rows=rows.filter(item=>item!==current);
+      }
+    }catch{
+      if(pending.get(row.id)===row && owner===profile && period===month)notice='saveFailed';
+    }finally{
+      if(pending.get(row.id)===row){
+        pending.delete(row.id);
+        if(owner===profile && permitted())updateButton();
+      }
+    }
   }
   badge.onclick=()=>{
     if(!permitted())return;
@@ -148,7 +189,7 @@
     resetButton.focus({preventScroll:true});
   };
   resetButton.onclick=()=>close(true);
-  $('attentionRetry').onclick=()=>load(period,true);
+  $('attentionRetry').onclick=()=>{notice='';void load(period,true);};
   window.ETimerAttention={load,reset,close,localize:render,period:()=>period};
 })();
 

@@ -148,11 +148,16 @@ body.moderator-mode #managerTabs { margin-bottom: 16px; }
 .stats-time {
   display: grid; place-content: center; gap: 2px; justify-self: start;
   min-height: 40px; min-width: 0; width: min(100%, 8rem); padding: 4px 6px;
-  color: #aec1ba; background: none; border: 1px solid transparent; border-radius: 9px;
+  color: #aec1ba; background: none; border: 0; box-shadow: none; font-family: inherit;
   font-size: .93rem; text-align: center; font-variant-numeric: tabular-nums;
 }
-button.stats-time { color: #e9f3ee; border-color: #405653; background: #202c2b; cursor: pointer; }
-#departmentTimeRefresh:hover, button.stats-time:hover { border-color: #73e1ae; background: #273c36; }
+button.stats-time { color: #e9f3ee; cursor: pointer; appearance: none; }
+button.stats-time:is(:hover, :focus-visible) { color: #73e1ae; text-decoration: underline; text-underline-offset: 3px; }
+#departmentTimeRefresh:hover { border-color: #73e1ae; background: #273c36; }
+#attentionView .attention-review:disabled { cursor: progress; }
+#attentionView .attention-review.is-reviewed, #attentionView .attention-checked {
+  color: #86e8b6; background: transparent; border-color: transparent; cursor: default; opacity: 1;
+}
 body:not(.moderator-mode) #history .history-sub { color: #e7f2ef; font-weight: 600; margin-top: 0; }
 @media(max-width: 760px) {
   body.moderator-mode #managerBlock { padding: 12px; }
