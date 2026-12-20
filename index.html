@@ -18,7 +18,7 @@
   }
 })();
 </script>
-<link rel="stylesheet" href="pdf-export.css?v=120">
+<link rel="stylesheet" href="pdf-export.css?v=122">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -2838,6 +2838,7 @@ async function loadMyProfile(user,isCurrent=()=>currentUser?.id===user.id,{resto
   $("appUserCompany").textContent = profileCompanyName;
   $("adminMenuBtn").classList.toggle("show", role === "admin");
   $("modMenuBtn").classList.toggle("show", role === "moderator");
+  $("pdfExportBtn").classList.toggle("show", !!data.company_id && (data.role === "worker" || managesRecords()));
   document.body.classList.toggle("moderator-mode", managesRecords());
   document.body.classList.toggle("department-head-mode", isDepartmentHead());
   if(!isCurrent()) return false;
@@ -2939,6 +2940,8 @@ $("passwordOverlay").addEventListener("click",event=>{
 
 let authLoadVersion=0,authLoadBusy=false,authListenerInstalled=false;
 function setAuthView(mode){
+  $("pdfExportBtn").classList.remove("show");
+  window.ETimerPdfUI?.reset();
   window.ETimerDepartmentTime?.reset();
   window.ETimerAttention?.reset();
   window.ETimerResetAutoReport?.();
@@ -5671,11 +5674,11 @@ if ("serviceWorker" in navigator) {
 <script src="period-picker.js?v=111"></script>
 <script src="department-tools.js?v=112"></script>
 <script src="company-templates.js?v=1092"></script>
-<script src="pdf-export.js?v=108"></script>
+<script src="pdf-export.js?v=122"></script>
 <script src="pdf-assets-inline.js?v=80"></script>
 <script src="pdf-share.js?v=120"></script>
-<script src="pdf-export-ui.js?v=120"></script>
+<script src="pdf-export-ui.js?v=122"></script>
 <script src="timer-attention.js?v=121"></script>
-<script src="department-time.js?v=121"></script>
+<script src="department-time.js?v=122"></script>
 </body>
 </html>

@@ -6,9 +6,9 @@ body.moderator-mode .pdf-template-control{display:block}
 .pdf-template-btn:hover,.pdf-template-source:hover,.pdf-template-source:focus{border-color:var(--blue)}
 .pdf-template-status{min-height:17px;margin:7px 3px 0;color:var(--muted);font-size:11px;line-height:1.35;white-space:pre-line}
 .pdf-template-status.error{color:#ffadaf}.pdf-template-status.success{color:#92edc4}
-.pdf-section-btn{display:none!important}.records-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-body.moderator-mode .pdf-section-btn{display:inline-flex!important}
+.records-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .pdf-overlay[hidden],.pdf-preview[hidden],.pdf-field[hidden]{display:none!important}
+#pdfExportOverlay:has(#pdfDepartmentField[hidden]):has(#pdfPreview[hidden]) .pdf-dialog { max-width: 460px; }
 .pdf-overlay{position:fixed;inset:0;z-index:9200;display:flex;align-items:center;justify-content:center;padding:18px;background:#080d0ee6;backdrop-filter:blur(8px)}
 .pdf-dialog{width:min(1080px,100%);max-height:94dvh;overflow:auto;background:#1b2324;color:var(--text);border:1px solid #48615f;border-radius:22px;padding:24px;box-shadow:0 24px 80px #0008}
 .pdf-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.pdf-head h2{margin:0;font-size:25px}

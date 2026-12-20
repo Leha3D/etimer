@@ -56,7 +56,8 @@
   }
   function prepare({ records, profiles, departments, companyId, month, type, scope, target }) {
     monthRange(month);
-    if (!['all', 'timer', 'manual'].includes(type) || !['worker', 'department'].includes(scope) || !companyId || !target) throw new Error('Invalid export selection');
+    if (!['all', 'timer', 'manual'].includes(type) || !['worker', 'department', 'company'].includes(scope) ||
+        !companyId || !target || (scope === 'company' && target !== companyId)) throw new Error('Invalid export selection');
     const names = new Map(profiles.map(p => [String(p.id), p]));
     const deps = new Map(departments.map(d => [String(d.id), clean(d.name)]));
     const groups = new Map(), seen = new Set();

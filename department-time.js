@@ -79,18 +79,17 @@
   async function copyTable(rows, text, range, isCurrent) {
     if (navigator.clipboard?.write && window.ClipboardItem) {
       const table = element('table');
-      table.style.borderCollapse = 'collapse';
+      table.style.cssText = 'border-collapse:collapse;border-spacing:0;font:400 14px/1.4 Arial,Helvetica,sans-serif';
       for (const [index, values] of rows.entries()) {
         const row = table.insertRow();
-        const heading = range === 'department' && index < 2;
         for (const [column, value] of values.entries()) {
           const cell = row.insertCell();
           cell.textContent = value;
-          cell.style.padding = '4px 12px 4px 0';
-          cell.style.verticalAlign = 'top';
-          cell.style.whiteSpace = 'nowrap';
-          cell.style.textAlign = column === 0 && range !== 'sources' ? 'left' : 'right';
-          if (heading) cell.style.fontWeight = 'bold';
+          // Keep the department and month in a single full-width title row.
+          if (range === 'department' && index === 0) cell.colSpan = column === 0 ? 2 : 3;
+          cell.setAttribute('align', 'center');
+          cell.style.cssText = 'font:400 14px/1.4 Arial,Helvetica,sans-serif;text-align:center;vertical-align:middle;' +
+            'padding:6px 10px;white-space:nowrap;border:1px solid #93a6a1';
         }
       }
       try {
