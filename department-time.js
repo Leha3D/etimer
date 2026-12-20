@@ -31,7 +31,7 @@
     const minutes = Math.floor((worker.timer + worker.manual) / 60);
     const hours = Math.floor(minutes / 60), rest = minutes % 60;
     if (lang === 'ru') return `${hours}ч ${rest}мин`;
-    if (lang === 'et') return `${hours} t ${rest} min`;
+    if (lang === 'et') return `${hours}t ${rest}min`;
     return `${hours}h ${rest}min`;
   }
   const workerName = worker => worker.name || t('departmentTimeUnknownWorker');
@@ -112,6 +112,8 @@
     if (range === 'department') {
       rows.push([departmentName(dept), month],
         [t('workerLabel'), t('recordsTotal'), t('timerHeading'), t('manualWorkTitle'), t('entryPieces')]);
+    } else if (range === 'names') {
+      rows.push([t('teamWorkers'), t('recordsTotal')]);
     }
     for (const worker of people) {
       const row = [];

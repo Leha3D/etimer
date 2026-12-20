@@ -8,7 +8,10 @@
       "department": "Отдел",
       "choose": "Выберите…",
       "noDept": "Без отдела",
-      "unassigned": "Только записи без отдела",
+      "recordType": "Тип записей",
+      "allEntries": "Все записи",
+      "timerEntries": "Записи таймера",
+      "manualEntries": "Записи доп. работы",
       "build": "Сформировать PDF",
       "loading": "Загружаю данные…",
       "building": "Формирую PDF…",
@@ -38,7 +41,10 @@
       "department": "Department",
       "choose": "Select…",
       "noDept": "No department",
-      "unassigned": "Only entries with no department",
+      "recordType": "Entry type",
+      "allEntries": "All entries",
+      "timerEntries": "Timer entries",
+      "manualEntries": "Extra work entries",
       "build": "Generate PDF",
       "loading": "Loading records…",
       "building": "Generating PDF…",
@@ -68,7 +74,10 @@
       "department": "Osakond",
       "choose": "Vali…",
       "noDept": "Osakonnata",
-      "unassigned": "Ainult osakonnata kirjed",
+      "recordType": "Kirje tüüp",
+      "allEntries": "Kõik kirjed",
+      "timerEntries": "Taimeri kirjed",
+      "manualEntries": "Lisatöö kirjed",
       "build": "Loo PDF",
       "loading": "Laadin andmeid…",
       "building": "Loon PDF-i…",
@@ -102,6 +111,14 @@
     <header class="pdf-head"><h2 id="pdfTitle" data-pdf-text="title"></h2><button type="button" class="pdf-close" id="pdfClose">×</button></header>
     <form id="pdfForm"><div class="pdf-grid">
       <div class="pdf-field" id="pdfPeriodField"><label id="pdfPeriodLabel" for="pdfPeriodButton" data-pdf-text="month"></label><div class="period-picker" id="pdfPeriod"></div></div>
+      <div class="pdf-field full" id="pdfTypeField" hidden>
+        <label for="pdfType" data-pdf-text="recordType"></label>
+        <select id="pdfType" disabled>
+          <option value="all" data-pdf-text="allEntries"></option>
+          <option value="timer" data-pdf-text="timerEntries"></option>
+          <option value="manual" data-pdf-text="manualEntries"></option>
+        </select>
+      </div>
       <div class="pdf-field" id="pdfDepartmentField"><label for="pdfTarget" id="pdfTargetLabel" data-pdf-text="department"></label>
         <div class="pdf-department"><svg class="ui-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="6" rx="1.5"/><rect x="2" y="15" width="8" height="6" rx="1.5"/><rect x="14" y="15" width="8" height="6" rx="1.5"/><path d="M12 9v3m-6 3v-3h12v3"/></svg><select id="pdfTarget" required></select></div>
       </div>
@@ -206,11 +223,11 @@
     target.replaceChildren(new Option(tr('choose'), ''));
     if (isModerator() || (isDepartmentHead() && departments.length)) target.add(new Option(tr('noDept'), '__all__'));
     for (const item of departments) target.add(new Option(item.name || '—', item.id));
-    if (isModerator()) target.add(new Option(tr('unassigned'), '__none__'));
   }
   function syncWorkerControls() {
     const pending = workerState === 'loading' || workerState === 'error';
     el('pdfTarget').disabled = busy || el('pdfDepartmentField').hidden;
+    el('pdfType').disabled = busy || el('pdfTypeField').hidden;
     el('pdfWorker').disabled = busy || pending || el('pdfWorkerField').hidden;
     el('pdfBuild').disabled = busy || pending;
     el('pdfRetryWorkers').hidden = workerState !== 'error';
@@ -250,7 +267,7 @@
   // The directory is independent of month and does not require downloading entries.
   async function loadWorkers() {
     resetWorkers();
-    if (!['__all__','__none__'].includes(el('pdfTarget').value) || !managesRecords() || !sameAccount(dialogContext)) return;
+    if (el('pdfTarget').value !== '__all__' || !managesRecords() || !sameAccount(dialogContext)) return;
     const ctx = dialogContext, token = generation;
     const request = new AbortController();
     workerRequest = request;
@@ -305,6 +322,8 @@
     invalidate(); overlay.hidden = false;
     const personal = ctx.role === 'worker';
     el('pdfPeriodField').classList.toggle('full', personal);
+    el('pdfTypeField').hidden = !personal;
+    el('pdfType').value = 'all';
     el('pdfDepartmentField').hidden = personal;
     el('pdfTarget').required = !personal;
     localize();
@@ -363,15 +382,17 @@
     event.preventDefault(); if (busy || overlay.hidden || workerState === 'loading' || workerState === 'error') return;
     invalidate();
     monthPicker.close();
-    const ctx = dialogContext, month = selectedMonth, type = 'all';
+    const ctx = dialogContext, month = selectedMonth;
     if (!sameAccount(ctx)) { close(); return; }
     const personal = ctx.role === 'worker', head = ctx.role === 'department_head';
+    const type = personal ? el('pdfType').value : 'all';
+    if (!['all', 'timer', 'manual'].includes(type)) { status(tr('failed'), 'error'); return; }
     const department = personal ? null : el('pdfTarget').value;
-    const across = department === '__all__', unassigned = department === '__none__';
+    const across = department === '__all__';
     let workerId = personal ? ctx.user : '';
     if (!personal) {
-      if (head && (!departments.length || unassigned)) { status(tr('noAccess'), 'error'); return; }
-      if (across || unassigned) {
+      if (head && !departments.length) { status(tr('noAccess'), 'error'); return; }
+      if (across) {
         workerId = el('pdfWorker').value;
         if (workerState !== 'ready' || (workerId && !workers.some(w => w.id === workerId))) {
           status(tr('selected'), 'error'); return;
@@ -389,15 +410,14 @@
     const check = () => guard(token, ctx);
     setBusy(true); status(tr('loading'));
     try {
-      const types = ['timer', 'manual'];
+      const types = type === 'all' ? ['timer', 'manual'] : [type];
       const signal = abort.signal;
       const batches = await Promise.all(types.map(async recordType => {
         const table = recordType === 'manual' ? 'manual_work_records' : 'work_records';
         const fields = 'id,user_id,company_id,department_id,work_date,start_time,end_time,' + (recordType === 'manual' ? 'work_type,quantity_or_notes' : 'store_name,duration_seconds,assembly_seconds');
         const rows = await ETimerPDF.fetchAll(() => {
           let q = supabaseClient.from(table).select(fields).eq('company_id', ctx.company).gte('work_date', range.start).lt('work_date', range.end);
-          if (unassigned) q = q.is('department_id', null);
-          else if (head && across) q = q.in('department_id', departments.map(d => d.id));
+          if (head && across) q = q.in('department_id', departments.map(d => d.id));
           else if (department && !across) q = q.eq('department_id', department);
           if (workerId) q = q.eq('user_id', workerId);
           return q.order('work_date').order('start_time').order('id').abortSignal(signal);
@@ -439,6 +459,7 @@
   overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
   el('pdfForm').addEventListener('submit', generate);
   el('pdfTarget').addEventListener('change', filtersChanged);
+  el('pdfType').addEventListener('change', () => { invalidate(); status(''); });
   el('pdfWorker').addEventListener('change', () => { invalidate(); status(''); });
   el('pdfRetryWorkers').addEventListener('click', filtersChanged);
   function fileReady() {
